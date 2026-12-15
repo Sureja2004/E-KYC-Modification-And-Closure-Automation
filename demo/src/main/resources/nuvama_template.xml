@@ -586,6 +586,12 @@
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="1"
+                      extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
                       extractRegexText="([A-Za-z]+\s+[A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
                 <rule pageNumber="1"
                       verifyText="Address Details"
@@ -681,6 +687,12 @@
                       rowIndex="2"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
                 <rule pageNumber="1"
                       verifyText="Address Details"
                       tableIndex="54"
@@ -786,6 +798,12 @@
                       tableIndex="54"
                       rowIndex="4"
                       cellIndex="1"
+                      extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
                       extractRegexText="City:\s*(.*?)\s*State:" />
             </rules>
         </field>
@@ -875,6 +893,12 @@
                       rowIndex="4"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
                 <rule pageNumber="1"
                       verifyText="Address Details"
                       tableIndex="54"
