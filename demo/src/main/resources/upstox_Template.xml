@@ -6,6 +6,8 @@
     <findTemplate text="UCC Date (dd/mm/yyyy)" page="1" templateName="UpstoxModification" />
     <findTemplate text="FORM FOR NOMINATION" page="1" templateName="UpstoxNomination" />
 
+    <!-- Add Upstox extraction fields here; unmapped fields are emitted automatically.
+         Use outputGroup/outputField/outputName/outputTransform to configure their JSON output. -->
     <template name="UpstoxModification" mainPageText="UCC Date (dd/mm/yyyy)">
         <!-- Common identification values -->
         <field name="uccCode" fieldRole="uccCode" engine="tabula">
@@ -18,7 +20,7 @@
                       extractRegexText="([A-Z0-9]{6,8})" />
             </rules>
         </field>
-        <field name="modificationDate" fieldRole="modificationDate" engine="tabula">
+        <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="nominationDate">
             <rules>
                 <rule pageNumber="1"
                       verifyText="UCC Date (dd/mm/yyyy)"
@@ -378,7 +380,7 @@
         <field name="clientId" fieldRole="clientId" engine="tabula">
             <rules><rule pageNumber="ANY" verifyText="Client ID" tableIndex="-1" hintText="Client ID" cellIndex="-1" /></rules>
         </field>
-        <field name="modificationDate" fieldRole="modificationDate" engine="tabula">
+        <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="nominationDate">
             <rules>
                 <rule pageNumber="1"
                       verifyText="DATE"
@@ -390,7 +392,7 @@
                       extractRegexText="(\d{8})" />
             </rules>
         </field>
-        <field name="nominationDate" fieldRole="nominationDate" engine="tabula">
+        <field name="nominationDate" fieldRole="nominationDate" engine="tabula" outputGroup="common" outputField="nominationDate" outputTransform="nominationDate">
             <rules>
                 <rule pageNumber="1"
                       verifyText="DATE"
@@ -564,7 +566,7 @@
         <field name="eSignPageNumber" fieldRole="eSignPageNumber" engine="itext">
             <rules><rule pageNumber="3" verifyText="PAGE 3" expression="(?i)PAGE\s+(\d+)" /></rules>
         </field>
-        <field name="reKycModificationDate" fieldRole="reKycModificationDate" engine="itext" outputGroup="common" outputField="reKycModificationDate" outputName="modificationDate">
+        <field name="reKycModificationDate" fieldRole="reKycModificationDate" engine="itext" outputGroup="common" outputField="reKycModificationDate" outputName="modificationDate" outputTransform="dateYYYYMMDD">
             <rules><rule pageNumber="2" verifyText="Applicant Declaration" expression="(?is)\bDate\s+(\d{2}/\d{2}/\d{4})" /></rules>
         </field>
         <!-- Use the address row itself so label/value association does not depend on text-stream order. -->

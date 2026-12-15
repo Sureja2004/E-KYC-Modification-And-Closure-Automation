@@ -57,8 +57,8 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
     private static final boolean PRINT_TABULA = false;
     private static final boolean PRINT_ITEXT = false;
     private static final int DEBUG_PAGE = 1;
-    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\Upstox\\Upstox_Modification\\mergedModi\\mod_addressForms\\";
-    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "1026714_AMS-5475a8e9-2da8-48eb-aa47-8cc48fd9023e_ESIGN_MERGED_merged_doc_1788336993077_Sign.pdf";
+    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\nuvama\\modification\\modi2\\";
+    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "Address1.pdf";
     private AmazonS3 amazonS3Client;
 
     private AmazonS3 getAmazonS3Client() {
@@ -133,13 +133,13 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                 }
                 if ("NuvamaModificationAddress".equals(result.getTemplateName())) {
                     String proofCity = originalFieldValues.get("proofCityDistrict");
-                    setFieldValueIfPresent(result.getFieldResults(), "correspondenceExistingCity",
+                    setFieldValueIfMissing(result.getFieldResults(), "correspondenceExistingCity",
                             matchProofCity(extractTrailingUppercaseCity(originalFieldValues.get("correspondenceExistingAddress")), proofCity));
-                    setFieldValueIfPresent(result.getFieldResults(), "correspondenceNewCity",
+                    setFieldValueIfMissing(result.getFieldResults(), "correspondenceNewCity",
                             matchProofCity(extractNewAddressCity(originalFieldValues.get("correspondenceNewAddress")), proofCity));
-                    setFieldValueIfPresent(result.getFieldResults(), "permanentExistingCity",
+                    setFieldValueIfMissing(result.getFieldResults(), "permanentExistingCity",
                             matchProofCity(extractTrailingUppercaseCity(originalFieldValues.get("permanentExistingAddress")), proofCity));
-                    setFieldValueIfPresent(result.getFieldResults(), "permanentNewCity",
+                    setFieldValueIfMissing(result.getFieldResults(), "permanentNewCity",
                             matchProofCity(extractNewAddressCity(originalFieldValues.get("permanentNewAddress")), proofCity));
                 }
                 result.getFieldResults().forEach(fr -> {
@@ -1086,8 +1086,17 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
 
     private static String removeTrailingCitySuffix(String address, String city) {
         if (StringUtils.isBlank(address) || StringUtils.isBlank(city)) return address;
-        String cleaned = address.replaceAll("(?iu)(?:\\s*[-–—]*\\s*" + java.util.regex.Pattern.quote(city.trim())
-                + "\\s*)+$", "");
+        String[] cityWords = city.trim().split("\\s+");
+        String cityPattern = java.util.Arrays.stream(cityWords)
+                .map(java.util.regex.Pattern::quote)
+                .collect(java.util.stream.Collectors.joining("\\s*"));
+        String cleaned = address.replaceAll("(?iu)(?:\\s*[-–—]*\\s*" + cityPattern + "\\s*)+$", "");
+        // Tabula may duplicate the first city word immediately before a
+        // concatenated city suffix (for example: "GUDIVADA GUDIVADAKRISHNA").
+        if (cityWords.length > 1) {
+            String firstCityWord = java.util.regex.Pattern.quote(cityWords[0]);
+            cleaned = cleaned.replaceAll("(?iu)\\s+" + firstCityWord + "\\s*$", "");
+        }
         return cleaned.replaceAll("[\\s-]+$", "").trim();
     }
 

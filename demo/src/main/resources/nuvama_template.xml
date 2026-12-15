@@ -8,7 +8,8 @@
 
     <!-- Nuvama DDPI is identified by its own first-page heading. -->
     <findTemplate text="DEMAT DEBIT AND PLEDGE INSTRUCTION" page="1" templateName="NuvamaDDPI" />
-    <findTemplate text="Nuvama Wealth and Investment Limited" page="1" templateName="NuvamaNomination" />
+    <findTemplate text="NOMINATION FORM" page="1" templateName="NuvamaNomination" />
+    <findTemplate text="I/We request you to make following additions/modifications" page="1" templateName="NuvamaModificationAddress" />
     <findTemplate text="Target Account Details" page="1" templateName="NuvamaClosureTransfer" />
 
     <!-- Nomination is a replacement form, so parsed values are recorded as new values only. -->
@@ -579,7 +580,19 @@
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="1"
-                      extractRegexText="City:\s*(.*?)\s*State:" />
+                      extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="([A-Za-z]+\s+[A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="([A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
             </rules>
         </field>
 
@@ -667,7 +680,19 @@
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="2"
-                      extractRegexText="City:\s*(.*?)\s*State:" />
+                      extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="([A-Za-z]+\s+[A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="([A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
             </rules>
         </field>
 
@@ -750,6 +775,12 @@
 
         <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
             <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
                 <rule pageNumber="1"
                       verifyText="Address Details"
                       tableIndex="54"
@@ -838,6 +869,12 @@
 
         <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
             <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
                 <rule pageNumber="1"
                       verifyText="Address Details"
                       tableIndex="54"

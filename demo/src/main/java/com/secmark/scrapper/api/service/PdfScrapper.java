@@ -676,7 +676,7 @@ public class PdfScrapper {
                                          Map<String, String> MAIN_PAGE, List<FieldResult> results, Rule rule, TemplateVO template) {
             List<FieldResult> fieldResults =  iTextParser.parseTableData(field, rule, pdfBytes, PAGE_TEXT);
             for (FieldResult fr : fieldResults) {
-                if(fr.getValue() != null){
+                if(StringUtils.isNotBlank(fr.getValue())){
                     results.add(fr);
                     return;
                 }
