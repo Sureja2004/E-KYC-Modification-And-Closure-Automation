@@ -1,0 +1,69 @@
+{
+  "sourceFile": "Address1.pdf",
+  "formType": "Nuvama account modification",
+  "modificationType": "Correspondence & Permanent Address",
+  "commonAttributes": {
+    "eSignPresent": true,
+    "boId": "1203230014163150",
+    "uccInternalRefNo": "45709780",
+    "nameOfHolder": "SRUTHI KODE",
+    "eSignDate": "2026-09-01",
+    "modificationDate": "01-09-2026",
+    "eSignDateDifferenceDays": 0,
+    "within7Days": true
+  },
+  "attributes": {
+    "correspondenceAddress": {
+      "existing": {
+        "addressLine1": "NO 8 341 CHANTI ENCLAVE T I FLR 4TH FLOOR",
+        "addressLine2": "SHANTHI NAGAR GUDIVADA GUDIVADA",
+        "addressLine3": null,
+        "city": "KRISHNA",
+        "state": "Andhra Pradesh",
+        "pincode": "521301"
+      },
+      "new": {
+        "addressLine1": "3 36 2 Yelakurru YelakurruYelakurru Pamarru",
+        "addressLine2": "Mandalam",
+        "addressLine3": null,
+        "city": "Krishna",
+        "state": "Andhra Pradesh",
+        "pincode": "521156"
+      }
+    },
+    "permanentAddress": {
+      "existing": {
+        "addressLine1": "NO 8 341 CHANTI ENCLAVE T I FLR 4TH FLOOR",
+        "addressLine2": "SHANTHI NAGAR GUDIVADA GUDIVADA",
+        "addressLine3": null,
+        "city": "KRISHNA",
+        "state": "Andhra Pradesh",
+        "pincode": "521301"
+      },
+      "new": {
+        "addressLine1": "3 36 2 Yelakurru YelakurruYelakurru Pamarru",
+        "addressLine2": "Mandalam",
+        "addressLine3": null,
+        "city": "Krishna",
+        "state": "Andhra Pradesh",
+        "pincode": "521156"
+      }
+    },
+    "addressAsPerProof": {
+      "addressLine1": "3-36/2, Yelakurru, Yelakurru",
+      "addressLine2": null,
+      "landmark": null,
+      "locality": "Yelakurru,Pamarru Mandalam",
+      "cityOrDistrict": "Krishna",
+      "pincode": "521156",
+      "state": "Andhra Pradesh"
+    }
+  },
+  "extractionMetadata": {
+    "pages": 6,
+    "templateName": "NuvamaModificationAddress",
+    "unavailableFields": [
+      "Address line 3 is not separately provided in the form."
+    ]
+  }
+}

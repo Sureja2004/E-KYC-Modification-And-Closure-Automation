@@ -1,0 +1,262 @@
+TABULA DEBUG - page 1 - tables found: 45
+TABULA DEBUG - TABLE NO --- 0
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - TABLE NO --- 1
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 2
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 3
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 4
+TABULA DEBUG - ROW 0 --- |||||
+TABULA DEBUG - ROW 1 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|||||
+TABULA DEBUG - ROW 2 --- |||||
+TABULA DEBUG - ROW 3 --- |||||
+TABULA DEBUG - TABLE NO --- 5
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 6
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 7
+TABULA DEBUG - ROW 0 --- Nuvama Wealth and Investment Limited (formerly known as Edelweiss Broking Limited) 2026Eight Floor 801 to 804, Inspire BKC G Block, BKC Main Road, 3108 Bandra Kurla Complex, Bandra East, Mumbai-400051|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 8
+TABULA DEBUG - ROW 0 --- |??||||||||||||||||
+TABULA DEBUG - ROW 1 --- |||||||||||||||||
+TABULA DEBUG - ROW 2 --- |||||||||||||||||
+TABULA DEBUG - ROW 3 --- |||||||||||||||||
+TABULA DEBUG - ROW 4 --- |||||||||||||||||
+TABULA DEBUG - ROW 5 --- ||70275628||Shreya  Mukherjee|||||||||||||
+TABULA DEBUG - ROW 6 --- |||||||||?||||||||
+TABULA DEBUG - ROW 7 --- ||||||||?|||||||||
+TABULA DEBUG - ROW 8 --- |||||||||||||||||
+TABULA DEBUG - ROW 9 --- |||||||||||||||||
+TABULA DEBUG - ROW 10 --- |1203230017003398||||||||||||||||
+TABULA DEBUG - ROW 11 --- |Shreya  Mukherjee||||||||||||||||
+TABULA DEBUG - ROW 12 --- |||||||||||||||||
+TABULA DEBUG - ROW 13 --- |||||||||||||||||
+TABULA DEBUG - ROW 14 --- |DULI CHAND APARTMENT 378/A,FIRST FLOOR CHIRAG,||||||||||||||||
+TABULA DEBUG - ROW 15 --- ||||||NEW DELHI|Delhi|110017|||||||||
+TABULA DEBUG - ROW 16 --- |?||||||||||||||||
+TABULA DEBUG - ROW 17 --- |||||||||||||||||
+TABULA DEBUG - ROW 18 --- ||||?|||||||||||||
+TABULA DEBUG - ROW 19 --- |||||||||||||||||
+TABULA DEBUG - ROW 20 --- |||||||||||||||||
+TABULA DEBUG - ROW 21 --- |||||||||||||||||
+TABULA DEBUG - ROW 22 --- |||||||||||||||||
+TABULA DEBUG - ROW 23 --- |||||||||||||||||
+TABULA DEBUG - ROW 24 --- |||||||||||||||||
+TABULA DEBUG - ROW 25 --- |||||||||||||||||
+TABULA DEBUG - ROW 26 --- |||||||||||||||||
+TABULA DEBUG - ROW 27 --- |||||||||||||||||
+TABULA DEBUG - ROW 28 --- |Shreya  Mukherjee||||||||||||||||
+TABULA DEBUG - ROW 29 --- |||||||||||||||||
+TABULA DEBUG - ROW 30 --- |||||||||||||||||
+TABULA DEBUG - ROW 31 --- |||||||||||||||||
+TABULA DEBUG - ROW 32 --- |||||||||||||||||
+TABULA DEBUG - ROW 33 --- |||||||||||||||||
+TABULA DEBUG - ROW 34 --- |||||||||||||||||
+TABULA DEBUG - ROW 35 --- |||||||||||||||||
+TABULA DEBUG - ROW 36 --- |||||||||||||||||
+TABULA DEBUG - ROW 37 --- |||||||||||||||||
+TABULA DEBUG - ROW 38 --- |||||||||||||||||
+TABULA DEBUG - ROW 39 --- |||||||||||||||||
+TABULA DEBUG - ROW 40 --- |||||||||||||||||
+TABULA DEBUG - ROW 41 --- |||||||||||||||||
+TABULA DEBUG - ROW 42 --- |||||||||||||||||
+TABULA DEBUG - ROW 43 --- |||||||||||||||||
+TABULA DEBUG - ROW 44 --- |||||||||||||||||
+TABULA DEBUG - ROW 45 --- |||||||||||||||||
+TABULA DEBUG - ROW 46 --- |||||||||||||||||
+TABULA DEBUG - ROW 47 --- |||||||||||||||||
+TABULA DEBUG - ROW 48 --- |||||||||||||||||
+TABULA DEBUG - ROW 49 --- |||||||||||||||||
+TABULA DEBUG - TABLE NO --- 9
+TABULA DEBUG - ROW 0 --- ??|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 10
+TABULA DEBUG - ROW 0 --- ??|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 11
+TABULA DEBUG - ROW 0 --- ??|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 12
+TABULA DEBUG - ROW 0 --- ??|
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 13
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 14
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 15
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - TABLE NO --- 16
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - ROW 3 --- ||
+TABULA DEBUG - TABLE NO --- 17
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - TABLE NO --- 18
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 19
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 20
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - ROW 3 --- ||
+TABULA DEBUG - TABLE NO --- 21
+TABULA DEBUG - ROW 0 --- ?|||
+TABULA DEBUG - ROW 1 --- |?||
+TABULA DEBUG - ROW 2 --- |||
+TABULA DEBUG - TABLE NO --- 22
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 23
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 24
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 25
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 26
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 27
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 28
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - TABLE NO --- 29
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 30
+TABULA DEBUG - ROW 0 --- ||||||
+TABULA DEBUG - ROW 1 --- ||||||
+TABULA DEBUG - ROW 2 --- ||||||
+TABULA DEBUG - ROW 3 --- ||||||
+TABULA DEBUG - ROW 4 --- ||||||
+TABULA DEBUG - ROW 5 --- ||||||
+TABULA DEBUG - ROW 6 --- ||||||
+TABULA DEBUG - ROW 7 --- ||||||
+TABULA DEBUG - TABLE NO --- 31
+TABULA DEBUG - ROW 0 --- |||
+TABULA DEBUG - ROW 1 --- |||
+TABULA DEBUG - TABLE NO --- 32
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 33
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 34
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 35
+TABULA DEBUG - ROW 0 --- |||||
+TABULA DEBUG - ROW 1 --- |||||
+TABULA DEBUG - ROW 2 --- |||||
+TABULA DEBUG - TABLE NO --- 36
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - TABLE NO --- 37
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 38
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 39
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 40
+TABULA DEBUG - ROW 0 --- |
+TABULA DEBUG - ROW 1 --- |
+TABULA DEBUG - ROW 2 --- |
+TABULA DEBUG - TABLE NO --- 41
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - TABLE NO --- 42
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - TABLE NO --- 43
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+TABULA DEBUG - ROW 3 --- ||
+TABULA DEBUG - TABLE NO --- 44
+TABULA DEBUG - ROW 0 --- ||
+TABULA DEBUG - ROW 1 --- ||
+TABULA DEBUG - ROW 2 --- ||
+{
+  "sourceFile" : "Normal Closure.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "NuvamaNormalClosure",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230017003398",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "clientId",
+    "oldValue" : null,
+    "newValue" : "70275628",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "correspondenceAddress",
+    "oldValue" : null,
+    "newValue" : "DULI CHAND APARTMENT 378/A,FIRST FLOOR CHIRAG,",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2 ],
+    "isModified" : false
+  } ]
+}

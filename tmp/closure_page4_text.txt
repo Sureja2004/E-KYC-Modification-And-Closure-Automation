@@ -1,0 +1,83 @@
+template = com.secmark.scrapper.api.vo.TemplateVO@34a3d150
+template node = [template: null]
+template name = NuvamaNormalClosure
+ITEXT DEBUG - page 4 ---
+ZERODHA BROKING LIMITED
+DP Of Central Depository Services (I) Ltd.
+153/154, 4TH CRS,DOLLARS CLNY,OPP. CLARENCE PUBLIC SCHOOL,
+J P NAGAR 4TH PHASE,
+BANGALORE,KARNATAKA-560078
+Phone - 080 4718 1888, Fax -,
+Email - DP@ZERODHA.COM,AUDIT@ZERODHA.COM
+DP Id 12081601 Client Id 59117787 Sex Male DP Int Ref DYE015 A/c Status Active A/c 19-04-2024 BO Status INDIVIDUAL
+No Opening Dt / Resident
+BO Sub Individual- A/c Regular BO Purchase YES Nationality INDIA Stmt Cycle End of Occupation PRIVATE Closure Init 
+Status Resident / Category Waiver Month SECTOR By
+Ordinary
+Account SMS YES SMS Mobile XXXXXX660 UID RBI Ref No RBI BSDA Flag NO
+Closure Dt Registered 5 Approval Dt
+RGESS Pledge SI NO Email D/L YES Annual Electronic Freeze Not Frozen Mode Of SOLE
+Flag Flag Flag Report Flag Status Operation HOLDER
+First Holder Name AJAY  KUMAR PAN details of first / sole CFFPK0310F Date of Birth 12-02-1987
+Holder
+Correspondence Address S/O Narayan Prasad 302 Ram Nagar Sankosai Road No- Permanent Address S/O Narayan Prasad 302 Ram Nagar Sankosai Road No-
+ 1 Mango POM G M JAMSHEDPUR  1 Mango POM G M JAMSHEDPUR
+ 
+JAMSHEDPUR,831018,Jharkhand,INDIA JAMSHEDPUR, 831018, Jharkhand, INDIA
+Phone/Fax XXXXXX6605 /  /
+Email AJAY.MANGO@YAHOO.IN
+Bank Details STATE BANK OF INDIA Bank A/c Type Saving
+
+TEH BARNALA
+Bank A/c No 32832417523
+
+DAULA
+ MICR Code 148002059
+SANGRUR , 140010 , PUNJAB ,
+IFSC Code SBIN0050149
+Nominee Name % Residual Sec Flag Nominee's Guardian Details
+RANJEET  KUMAR 100 YES
+04-Aug-2026/CDS CDSL CIN: L67120MH1997PLC112443 Page 5858
+TOTAL FIELDS = 6
+
+
+
+
+
+ Secmark: Aug24 Sending Result to store in DB  {"fieldResults":[{"pageNumber":"1","fieldName":"esignDate1","value":"20260831","fieldRole":"eSignDate","outputGroup":"common","outputName":"esignDate{page}","extractionType":"eSignDate"},{"pageNumber":"2","fieldName":"esignDate2","value":"20260831","fieldRole":"eSignDate","outputGroup":"common","outputName":"esignDate{page}","extractionType":"eSignDate"},{"pageNumber":"3","fieldName":"esignDate3","value":"20260831","fieldRole":"eSignDate","outputGroup":"common","outputName":"esignDate{page}","extractionType":"eSignDate"},{"pageNumber":"4","fieldName":"esignDate4","value":"20260831","fieldRole":"eSignDate","outputGroup":"common","outputName":"esignDate{page}","extractionType":"eSignDate"},{"pageNumber":"0","fieldName":"photo","value":"Failed"}],"totalPages":4,"physicalSignaturePage":0,"kraVerified":false,"pennyDrop":false,"pennyDropVerified":false,"panCardPageNumber":0,"photoPageNumber":0,"adharCardPageNumber":0,"startDate":"Dec 14, 2026, 3:04:09?PM","endDate":"Dec 14, 2026, 3:04:11?PM","processingTime":2354,"templateName":"NuvamaNormalClosure","correspondanceAddressSameAsPermanent":false}
+{
+  "sourceFile" : "Closure cum transfer.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "NuvamaNormalClosure",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4 ],
+    "isModified" : false
+  } ]
+}

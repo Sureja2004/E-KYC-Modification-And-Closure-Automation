@@ -1,0 +1,743 @@
+<scrapper>
+    <findTemplate text="Account Details Addition / Modification Request Form" page="1" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="2" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="3" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="4" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="5" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="6" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="7" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="8" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="9" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="10" templateName="BajajModification" />
+    <findTemplate text="Nomination Form" page="2" templateName="BajajNomination"
+                  excludeText="Nuvama Wealth and Investment Limited" />
+    <findTemplate text="Account Closure Request Form" page="1" templateName="Account Closure Form"
+                  excludeText="Trading Client ID" />
+
+    <template name="BajajModification" mainPageText="Account Details Addition / Modification Request Form">
+        <!-- The account request is a ruled Tabula table on the page carrying this marker. -->
+        <field name="modificationDate" fieldRole="modificationDate" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="0"
+                      extractRegexText="(\d{2}/\d{2}/\d{4})" />
+            </rules>
+        </field>
+        <field name="holderName" fieldRole="holderName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="0"
+                      cellIndex="2"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="pan" fieldRole="pan" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="0"
+                      cellIndex="6"
+                      extractRegexText="(?i)([A-Z]{5}\d{4}[A-Z])" />
+            </rules>
+        </field>
+        <field name="boId" fieldRole="boId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="1"
+                      cellIndex="3"
+                      extractRegexText="(\d{16})" />
+            </rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="1"
+                      cellIndex="3"
+                      extractRegexText="(\d{8})\d{8}" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="1"
+                      cellIndex="3"
+                      extractRegexText="(?:\d{8})(\d{8})" />
+            </rules>
+        </field>
+        <field name="uccCode" fieldRole="uccCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="1"
+                      cellIndex="8"
+                      extractRegexText="([A-Z0-9]{4,12})" />
+            </rules>
+        </field>
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      type="eSignStatus" />
+            </rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      type="eSign" />
+            </rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      type="eSignDate" />
+            </rules>
+        </field>
+
+        <!-- Contact changes: old and new values are separate cells in the same form table. -->
+        <field name="existingMobileNumber" fieldRole="existingMobileNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="8"
+                      cellIndex="3"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="newMobileNumber" fieldRole="newMobileNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="8"
+                      cellIndex="6"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="existingEmailID" fieldRole="existingEmailID" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="9"
+                      cellIndex="5"
+                      extractRegexText="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})" />
+            </rules>
+        </field>
+        <field name="newEmailID" fieldRole="newEmailID" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="9"
+                      cellIndex="9"
+                      extractRegexText="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})" />
+            </rules>
+        </field>
+
+        <!-- Bank changes -->
+        <field name="bankExistingName" fieldRole="bankExistingName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="12"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="bankNewName" fieldRole="bankNewName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="12"
+                      cellIndex="6"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="bankExistingAccountNumber" fieldRole="bankExistingAccountNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="14"
+                      cellIndex="5"
+                      extractRegexText="(\d{6,18})" />
+            </rules>
+        </field>
+        <field name="bankNewAccountNumber" fieldRole="bankNewAccountNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="14"
+                      cellIndex="9"
+                      extractRegexText="(\d{6,18})" />
+            </rules>
+        </field>
+        <field name="bankExistingIfsc" fieldRole="bankExistingIfsc" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="15"
+                      cellIndex="4"
+                      extractRegexText="(?i)([A-Z]{4}0[A-Z0-9]{6})" />
+            </rules>
+        </field>
+        <field name="bankNewIfsc" fieldRole="bankNewIfsc" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="15"
+                      cellIndex="9"
+                      extractRegexText="(?i)([A-Z]{4}0[A-Z0-9]{6})" />
+            </rules>
+        </field>
+
+        <!-- Existing and requested addresses -->
+        <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="27"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="27"
+                      cellIndex="5"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingAddressLine2" fieldRole="correspondenceExistingAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="28"
+                      cellIndex="4"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewAddressLine2" fieldRole="correspondenceNewAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="29"
+                      cellIndex="5"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingAddressLine3" fieldRole="correspondenceExistingAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="30"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewAddressLine3" fieldRole="correspondenceNewAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="31"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="38"
+                      cellIndex="2"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="38"
+                      cellIndex="6"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="permanentExistingAddressLine2" fieldRole="permanentExistingAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="40"
+                      cellIndex="4"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="permanentNewAddressLine2" fieldRole="permanentNewAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="38"
+                      cellIndex="5"
+                      extractRegexText="(?s)(?&lt;=Address:)\s*(.+)" />
+            </rules>
+        </field>
+        <field name="permanentNewAddressLine3" fieldRole="permanentNewAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="41"
+                      cellIndex="5"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingCity" fieldRole="correspondenceExistingCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="3"
+                      extractRegexText="(?s)(?&lt;=City:)(.*?)(?=State:)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewCity" fieldRole="correspondenceNewCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="5"
+                      extractRegexText="(?s)(?&lt;=City:)(.*?)(?=State:)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingState" fieldRole="correspondenceExistingState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="3"
+                      extractRegexText="(?s)(?&lt;=State:)(.*?)(?=Country:)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewState" fieldRole="correspondenceNewState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="5"
+                      extractRegexText="(?s)(?&lt;=State:)(.*?)(?=Country:)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingCountry" fieldRole="correspondenceExistingCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="3"
+                      extractRegexText="(?s)(?&lt;=Country:)(.*?)(?=Pin Code:)" />
+            </rules>
+        </field>
+        <field name="correspondenceNewCountry" fieldRole="correspondenceNewCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="5"
+                      extractRegexText="(?s)(?&lt;=Country:)(.*?)(?=Pin Code:)" />
+            </rules>
+        </field>
+        <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="3"
+                      extractRegexText="(?s)(?&lt;=Pin Code:)\s*(\d{6})" />
+            </rules>
+        </field>
+        <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="33"
+                      cellIndex="5"
+                      extractRegexText="(?s)(?&lt;=Pin Code:)\s*(\d{6})" />
+            </rules>
+        </field>
+        <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="0"
+                      extractRegexText="(?s)(?&lt;=City:)(.*?)(?=State:)" />
+            </rules>
+        </field>
+        <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="4"
+                      extractRegexText="(?s)(?&lt;=City:)(.*?)(?=State:)" />
+            </rules>
+        </field>
+        <field name="permanentExistingState" fieldRole="permanentExistingState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="0"
+                      extractRegexText="(?s)(?&lt;=State:)(.*?)(?=Country:)" />
+            </rules>
+        </field>
+        <field name="permanentNewState" fieldRole="permanentNewState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="4"
+                      extractRegexText="(?s)(?&lt;=State:)(.*?)(?=Country:)" />
+            </rules>
+        </field>
+        <field name="permanentExistingCountry" fieldRole="permanentExistingCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="0"
+                      extractRegexText="(?s)(?&lt;=Country:)(.*?)(?=Pin Code:)" />
+            </rules>
+        </field>
+        <field name="permanentNewCountry" fieldRole="permanentNewCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="4"
+                      extractRegexText="(?s)(?&lt;=Country:)(.*?)(?=Pin Code:)" />
+            </rules>
+        </field>
+        <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="0"
+                      extractRegexText="(?s)(?&lt;=Pin Code:)\s*(\d{6})" />
+            </rules>
+        </field>
+        <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Details Addition / Modification Request Form"
+                      tableIndex="1"
+                      rowIndex="44"
+                      cellIndex="4"
+                      extractRegexText="(?s)(?&lt;=Pin Code:)\s*(\d{6})" />
+            </rules>
+        </field>
+    </template>
+
+    <!-- Bajaj Annexure-A nomination form -->
+    <template name="BajajNomination" mainPageText="Nomination Form">
+        <field name="nominationDate" fieldRole="nominationDate" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="0"
+                      removeChars="\s"
+                      extractRegexText="(?s)DATE:(\d{2}/\d{2}/\d{4})" />
+            </rules>
+        </field>
+        <field name="uccCode" fieldRole="uccCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="0"
+                      removeChars="\s"
+                      extractRegexText="(?s)UCC:([A-Z0-9]{4,12})(?=CLIENT\s*ID:)" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="0"
+                      extractRegexText="(?s)(?&lt;=CLIENT ID:)\s*(\d{8})" />
+            </rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="itext">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="DP Client ID"
+                      expression="(?is)DP\s*Client\s*ID\s*:\s*(\d{8})\d{8}" />
+            </rules>
+        </field>
+        <field name="boId" fieldRole="boId" engine="itext">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="DP Client ID"
+                      expression="(?is)DP\s*Client\s*ID\s*:\s*(\d{16})" />
+            </rules>
+        </field>
+        <field name="holderName" fieldRole="holderName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="1"
+                      cellIndex="0"
+                      extractRegexText="(?s)^\s*(.*?)\s*Name of the Account Holder:" />
+            </rules>
+        </field>
+        <field name="nominee1Name" fieldRole="nominee1Name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="7"
+                      cellIndex="2"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="nominee1SharePercentage" fieldRole="nominee1SharePercentage" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="8"
+                      cellIndex="3"
+                      extractRegexText="(?s)(\d{1,3})\s*%" />
+            </rules>
+        </field>
+        <field name="nominee1Relationship" fieldRole="nominee1Relationship" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="10"
+                      cellIndex="2"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="nominee1Mobile" fieldRole="nominee1Mobile" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="15"
+                      cellIndex="2"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="nominee1Email" fieldRole="nominee1Email" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="16"
+                      cellIndex="2"
+                      extractRegexText="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})" />
+            </rules>
+        </field>
+        <field name="nominee2Name" fieldRole="nominee2Name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="7"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="nominee2SharePercentage" fieldRole="nominee2SharePercentage" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="8"
+                      cellIndex="4"
+                      extractRegexText="(?s)(\d{1,3})\s*%" />
+            </rules>
+        </field>
+        <field name="nominee2Relationship" fieldRole="nominee2Relationship" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="10"
+                      cellIndex="3"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="nominee3Name" fieldRole="nominee3Name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="7"
+                      cellIndex="4"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="nominee3SharePercentage" fieldRole="nominee3SharePercentage" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="8"
+                      cellIndex="5"
+                      extractRegexText="(?s)(\d{1,3})\s*%" />
+            </rules>
+        </field>
+        <field name="nominee3Relationship" fieldRole="nominee3Relationship" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nomination Form"
+                      tableIndex="0"
+                      rowIndex="10"
+                      cellIndex="4"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+    </template>
+
+    <!-- Bajaj normal account closure form -->
+    <template name="Account Closure Form" mainPageText="Account Closure Request Form">
+        <field name="closureDate" fieldRole="closureDate" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Application\s*No\.\s*Date\s*(\d{1,2}-[A-Za-z]+-\d{4})" />
+            </rules>
+        </field>
+        <field name="uccCode" fieldRole="uccCode" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Account Holder's Details\s+UCC\s+([A-Z0-9]{4,12})" />
+            </rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)DP\s*ID\s+((?:IN\d{6}|\d{8}))\s+Client\s*ID" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Client\s*ID\s+(\d{8})" />
+            </rules>
+        </field>
+        <field name="holder1Name" fieldRole="holder1Name" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Name of the First/Sole Holder\s*(.*?)\s*Name of the Second Holder" />
+            </rules>
+        </field>
+        <field name="holder2Name" fieldRole="holder2Name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Closure Request Form"
+                      tableIndex="3"
+                      rowIndex="10"
+                      cellIndex="1"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="holder3Name" fieldRole="holder3Name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Account Closure Request Form"
+                      tableIndex="3"
+                      rowIndex="11"
+                      cellIndex="1"
+                      extractRegexText="(?s)(.+)" />
+            </rules>
+        </field>
+        <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      removeChars="(?i)Address for Correspondence\s*"
+                      expression="(?is)Name of the Third Holder\s*(.*?)\s*City\b" />
+            </rules>
+        </field>
+        <field name="closureReason" fieldRole="closureReason" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      removeChars="(?i)Reasons for Closing the Account\s*"
+                      expression="(?is)Details of remaining security balances in the account\s*\(if any\)\s*(.*?)\s*Balance remaining in the account" />
+            </rules>
+        </field>
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSignStatus" />
+            </rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSign" />
+            </rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSignDate" />
+            </rules>
+        </field>
+    </template>
+</scrapper>
+
+
+

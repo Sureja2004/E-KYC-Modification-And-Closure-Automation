@@ -1,0 +1,557 @@
+<scrapper>
+
+
+	<findTemplate text="Account Opening Form" page="1"
+				  templateName="paytm_kyc">
+	</findTemplate>
+	<findTemplate text="KNOW YOUR CLIENT" page="1"
+				  templateName="paytm_kyc_kra">
+	</findTemplate>
+
+	<template name="paytm_kyc" mainPageText="KNOW YOUR CLIENT (KYC)"
+			  proofInfoPageStartIndex="1" proofInfoLastPageText="KNOW YOUR CLIENT (KYC)">
+
+		<field name="nomineeOptin" engine="itext">
+			<rules>
+
+				<rule type="regex" pageNumber="48" textOne="Name of the nominee\(s\) 1 " textTwo="\(Mr"
+				>
+				</rule>
+
+			</rules>
+		</field>
+		<field name="nomineeName" engine="itext">
+			<rules>
+
+				<rule type="regex" pageNumber="48" textOne="Name of the nominee\(s\) 1 " textTwo="\(Mr"
+				>
+				</rule>
+
+			</rules>
+		</field>
+		<field name="nomineeShare" engine="itext">
+			<rules>
+
+				<rule type="regex" pageNumber="48" textOne="Ms.\)" textTwo="%"
+				>
+				</rule>
+			</rules>
+		</field>
+		<field name="nomineeAddress" engine="itext">
+			<rules>
+
+				<rule type="regex" pageNumber="49" textOne="" textTwo="Address"
+				>
+				</rule>
+
+			</rules>
+		</field>
+		<field name="nomineePhone" engine="itext">
+			<rules>
+
+				<rule type="textBelow" pageNumber="ANY" textOne="Telephone No" line="1"
+					  verifyText="Nomination Form">
+				</rule>
+			</rules>
+		</field>
+		<field name="nomineeEmail1" engine="itext">
+			<rules>
+
+				<rule type="textAbove" pageNumber="ANY" textOne="Email ID of nominee" line="1"
+					  verifyText="Nomination Form" matches="^(.+)@(.+)$">
+				</rule>
+			</rules>
+		</field>
+
+		<field name="fullName" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="6"
+					  textOne="Name of Applicant"
+					  textTwo="Maiden Name" verifyText="IDENTITY DETAILS">
+				</rule>
+				<rule type="regex" pageNumber="10"
+					  textOne="First Holder’s Name"
+					  textTwo="PAN" verifyText="ADDITIONAL KYC DETAILS">
+				</rule>
+				<rule type="regex" pageNumber="11"
+					  textOne="Client Name:"
+					  textTwo="First Holder" verifyText="SELF CERTIFICATION FOR INDIVIDUAL">
+				</rule>
+				<rule type="regex" pageNumber="46"
+					  textOne="First Holder’s Name"
+					  textTwo="Second Holder’s Name" verifyText="Liability and Indemnity">
+				</rule>
+				<rule type="regex" pageNumber="46"
+					  textOne="The mobile no. is registered in the name of"
+					  textTwo="Email ID" verifyText="Liability and Indemnity">
+				</rule>
+				<rule type="regex" pageNumber="47"
+					  textOne="Name"
+					  textTwo="I wish to register" verifyText="Combined Registration Form">
+				</rule>
+				<rule type="regex" pageNumber="47"
+					  textOne="The mobile no. is registered in the name of"
+					  textTwo="Email ID" verifyText="Combined Registration Form">
+				</rule>
+				<rule type="regex" pageNumber="50"
+					  textOne="First Holder Name"
+					  textTwo="Second Holder Name" verifyText="Declaration Form for opting out of nomination">
+				</rule>
+				<rule type="regex" pageNumber="52"
+					  textOne="Name:"
+					  textTwo="Mother's" verifyText="PROOF OF IDENTITY">
+				</rule>
+				<rule type="regex" pageNumber="53"
+					  textOne="Name:"
+					  textTwo="Mother's" verifyText="PROOF OF ADDRESS">
+				</rule>
+				<rule type="regex" pageNumber="54"
+					  textOne="Name:"
+					  textTwo="Mother's" verifyText="PROOF OF ADDRESS">
+				</rule>
+				<rule type="regex" pageNumber="56"
+					  textOne="Name as per Income Tax"
+					  textTwo="Name as per Bank Proof" verifyText="Name Mismatch Declaration">
+				</rule>
+				<rule type="regex" pageNumber="57"
+					  textOne="Name of the Customer"
+					  textTwo="PAN Number" verifyText="SIGNATURE DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="panNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="Passport Number"
+					  textTwo="Voter ID Card" extractRegexText="[A-Z\s]{9}[0-9\s]{7}[A-Z\s]{2}"
+					  verifyText="PROOF OF IDENTITY" removeChars=" ">
+				</rule>
+				<rule type="regex" pageNumber="10"
+					  textOne="PAN"
+					  textTwo="Second Holder’s Name" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="ADDITIONAL KYC DETAILS">
+				</rule>
+				<rule type="regex" pageNumber="47"
+					  textOne="PAN No."
+					  textTwo="BOID" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="Combined Registration Form">
+				</rule>
+				<rule type="regex" pageNumber="52"
+					  textOne="PAN:"
+					  textTwo="Name:" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="PROOF OF IDENTITY">
+				</rule>
+				<rule type="regex" pageNumber="53"
+					  textOne="PAN:"
+					  textTwo="Name:" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="PROOF OF ADDRESS">
+				</rule>
+				<rule type="regex" pageNumber="54"
+					  textOne="PAN:"
+					  textTwo="Name:" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="PROOF OF ADDRESS">
+				</rule>
+				<rule type="regex" pageNumber="57"
+					  textOne="PAN Number"
+					  textTwo="Signature as per Paytm Money Records" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  verifyText="SIGNATURE DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="country" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="Country"
+					  textTwo="State"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+		<!--		<field name="dob" engine="itext">-->
+		<!--			<rules>-->
+		<!--				<rule type="regex" pageNumber="6"-->
+		<!--					  textOne="birth"-->
+		<!--					  textTwo="\n" verifyText="(KYC)" checkinRawText="true">-->
+		<!--				</rule>-->
+		<!--			</rules>-->
+		<!--		</field>-->
+		<field name="state" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="State"
+					  textTwo="Country"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="city" engine="itext">
+			<rules>
+				<rule type="textAbove" pageNumber="7"
+					  textOne="City/Town"
+					  line="1"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="fatherHusbandName" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="6"
+					  textOne="Father/Spouse’s"
+					  textTwo="Name" verifyText="IDENTITY DETAILS">
+				</rule>
+				<rule type="regex" pageNumber="6"
+					  textOne="Father/Spouse’s" removeChars="Name"
+					  textTwo="3" verifyText="(KYC)" checkinRawText="true">
+				</rule>
+			</rules>
+		</field>
+		<field name="email" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="No."
+					  textTwo="Tel" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="PROOF OF IDENTITY">
+				</rule>
+				<rule type="regex" pageNumber="8"
+					  textOne="No."
+					  textTwo="Tel" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="Local Address Details">
+				</rule>
+				<rule type="regex" pageNumber="8"
+					  textOne="Email id"
+					  textTwo="D. DETAILS OF" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="Local Address Details">
+				</rule>
+				<rule type="regex" pageNumber="13"
+					  textOne="email id"
+					  textTwo="registered with" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="AUTHORIZATION BY CLIENT">
+				</rule>
+				<rule type="regex" pageNumber="13"
+					  textOne="Statement at the email ID"
+					  textTwo="Signed By" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="AUTHORIZATION BY CLIENT">
+				</rule>
+				<rule type="regex" pageNumber="46"
+					  textOne="Email ID"
+					  textTwo="Please write only One email id" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="Liability and Indemnity:">
+				</rule>
+				<rule type="regex" pageNumber="47"
+					  textOne="Email ID"
+					  textTwo="Please write only One email id" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="Combined Registration Form">
+				</rule>
+			</rules>
+		</field>
+		<field name="correspondanceAddress" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="1. Address\*"
+					  textTwo="City/Town/Village" removeChars="(Line\s\d)" verifyText="PROOF OF IDENTITY">
+				</rule>
+			</rules>
+		</field>
+		<field name="fullAddress" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="8"
+					  textOne="1. Address"
+					  textTwo="City/Town/Village" removeChars="(Line\s\d)" verifyText="Local Address Details">
+				</rule>
+			</rules>
+		</field>
+		<field name="mobileNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="Mobile No."
+					  textTwo="Fax" extractRegexText="([0-9]{10})" verifyText="PROOF OF IDENTITY">
+				</rule>
+				<rule type="regex" pageNumber="8"
+					  textOne="Mobile No."
+					  textTwo="3. Proof of Address" extractRegexText="([0-9]{10})" verifyText="Local Address Details*">
+				</rule>
+				<rule type="regex" pageNumber="8"
+					  textOne="C. CONTACT DETAILS"
+					  textTwo="D. DETAILS OF RELATED PERSON" extractRegexText="([0-9]{10})" verifyText="Local Address Details*">
+				</rule>
+				<rule type="regex" pageNumber="13"
+					  textOne="I declare that"
+					  textTwo="is my registered mobile no." extractRegexText="([0-9]{10})" verifyText="AUTHORIZATION BY CLIENT">
+				</rule>
+				<rule type="regex" pageNumber="47"
+					  textOne="Mobile no. on which messages are to be sent"
+					  textTwo="Please write only the mobile number" extractRegexText="([0-9]{10})" verifyText="Combined Registration Form">
+				</rule>
+			</rules>
+		</field>
+		<field name="dateOfBirth" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="6"
+					  textOne="Date of birth"
+					  textTwo="c. Marital Status" removeChars=" " verifyText="IDENTITY DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="bankAccountNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="10"
+					  textOne="Account No."
+					  textTwo="Account Type" verifyText="ADDITIONAL KYC DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="pinCode" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="7"
+					  textOne="Pin/Post Code\*"
+					  textTwo="Code\*" extractRegexText="([0-9]+)" verifyText="PROOF OF IDENTITY">
+				</rule>
+				<rule type="regex" pageNumber="8"
+					  textOne="Pin/Post Code\*"
+					  textTwo="Code\*" extractRegexText="([0-9]+)" verifyText="Local Address Details">
+				</rule>
+			</rules>
+		</field>
+
+		<field name="ifscCode" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="10"
+					  textOne="IFSC Code"
+					  textTwo="i. Photocopy" verifyText="ADDITIONAL KYC DETAILS FOR DEMAT">
+				</rule>
+			</rules>
+		</field>
+		<field name="gender" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="maritialStatus" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="annualincome" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="11">
+				</rule>
+			</rules>
+		</field>
+		<field name="occupation" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="annualIncomeCode" fieldType="CHECKBOX" fieldMapped="annualincome" engine="awsocr">
+			<rules>
+				<rule pageNumber="11">
+				</rule>
+			</rules>
+		</field>
+		<field name="occupationCode" fieldType="CHECKBOX" fieldMapped="occupation" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="kraVerified" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="ANY"
+					  textOne="✔"
+					  textTwo="PAN:" verifyText="KRA VERIFIED">
+				</rule>
+			</rules>
+		</field>
+		<field name="pennyDropVerified" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="ANY"
+					  textOne="PROOF OF BANK ACCOUNT"
+					  textTwo="Bank ✔" verifyText="Penny Drop Verified">
+				</rule>
+			</rules>
+		</field>
+	</template>
+
+	<template name="paytm_kyc_kra" mainPageText="KNOW YOUR CLIENT (KYC)"
+			  proofInfoPageStartIndex="1" proofInfoLastPageText="KNOW YOUR CLIENT (KYC)">
+		<field name="fullName" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="1"
+					  textOne="Name of Applicant"
+					  textTwo="Maiden Name" verifyText="IDENTITY DETAILS">
+				</rule>
+
+				<rule type="regex" pageNumber="8"
+					  textOne="Name of the Customer"
+					  textTwo="PAN Number" verifyText="SIGNATURE DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="panNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="Number"
+					  textTwo="Voter" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+					  removeChars=" ">
+				</rule>
+
+				<rule type="regex" pageNumber="7"
+					  textOne="PAN:"
+					  textTwo="Name:" extractRegexText="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+				>
+				</rule>
+			</rules>
+		</field>
+		<field name="country" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="Country"
+					  textTwo="State"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+
+		<field name="state" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="State"
+					  textTwo="Country"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="city" engine="itext">
+			<rules>
+				<rule type="textAbove" pageNumber="2"
+					  textOne="City/Town"
+					  line="1"  checkinRawText="true">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="fatherHusbandName" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="1"
+					  textOne="Father/Spouse’s"
+					  textTwo="Name" >
+				</rule>
+				<rule type="regex" pageNumber="1"
+					  textOne="Father/Spouse’s" removeChars="Name"
+					  textTwo="3" checkinRawText="true">
+				</rule>
+			</rules>
+		</field>
+		<field name="email" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="No."
+					  textTwo="Tel" extractRegexText="([a-zA-Z0-9.]+)@([a-zA-Z0-9\.]+)" verifyText="PROOF OF IDENTITY">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="correspondanceAddress" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="1. Address\*"
+					  textTwo="City/Town/Village" removeChars="(Line\s\d)" verifyText="PROOF OF IDENTITY">
+				</rule>
+			</rules>
+		</field>
+
+		<field name="mobileNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="Mobile No."
+					  textTwo="Fax" extractRegexText="([0-9]{10})" verifyText="PROOF OF IDENTITY">
+				</rule>
+
+			</rules>
+		</field>
+		<field name="dateOfBirth" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="1"
+					  textOne="Date of birth"
+					  textTwo="c. Marital Status" removeChars=" " verifyText="IDENTITY DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="bankAccountNumber" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="10"
+					  textOne="Account No."
+					  textTwo="Account Type" verifyText="ADDITIONAL KYC DETAILS">
+				</rule>
+			</rules>
+		</field>
+		<field name="pinCode" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="2"
+					  textOne="Pin/Post Code\*"
+					  textTwo="Code\*" extractRegexText="([0-9]+)" >
+				</rule>
+
+			</rules>
+		</field>
+
+		<field name="ifscCode" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="10"
+					  textOne="IFSC Code"
+					  textTwo="i. Photocopy" verifyText="ADDITIONAL KYC DETAILS FOR DEMAT">
+				</rule>
+			</rules>
+		</field>
+		<field name="gender" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="maritialStatus" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="annualincome" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="11">
+				</rule>
+			</rules>
+		</field>
+		<field name="occupation" fieldType="CHECKBOX" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="annualIncomeCode" fieldType="CHECKBOX" fieldMapped="annualincome" engine="awsocr">
+			<rules>
+				<rule pageNumber="11">
+				</rule>
+			</rules>
+		</field>
+		<field name="occupationCode" fieldType="CHECKBOX" fieldMapped="occupation" engine="awsocr">
+			<rules>
+				<rule pageNumber="6">
+				</rule>
+			</rules>
+		</field>
+		<field name="kraVerified" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="ANY"
+					  textOne="✔"
+					  textTwo="PAN:" verifyText="KRA VERIFIED">
+				</rule>
+			</rules>
+		</field>
+		<field name="pennyDropVerified" engine="itext">
+			<rules>
+				<rule type="regex" pageNumber="ANY"
+					  textOne="PROOF OF BANK ACCOUNT"
+					  textTwo="Bank ✔" verifyText="Penny Drop Verified">
+				</rule>
+			</rules>
+		</field>
+	</template>
+
+</scrapper>
+

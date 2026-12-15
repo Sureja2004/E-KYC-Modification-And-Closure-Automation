@@ -1,0 +1,66 @@
+<scrapper>
+    <findTemplate text="Trading Client ID" page="1" templateName="FyersAccountClosureForm" />
+
+    <!-- Fyers account closure form. Keep the field names aligned with the shared closure JSON schema. -->
+    <template name="FyersAccountClosureForm" mainPageText="Account Closure Request Form">
+        <field name="dpId" fieldRole="dpId" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)DP\s*ID\s+((?:IN\d{6}|\d{8}))\s+Client\s*ID" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Client\s*ID\s+(\d{8})" />
+            </rules>
+        </field>
+        <field name="holder1Name" fieldRole="holder1Name" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Name\s+of\s+the\s+First\s*/\s*Sole\s+Holder\s*[:\-]?\s*(.*?)\s*Name\s+of\s+the\s+Second\s+Holder" />
+            </rules>
+        </field>
+        <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      removeChars="(?i)Name\s+of\s+the\s+Third\s+Holder\s*|Address\s+for\s+Correspondence\s*|\bCity\b"
+                      expression="(?is)Name\s+of\s+the\s+Third\s+Holder\s*(.*?)\s*City\b" />
+            </rules>
+        </field>
+        <field name="correspondenceCity" fieldRole="correspondenceCity" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)\bCity\s+([A-Za-z][A-Za-z .'-]*?)\s+State\b" />
+            </rules>
+        </field>
+        <field name="correspondenceState" fieldRole="correspondenceState" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)\bState\s+([A-Za-z][A-Za-z .'-]*?)\s+PIN\b" />
+            </rules>
+        </field>
+        <field name="correspondencePinCode" fieldRole="correspondencePinCode" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)\bPIN\s+(\d{6})\b" />
+            </rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSign" />
+            </rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSignDate" />
+            </rules>
+        </field>
+        <field name="closureReason" fieldRole="closureReason" engine="itext">
+            <rules>
+                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                      expression="(?is)Reasons\s+for\s+Closing\s+the\s+Account\s*[:\-]?\s*(.*?)\s*Balance\s+remaining\s+in\s+the\s+account" />
+            </rules>
+        </field>
+    </template>
+</scrapper>

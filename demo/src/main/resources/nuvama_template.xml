@@ -1,0 +1,1213 @@
+<scrapper>
+
+    <!--
+      For new output values, add outputGroup to the extraction field. The shared
+      output builder will emit it without a Nuvama Java change. Use outputField
+      or outputName only when the public attribute name differs from fieldRole.
+    -->
+
+    <!-- Nuvama DDPI is identified by its own first-page heading. -->
+    <findTemplate text="DEMAT DEBIT AND PLEDGE INSTRUCTION" page="1" templateName="NuvamaDDPI" />
+    <findTemplate text="Nuvama Wealth and Investment Limited" page="1" templateName="NuvamaNomination" />
+    <findTemplate text="Target Account Details" page="1" templateName="NuvamaClosureTransfer" />
+
+    <!-- Nomination is a replacement form, so parsed values are recorded as new values only. -->
+    <template name="NuvamaNomination" mainPageText="NOMINATION FORM">
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext" outputGroup="common" outputField="eSignPresent">
+            <rules>
+                <rule pageNumber="ANY" verifyText="NOMINATION FORM" type="eSignStatus" />
+            </rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}" fallbackPages="2,3">
+            <rules>
+                <rule pageNumber="ANY" verifyText="NOMINATION FORM" type="eSign" />
+            </rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" fallbackPages="2,3" fallbackValueField="firstHolderName">
+            <rules>
+                <rule pageNumber="ANY" verifyText="NOMINATION FORM" type="eSignDate" />
+            </rules>
+        </field>
+        <field name="nominationDate" fieldRole="nominationDate" engine="tabula" outputGroup="common" outputField="nominationDate" outputTransform="nominationDate">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NOMINATION FORM"
+                      tableIndex="1"
+                      rowIndex="0"
+                      cellIndex="2"
+                      cellIndexEnd="20"
+                      extractRegexText="(\dD\dD\dM\dM\dY\dY\dY\dY)" />
+            </rules>
+        </field>
+        <field name="uccCode" fieldRole="uccCode" engine="tabula" outputGroup="common" outputField="uccCode">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NOMINATION FORM"
+                      tabulaAlgorithm="spreadsheet"
+                      tableIndex="-1"
+                      rowIndex="0"
+                      cellIndex="-1"
+                      hintText="UCC"
+                      extractRegexText="(?i)([A-Z0-9]{8})" />
+            </rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="tabula" outputGroup="common" outputField="dpId" outputTransform="ensureindpid">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NOMINATION FORM"
+                      tableIndex="3"
+                      rowIndex="0"
+                      cellIndex="6"
+                      extractRegexText="(?i)((?:IN)?\d{8,16})" />
+            </rules>
+        </field>
+        <field name="dpIdAlternate" fieldRole="dpIdAlternate" engine="tabula" outputGroup="common" outputField="dpId" outputTransform="ensureindpid">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NOMINATION FORM"
+                      tableIndex="2"
+                      rowIndex="0"
+                      cellIndex="6"
+                      extractRegexText="(?i)((?:IN)?\d{8,16})" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="tabula" outputGroup="common" outputField="clientId">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NOMINATION FORM"
+                      tabulaAlgorithm="spreadsheet"
+                      tableIndex="-1"
+                      rowIndex="0"
+                      cellIndex="-1"
+                      hintText="Client ID"
+                      extractRegexText="(?i)([A-Z0-9]{8})" />
+            </rules>
+        </field>
+        <field name="firstHolderName" fieldRole="firstHolderName" engine="tabula" outputGroup="common" outputField="holderName">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="First Holder Name"
+                      tableIndex="3"
+                      rowIndex="2"
+                      cellIndex="0" />
+            </rules>
+        </field>
+        <field name="firstHolderNameAlternate" fieldRole="firstHolderNameAlternate" engine="tabula" outputGroup="common" outputField="holderName">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="First Holder Name"
+                      tableIndex="2"
+                      rowIndex="2"
+                      cellIndex="0" />
+            </rules>
+        </field>
+        <field name="secondHolderName" fieldRole="secondHolderName" engine="tabula" outputGroup="common" outputField="secondHolderName">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Second Holder Name"
+                      tableIndex="3"
+                      rowIndex="4"
+                      cellIndex="0" />
+            </rules>
+        </field>
+        <field name="thirdHolderName" fieldRole="thirdHolderName" engine="tabula" outputGroup="common" outputField="thirdHolderName">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Third Holder Name"
+                      tableIndex="3"
+                      rowIndex="6"
+                      cellIndex="0" />
+            </rules>
+        </field>
+
+        <field name="nominee1Name" fieldRole="nominee1Name" engine="tabula" outputGroup="nomination" outputField="nominee1Name">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="1"
+                      removeChars="\n" />
+            </rules>
+        </field>
+        <field name="nominee1Relationship" fieldRole="nominee1Relationship" engine="tabula" outputGroup="nomination" outputField="nominee1Relationship">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="2" />
+            </rules>
+        </field>
+        <field name="nominee1SharePercentage" fieldRole="nominee1SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee1SharePercentage">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="4"
+                      extractRegexText="(\d{1,3}(?:\.\d{1,2})?)" />
+            </rules>
+        </field>
+        <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee1DateOfBirth" outputTransform="dateyyyymmdd">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="3"
+                      extractRegexText="(\d{2}/\d{2}/\d{4}|\d{2}-\d{2}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee1DobText" fieldRole="nominee1DobText" engine="tabula" outputGroup="nomination" outputField="nominee1DateOfBirth" outputTransform="nomineedobtext">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="3"
+                      extractRegexText="(\d{1,2}-[A-Za-z]{3}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee1Mobile" fieldRole="nominee1Mobile" engine="tabula" outputGroup="nomination" outputField="nominee1Mobile">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="5"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="nominee1Email" fieldRole="nominee1Email" engine="tabula" outputGroup="nomination" outputField="nominee1Email">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 1"
+                      tableIndex="4"
+                      rowIndex="7"
+                      cellIndex="6"
+                      removeChars="\n" />
+            </rules>
+        </field>
+
+        <field name="nominee2Name" fieldRole="nominee2Name" engine="tabula" outputGroup="nomination" outputField="nominee2Name">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="1"
+                      removeChars="\n" />
+            </rules>
+        </field>
+        <field name="nominee2Relationship" fieldRole="nominee2Relationship" engine="tabula" outputGroup="nomination" outputField="nominee2Relationship">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="2" />
+            </rules>
+        </field>
+        <field name="nominee2SharePercentage" fieldRole="nominee2SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee2SharePercentage">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="4"
+                      extractRegexText="(\d{1,3}(?:\.\d{1,2})?)" />
+            </rules>
+        </field>
+        <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee2DateOfBirth" outputTransform="dateyyyymmdd">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="3"
+                      extractRegexText="(\d{2}/\d{2}/\d{4}|\d{2}-\d{2}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee2DobText" fieldRole="nominee2DobText" engine="tabula" outputGroup="nomination" outputField="nominee2DateOfBirth" outputTransform="nomineedobtext">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="3"
+                      extractRegexText="(\d{1,2}-[A-Za-z]{3}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee2Mobile" fieldRole="nominee2Mobile" engine="tabula" outputGroup="nomination" outputField="nominee2Mobile">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="5"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="nominee2Email" fieldRole="nominee2Email" engine="tabula" outputGroup="nomination" outputField="nominee2Email">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nominee 2"
+                      tableIndex="4"
+                      rowIndex="14"
+                      cellIndex="6"
+                      removeChars="\n" />
+            </rules>
+        </field>
+
+        <field name="nominee3Name" fieldRole="nominee3Name" engine="tabula" outputGroup="nomination" outputField="nominee3Name">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="1"
+                      removeChars="\n" />
+            </rules>
+        </field>
+        <field name="nominee3Relationship" fieldRole="nominee3Relationship" engine="tabula" outputGroup="nomination" outputField="nominee3Relationship">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="2" />
+            </rules>
+        </field>
+        <field name="nominee3SharePercentage" fieldRole="nominee3SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee3SharePercentage">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="4"
+                      extractRegexText="(\d{1,3}(?:\.\d{1,2})?)" />
+            </rules>
+        </field>
+        <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee3DateOfBirth" outputTransform="dateyyyymmdd">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="3"
+                      extractRegexText="(\d{2}/\d{2}/\d{4}|\d{2}-\d{2}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee3DobText" fieldRole="nominee3DobText" engine="tabula" outputGroup="nomination" outputField="nominee3DateOfBirth" outputTransform="nomineedobtext">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="3"
+                      extractRegexText="(\d{1,2}-[A-Za-z]{3}-\d{4})" />
+            </rules>
+        </field>
+        <field name="nominee3Mobile" fieldRole="nominee3Mobile" engine="tabula" outputGroup="nomination" outputField="nominee3Mobile">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="5"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+        <field name="nominee3Email" fieldRole="nominee3Email" engine="tabula" outputGroup="nomination" outputField="nominee3Email">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="Nominee 3"
+                      tableIndex="0"
+                      rowIndex="0"
+                      cellIndex="6"
+                      removeChars="\n" />
+            </rules>
+        </field>
+    </template>
+
+    <!-- Nuvama DDPI identity details and the four purpose-specific signatures. -->
+    <template name="NuvamaDDPI" mainPageText="DEMAT DEBIT AND PLEDGE INSTRUCTION">
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext" outputGroup="common" outputField="eSignPresent">
+            <rules><rule pageNumber="1" verifyText="DEMAT DEBIT AND PLEDGE INSTRUCTION" type="eSignStatus" /></rules>
+        </field>
+        <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}" fallbackPages="2,3">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Digitally Signed by:" type="eSign" signatureIndex="0" />
+                <rule pageNumber="2" type="eSign" signatureIndex="0" />
+                <rule pageNumber="3" type="eSign" signatureIndex="0" />
+            </rules>
+        </field>
+        <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" fallbackPages="2,3" fallbackValueField="holderName">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Digitally Signed by:" type="eSignDate" signatureIndex="0" />
+                <rule pageNumber="2" type="eSignDate" signatureIndex="0" />
+                <rule pageNumber="3" type="eSignDate" signatureIndex="0" />
+            </rules>
+        </field>
+        <field name="uccCode" fieldRole="uccCode" engine="itext" outputGroup="common" outputField="uccCode">
+            <rules><rule pageNumber="1" verifyText="Trading Account No."
+                          expression="(?is)([0-9]{8})\s+Trading\s+Account\s+No\.?" /></rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="itext" outputEnabled="false">
+            <rules>
+                <rule pageNumber="1" verifyText="DP ID CDSL"
+                      expression="(?is)DP\s+ID\s+CDSL\s*([0-9]{8})" />
+                <rule pageNumber="1" verifyText="DP ID NSDL"
+                      expression="(?is)DP\s+ID\s+NSDL\s*(IN[0-9]{6})" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="itext" outputEnabled="false">
+            <rules><rule pageNumber="1" verifyText="Demat Account No."
+                          expression="(?is)Demat\s+Account\s+No\.?\s*([0-9]{8})" /></rules>
+        </field>
+        <field name="boId" fieldRole="boId" engine="derived" outputGroup="common" outputField="boId" operation="concat" sourceFields="dpId,clientId" />
+
+        <field name="holderName" fieldRole="holderName" engine="itext" outputGroup="common" outputField="holderName">
+            <rules><rule pageNumber="1" verifyText="Name of Client/First Holder"
+                          expression="(?is)Name\s+of\s+Client\s*/\s*First\s+Holder\s+([A-Z][A-Z .'-]+?)\s+\." /></rules>
+        </field>
+        <field name="esignNameTransfer" fieldRole="esignNameTransfer" engine="itext" outputGroup="common" outputName="esignNameTransfer">
+            <rules><rule pageNumber="ANY" verifyText="Transfer of securities" type="eSign" signatureIndex="0" /></rules>
+        </field>
+        <field name="esigndateTransfer" fieldRole="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer" outputTransform="dateyyyymmdd" fallbackValueField="name,holderName,firstHolderName">
+            <rules><rule pageNumber="ANY" verifyText="Transfer of securities" type="eSignDate" signatureIndex="0" /><rule pageNumber="ANY" type="eSignDate" signatureIndex="0" /></rules>
+        </field>
+        <field name="esignNamePledging" fieldRole="esignNamePledging" engine="itext" outputGroup="common" outputName="esignNamePledging">
+            <rules><rule pageNumber="ANY" verifyText="Pledging / re-pledging" type="eSign" signatureIndex="0" /></rules>
+        </field>
+        <field name="esigndatePledging" fieldRole="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging" outputTransform="dateyyyymmdd" fallbackValueField="name,holderName,firstHolderName">
+            <rules><rule pageNumber="ANY" verifyText="Pledging / re-pledging" type="eSignDate" signatureIndex="0" /></rules>
+        </field>
+        <field name="esignNameMutualFund" fieldRole="esignNameMutualFund" engine="itext" outputGroup="common" outputName="esignNameMutualFund">
+            <rules><rule pageNumber="ANY" verifyText="Mutual Fund transactions" type="eSign" signatureIndex="0" /></rules>
+        </field>
+        <field name="esigndateMutualFund" fieldRole="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund" outputTransform="dateyyyymmdd" fallbackValueField="name,holderName,firstHolderName">
+            <rules><rule pageNumber="ANY" verifyText="Mutual Fund transactions" type="eSignDate" signatureIndex="0" /></rules>
+        </field>
+        <field name="esignNameTendering" fieldRole="esignNameTendering" engine="itext" outputGroup="common" outputName="esignNameTendering">
+            <rules><rule pageNumber="ANY" verifyText="Tendering shares in open offers" type="eSign" signatureIndex="0" /></rules>
+        </field>
+        <field name="esigndateTendering" fieldRole="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering" outputTransform="dateyyyymmdd" fallbackValueField="name,holderName,firstHolderName">
+            <rules><rule pageNumber="ANY" verifyText="Tendering shares in open offers" type="eSignDate" signatureIndex="0" /></rules>
+        </field>
+    </template>
+
+    <template name="NuvamaModificationAddress"
+              mainPageText="I/We request you to make following additions/modifications"
+              proofInfoPageStartIndex="6"
+              proofInfoLastPageText="For office use only">
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="I/We request you to make following additions/modifications"
+                      type="eSignStatus" />
+            </rules>
+        </field>
+
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" fallbackValueField="name,holderName,firstHolderName">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="I/We request you to make following additions/modifications"
+                      type="eSignDate" />
+            </rules>
+        </field>
+
+        <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="I/We request you to make following additions/modifications"
+                      type="eSign" />
+            </rules>
+        </field>
+
+        <field name="modificationDate" fieldRole="modificationDate" engine="itext">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="I/We request you to make following additions/modifications"
+                      expression="\b(\d{2}-\d{2}-\d{4})\b" />
+            </rules>
+        </field>
+
+        <field name="uccCode" fieldRole="uccCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="8"
+                      rowIndex="0"
+                      cellIndex="0"
+                      cellIndexEnd="8"
+                      extractRegexText="NWIL Trading Code\s*(\d{8})" />
+            </rules>
+        </field>
+
+        <field name="boId" fieldRole="boId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL DP ID"
+                      tableIndex="9"
+                      rowIndex="0"
+                      cellIndex="0"
+                      cellIndexEnd="8"
+                      extractRegexText="NWIL DP ID\s*-\s*(\d{16})" />
+            </rules>
+        </field>
+
+        <field name="name" fieldRole="name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="10"
+                      rowIndex="0"
+                      cellIndex="1"
+                      removeChars="[.]"
+                      extractRegexText="([A-Za-z][A-Za-z '-]*)" />
+            </rules>
+        </field>
+
+        <!-- Contact details on page 2 are split into individual digit cells in Tabula. -->
+        <field name="existingMobileNumber" fieldRole="existingMobileNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="6. Contact Details"
+                      tableIndex="0"
+                      rowIndex="1"
+                      cellIndex="5"
+                      cellIndexEnd="14"
+                      removeChars="\s"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+
+        <field name="newMobileNumber" fieldRole="newMobileNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="6. Contact Details"
+                      tableIndex="0"
+                      rowIndex="1"
+                      cellIndex="18"
+                      cellIndexEnd="27"
+                      removeChars="\s"
+                      extractRegexText="(\d{10})" />
+            </rules>
+        </field>
+
+        <field name="existingEmailID" fieldRole="existingEmailID" engine="tabula">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="6. Contact Details"
+                      tableIndex="0"
+                      rowIndex="2"
+                      cellIndex="0" />
+            </rules>
+        </field>
+
+        <field name="newEmailID" fieldRole="newEmailID" engine="tabula">
+            <rules>
+                <rule pageNumber="2"
+                      verifyText="6. Contact Details"
+                      tableIndex="0"
+                      rowIndex="2"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <!-- Correspondence address: existing -->
+        <field name="correspondenceExistingAddress" fieldRole="correspondenceExistingAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="(?m)^([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingAddressLine2" fieldRole="correspondenceExistingAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="(?m)^[^\r\n]*\r?\n([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingAddressLine3" fieldRole="correspondenceExistingAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="(?m)^(?:[^\r\n]*\r?\n){2}([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="Pin Code:\s*(\d{6})" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingCity" fieldRole="correspondenceExistingCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="City:\s*(.*?)\s*State:" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingState" fieldRole="correspondenceExistingState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="State:\s*(.*?)\s*Country:" />
+            </rules>
+        </field>
+
+        <field name="correspondenceExistingCountry" fieldRole="correspondenceExistingCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="1"
+                      extractRegexText="Country:\s*(.*?)(?:\r?\n|$)" />
+            </rules>
+        </field>
+
+        <!-- Correspondence address: new -->
+        <field name="correspondenceNewAddress" fieldRole="correspondenceNewAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="(?m)^([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewAddressLine2" fieldRole="correspondenceNewAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="(?m)^[^\r\n]*\r?\n([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewAddressLine3" fieldRole="correspondenceNewAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="(?m)^(?:[^\r\n]*\r?\n){2}([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="Pin Code:\s*(\d{6})" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewCity" fieldRole="correspondenceNewCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="City:\s*(.*?)\s*State:" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewState" fieldRole="correspondenceNewState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="State:\s*(.*?)\s*Country:" />
+            </rules>
+        </field>
+
+        <field name="correspondenceNewCountry" fieldRole="correspondenceNewCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="2"
+                      cellIndex="2"
+                      extractRegexText="Country:\s*(.*?)(?:\r?\n|$)" />
+            </rules>
+        </field>
+
+        <!-- Permanent address: existing -->
+        <field name="permanentExistingAddress" fieldRole="permanentExistingAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="(?m)^([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingAddressLine2" fieldRole="permanentExistingAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="(?m)^[^\r\n]*\r?\n([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingAddressLine3" fieldRole="permanentExistingAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="(?m)^(?:[^\r\n]*\r?\n){2}([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="Pin Code:\s*(\d{6})" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="City:\s*(.*?)\s*State:" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingState" fieldRole="permanentExistingState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="State:\s*(.*?)\s*Country:" />
+            </rules>
+        </field>
+
+        <field name="permanentExistingCountry" fieldRole="permanentExistingCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="1"
+                      extractRegexText="Country:\s*(.*?)(?:\r?\n|$)" />
+            </rules>
+        </field>
+
+        <!-- Permanent address: new -->
+        <field name="permanentNewAddress" fieldRole="permanentNewAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2" />
+            </rules>
+        </field>
+
+        <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="(?m)^([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentNewAddressLine2" fieldRole="permanentNewAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="(?m)^[^\r\n]*\r?\n([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentNewAddressLine3" fieldRole="permanentNewAddressLine3" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="(?m)^(?:[^\r\n]*\r?\n){2}([^\r\n]+)" />
+            </rules>
+        </field>
+
+        <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="Pin Code:\s*(\d{6})" />
+            </rules>
+        </field>
+
+        <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="City:\s*(.*?)\s*State:" />
+            </rules>
+        </field>
+
+        <field name="permanentNewState" fieldRole="permanentNewState" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="State:\s*(.*?)\s*Country:" />
+            </rules>
+        </field>
+
+        <field name="permanentNewCountry" fieldRole="permanentNewCountry" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Address Details"
+                      tableIndex="54"
+                      rowIndex="4"
+                      cellIndex="2"
+                      extractRegexText="Country:\s*(.*?)(?:\r?\n|$)" />
+            </rules>
+        </field>
+
+        <!-- Bank details: existing -->
+        <field name="bankExistingName" fieldRole="bankExistingName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="5"
+                      cellIndex="3" />
+            </rules>
+        </field>
+
+        <field name="bankExistingAddress" fieldRole="bankExistingAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="7"
+                      cellIndex="3" />
+            </rules>
+        </field>
+
+        <field name="bankExistingAccountNumber" fieldRole="bankExistingAccountNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="11"
+                      cellIndex="3" />
+            </rules>
+        </field>
+
+        <field name="bankExistingIfsc" fieldRole="bankExistingIfsc" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tabulaAlgorithm="basic"
+                      tableIndex="0"
+                      rowIndex="28"
+                      cellIndex="1"
+                      removeChars="\s"
+                      extractRegexText="(?i)([A-Z]{4}0[A-Z0-9]{6})" />
+            </rules>
+        </field>
+
+        <!-- Bank details: new -->
+        <field name="bankNewName" fieldRole="bankNewName" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="5"
+                      cellIndex="4" />
+            </rules>
+        </field>
+
+        <field name="bankNewAddress" fieldRole="bankNewAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="7"
+                      cellIndex="4" />
+            </rules>
+        </field>
+
+        <field name="bankNewAccountNumber" fieldRole="bankNewAccountNumber" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tableIndex="27"
+                      rowIndex="11"
+                      cellIndex="4" />
+            </rules>
+        </field>
+
+        <field name="bankNewIfsc" fieldRole="bankNewIfsc" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="NWIL Trading Code"
+                      tabulaAlgorithm="basic"
+                      tableIndex="0"
+                      rowIndex="28"
+                      cellIndex="1"
+                      removeChars="\s"
+                      extractRegexText="(?i)[A-Z]{4}0[A-Z0-9]{6}.*?([A-Z]{4}0[A-Z0-9]{6})" />
+            </rules>
+        </field>
+
+        <!-- Address proof -->
+        <field name="addressAsPerProofAddressLine1" fieldRole="addressAsPerProofAddressLine1" engine="tabula">
+            <rules>
+                <rule pageNumber="5"
+                      verifyText="DigiLocker verified e-Aadhaar"
+                      tableIndex="0"
+                      rowIndex="8"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <field name="addressAsPerProofAddressLine2" fieldRole="addressAsPerProofAddressLine2" engine="tabula">
+            <rules>
+                <rule pageNumber="5"
+                      verifyText="DigiLocker verified e-Aadhaar"
+                      tableIndex="0"
+                      rowIndex="9"
+                      cellIndex="3" />
+            </rules>
+        </field>
+
+        <field name="proofCityDistrict" fieldRole="proofCityDistrict" engine="tabula">
+            <rules>
+                <rule pageNumber="5"
+                      verifyText="DigiLocker verified e-Aadhaar"
+                      tableIndex="0"
+                      rowIndex="10"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <field name="proofPinCode" fieldRole="proofPinCode" engine="tabula">
+            <rules>
+                <rule pageNumber="5"
+                      verifyText="DigiLocker verified e-Aadhaar"
+                      tableIndex="0"
+                      rowIndex="11"
+                      cellIndex="1" />
+            </rules>
+        </field>
+
+        <field name="proofState" fieldRole="proofState" engine="tabula">
+            <rules>
+                <rule pageNumber="5"
+                      verifyText="DigiLocker verified e-Aadhaar"
+                      tableIndex="0"
+                      rowIndex="11"
+                      cellIndex="3" />
+            </rules>
+        </field>
+
+    </template>
+
+    <!-- Nuvama closure templates. -->
+    <template name="NuvamaNormalClosure" mainPageText="Nuvama Wealth and Investment Limited">
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" fallbackValueField="name,holderName,firstHolderName">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Nuvama Wealth and Investment Limited" type="eSignDate" />
+            </rules>
+        </field>
+        <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Nuvama Wealth and Investment Limited" type="eSign" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="5"
+                      cellIndex="2"
+                      extractRegexText="(\d{8})" />
+            </rules>
+        </field>
+        <field name="name" fieldRole="name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="5"
+                      cellIndex="4" />
+            </rules>
+        </field>
+        <field name="boId" fieldRole="boId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="10"
+                      cellIndex="1"
+                      extractRegexText="(\d{16})" />
+            </rules>
+        </field>
+        <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="14"
+                      cellIndex="1" />
+            </rules>
+        </field>
+        <field name="city" fieldRole="city" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="15"
+                      cellIndex="6" />
+            </rules>
+        </field>
+        <field name="state" fieldRole="state" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="15"
+                      cellIndex="7" />
+            </rules>
+        </field>
+        <field name="pincode" fieldRole="pincode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="8"
+                      rowIndex="15"
+                      cellIndex="8"
+                      extractRegexText="(\d{6})" />
+            </rules>
+        </field>
+    </template>
+
+    <template name="NuvamaClosureTransfer" mainPageText="Nuvama Wealth and Investment Limited">
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" fallbackValueField="name,holderName,firstHolderName">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Nuvama Wealth and Investment Limited" type="eSignDate" />
+            </rules>
+        </field>
+        <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules>
+                <rule pageNumber="ANY" verifyText="Nuvama Wealth and Investment Limited" type="eSign" />
+            </rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="tabula" output="false">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="5"
+                      cellIndex="3"
+                      extractRegexText="(\d{8})" />
+            </rules>
+        </field>
+        <field name="name" fieldRole="name" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="5"
+                      cellIndex="7" />
+            </rules>
+        </field>
+        <field name="boId" fieldRole="boId" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="10"
+                      cellIndex="3"
+                      extractRegexText="(\d{16})" />
+            </rules>
+        </field>
+        <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="14"
+                      cellIndex="2" />
+            </rules>
+        </field>
+        <field name="city" fieldRole="city" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="15"
+                      cellIndex="1" />
+            </rules>
+        </field>
+        <field name="state" fieldRole="state" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="15"
+                      cellIndex="2" />
+            </rules>
+        </field>
+        <field name="pincode" fieldRole="pincode" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="15"
+                      cellIndex="4"
+                      extractRegexText="(\d{6})" />
+            </rules>
+        </field>
+        <field name="reasonForClosure" fieldRole="reasonForClosure" engine="tabula">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="17"
+                      cellIndex="1"
+                      extractRegexText="(?i)([a-z0-9][a-z0-9 ]*)" />
+            </rules>
+        </field>
+        <field name="targetDpId" fieldRole="targetDpId" engine="tabula"
+               outputGroup="targetAccount" outputField="dpId">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="20"
+                      cellIndex="4"
+                      extractRegexText="(\d{8})" />
+            </rules>
+        </field>
+        <field name="targetClientId" fieldRole="targetClientId" engine="tabula" output="false">
+            <rules>
+                <rule pageNumber="1"
+                      verifyText="Nuvama Wealth and Investment Limited"
+                      tableIndex="14"
+                      rowIndex="21"
+                      cellIndex="2"
+                      extractRegexText="(\d{8})" />
+            </rules>
+        </field>
+        <field name="targetBoId" fieldRole="targetBoId" engine="derived"
+               outputGroup="targetAccount" outputField="boId"
+               operation="concat" sourceFields="targetDpId,targetClientId" />
+        <field name="dpz5Pan" fieldRole="dpz5Pan" engine="itext"
+               outputGroup="targetAccount" outputField="pan">
+            <rules>
+                <rule pageNumber="ANY"
+                      verifyText="PAN details of first / sole Holder"
+                      expression="(?is)PAN\s+details\s+of\s+first\s*/?\s*sole\s+Holder\s+([A-Z]{5}\d{4}[A-Z])" />
+            </rules>
+        </field>
+    </template>
+</scrapper>

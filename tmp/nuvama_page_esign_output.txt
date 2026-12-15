@@ -1,0 +1,1076 @@
+=== Address1.json ===
+{
+  "sourceFile" : "Address1.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Correspondence & Permanent Address",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230014163150",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "45709780",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "addressLine1",
+    "oldValue" : "NO 8 341 CHANTI ENCLAVE T I FLR 4TH FLOORSHANTHI NAGAR GUDIVADA GUDIVADAKRISHNA",
+    "newValue" : "3 36 2 Yelakurru YelakurruYelakurru PamarruMandalamKrishna",
+    "isModified" : true
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "city",
+    "oldValue" : "Krishna",
+    "newValue" : "Krishna",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "state",
+    "oldValue" : "Andhra Pradesh",
+    "newValue" : "Andhra Pradesh",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "country",
+    "oldValue" : "India",
+    "newValue" : "India",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "pinCode",
+    "oldValue" : "521301",
+    "newValue" : "521156",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "addressLine1",
+    "oldValue" : "NO 8 341 CHANTI ENCLAVE T I FLR 4TH FLOORSHANTHI NAGAR GUDIVADA GUDIVADAKRISHNA",
+    "newValue" : "3 36 2 Yelakurru YelakurruYelakurru PamarruMandalamKrishna",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "city",
+    "oldValue" : "Krishna",
+    "newValue" : "Krishna",
+    "isModified" : false
+  }, {
+    "group" : "permanentAddress",
+    "name" : "state",
+    "oldValue" : "Andhra Pradesh",
+    "newValue" : "Andhra Pradesh",
+    "isModified" : false
+  }, {
+    "group" : "permanentAddress",
+    "name" : "country",
+    "oldValue" : "India",
+    "newValue" : "India",
+    "isModified" : false
+  }, {
+    "group" : "permanentAddress",
+    "name" : "pinCode",
+    "oldValue" : "521301",
+    "newValue" : "521156",
+    "isModified" : true
+  }, {
+    "group" : "addressAsPerProof",
+    "name" : "addressLine1",
+    "oldValue" : null,
+    "newValue" : "3-36/2, Yelakurru, Yelakurru",
+    "isModified" : false
+  }, {
+    "group" : "addressAsPerProof",
+    "name" : "addressLine2",
+    "oldValue" : null,
+    "newValue" : "Yelakurru,Pamarru Mandalam",
+    "isModified" : false
+  }, {
+    "group" : "addressAsPerProof",
+    "name" : "cityOrDistrict",
+    "oldValue" : null,
+    "newValue" : "Krishna",
+    "isModified" : false
+  }, {
+    "group" : "addressAsPerProof",
+    "name" : "pincode",
+    "oldValue" : null,
+    "newValue" : "521156",
+    "isModified" : false
+  }, {
+    "group" : "addressAsPerProof",
+    "name" : "state",
+    "oldValue" : null,
+    "newValue" : "Andhra Pradesh",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate5",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate6",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName4",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName5",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName6",
+    "oldValue" : null,
+    "newValue" : "SRUTHI KODE",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4, 5, 6 ],
+    "isModified" : false
+  } ]
+}
+Processed Address1 (37 fields, 6 pages)
+=== Address2.json ===
+{
+  "sourceFile" : "Address2.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Correspondence & Permanent Address",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230004747889",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "45055549",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "addressLine1",
+    "oldValue" : "W/O Gopal Hari Batra K H-189H Block New KaviNagar GhaziabadGHAZIABAD",
+    "newValue" : "C/O Gopal Hari BatraX-401 Third Floor AnupamApartmentNear Hedgewar Hospital East Arjun Nagar-----New Delhi",
+    "isModified" : true
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "city",
+    "oldValue" : "GHAZIABAD",
+    "newValue" : "New Delhi",
+    "isModified" : true
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "state",
+    "oldValue" : "Uttar Pradesh",
+    "newValue" : "Delhi",
+    "isModified" : true
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "country",
+    "oldValue" : "India",
+    "newValue" : "India",
+    "isModified" : false
+  }, {
+    "group" : "correspondenceAddress",
+    "name" : "pinCode",
+    "oldValue" : "201002",
+    "newValue" : "110032",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "addressLine1",
+    "oldValue" : "W/O Gopal Hari Batra K H-189H Block New KaviNagar GhaziabadGHAZIABAD",
+    "newValue" : "C/O Gopal Hari BatraX-401 Third Floor AnupamApartmentNear Hedgewar Hospital East Arjun Nagar-----New Delhi",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "city",
+    "oldValue" : "GHAZIABAD",
+    "newValue" : "New Delhi",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "state",
+    "oldValue" : "Uttar Pradesh",
+    "newValue" : "Delhi",
+    "isModified" : true
+  }, {
+    "group" : "permanentAddress",
+    "name" : "country",
+    "oldValue" : "India",
+    "newValue" : "India",
+    "isModified" : false
+  }, {
+    "group" : "permanentAddress",
+    "name" : "pinCode",
+    "oldValue" : "201002",
+    "newValue" : "110032",
+    "isModified" : true
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate5",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate6",
+    "oldValue" : null,
+    "newValue" : "20260924",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName4",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName5",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName6",
+    "oldValue" : null,
+    "newValue" : "AASTHA BATRA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4, 5, 6 ],
+    "isModified" : false
+  } ]
+}
+Processed Address2 (32 fields, 6 pages)
+=== Bank Modification.json ===
+{
+  "sourceFile" : "Bank Modification.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Bank Details",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230004812998",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "80123460",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "ABHAY KUMAR PARAKH",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260930",
+    "isModified" : false
+  }, {
+    "group" : "bank",
+    "name" : "name",
+    "oldValue" : "HDFC BANK LTD",
+    "newValue" : "IDFC FIRST BANK LTD",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "address",
+    "oldValue" : "31, G.C. AVENUE 1ST FLOOR, ELEGANCE BUILDINGKOLKATA",
+    "newValue" : "KOLKATA LAKE TOWN BRANCH GROUND FLOOR P878 BLOCK A L KOLKA",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "accountNumber",
+    "oldValue" : "03821000030586",
+    "newValue" : "10077555416",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "ifsc",
+    "oldValue" : "HDFC0000382",
+    "newValue" : "IDFB0060114",
+    "isModified" : true
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260930",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260930",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260930",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260930",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "ABHAY KUMAR PARAKH",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "ABHAY KUMAR PARAKH",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "ABHAY KUMAR PARAKH",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName4",
+    "oldValue" : null,
+    "newValue" : "ABHAY KUMAR PARAKH",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4 ],
+    "isModified" : false
+  } ]
+}
+Processed Bank Modification (18 fields, 4 pages)
+=== Bank.json ===
+{
+  "sourceFile" : "Bank.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Bank Details",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230017172972",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "70353506",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "bank",
+    "name" : "name",
+    "oldValue" : "STATE BANK OF INDIA",
+    "newValue" : "STATE BANK OF INDIA",
+    "isModified" : false
+  }, {
+    "group" : "bank",
+    "name" : "address",
+    "oldValue" : "NA NA NA NA",
+    "newValue" : "MALDA MALDA",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "accountNumber",
+    "oldValue" : "32292068014",
+    "newValue" : "11175460332",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "ifsc",
+    "oldValue" : "SBIN0014547",
+    "newValue" : "SBIN0000129",
+    "isModified" : true
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName4",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4 ],
+    "isModified" : false
+  } ]
+}
+Processed Bank (18 fields, 4 pages)
+
+
+
+
+=== Closure cum transfer.json ===
+{
+  "sourceFile" : "Closure cum transfer.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "NuvamaNormalClosure",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4 ],
+    "isModified" : false
+  } ]
+}
+Processed Closure cum transfer (5 fields, 4 pages)
+=== DDPI (2).json ===
+{
+  "sourceFile" : "DDPI (2).pdf",
+  "formType" : "Nuvama DDPI",
+  "modificationType" : "DDPI",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230009411263",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "45310063",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "KUNDAN KUMAR",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDateTransfer1",
+    "oldValue" : null,
+    "newValue" : "20260929",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDatePledging2",
+    "oldValue" : null,
+    "newValue" : "20260929",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDateMutualFund3",
+    "oldValue" : null,
+    "newValue" : "20260929",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNameTransfer1",
+    "oldValue" : null,
+    "newValue" : "KUNDAN KUMAR",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNamePledging2",
+    "oldValue" : null,
+    "newValue" : "KUNDAN KUMAR",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNameMutualFund3",
+    "oldValue" : null,
+    "newValue" : "KUNDAN KUMAR",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3 ],
+    "isModified" : false
+  } ]
+}
+Processed DDPI (2) (10 fields, 3 pages)
+=== DDPI.json ===
+{
+  "sourceFile" : "DDPI.pdf",
+  "formType" : "Nuvama DDPI",
+  "modificationType" : "DDPI",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230015304828",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "45785994",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "MADHURI KANKANALA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDateTransfer1",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDatePledging2",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDateMutualFund3",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNameTransfer1",
+    "oldValue" : null,
+    "newValue" : "MADHURI KANKANALA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNamePledging2",
+    "oldValue" : null,
+    "newValue" : "MADHURI KANKANALA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignNameMutualFund3",
+    "oldValue" : null,
+    "newValue" : "MADHURI KANKANALA",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3 ],
+    "isModified" : false
+  } ]
+}
+Processed DDPI (10 fields, 3 pages)
+=== Mobile and email (2).json ===
+{
+  "sourceFile" : "Mobile and email (2).pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Mobile & Email",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230001244663",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "50058956",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "JAYSHREEBEN RASIKBHAI JOSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260820",
+    "isModified" : false
+  }, {
+    "group" : "contact",
+    "name" : "mobileNumber",
+    "oldValue" : "7990562384",
+    "newValue" : "7990562384",
+    "isModified" : false
+  }, {
+    "group" : "contact",
+    "name" : "emailID",
+    "oldValue" : "JAYSHREEJ302@GMAIL.COM",
+    "newValue" : "jayshreeben7106@gmail.com",
+    "isModified" : true
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260820",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260820",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260820",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "JAYSHREEBEN RASIKBHAI JOSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "JAYSHREEBEN RASIKBHAI JOSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "JAYSHREEBEN RASIKBHAI JOSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3 ],
+    "isModified" : false
+  } ]
+}
+Processed Mobile and email (2) (13 fields, 3 pages)
+=== Mobile and email.json ===
+{
+  "sourceFile" : "Mobile and email.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Mobile & Email",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230015939846",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "45848528",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "ANNIMA GOYAL",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "contact",
+    "name" : "mobileNumber",
+    "oldValue" : "9915771399",
+    "newValue" : "9658900069",
+    "isModified" : true
+  }, {
+    "group" : "contact",
+    "name" : "emailID",
+    "oldValue" : "nidhish.mgg@gmail.com",
+    "newValue" : "rohitdisi@gmail.com",
+    "isModified" : true
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate3",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate4",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "ANNIMA GOYAL",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "ANNIMA GOYAL",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName3",
+    "oldValue" : null,
+    "newValue" : "ANNIMA GOYAL",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName4",
+    "oldValue" : null,
+    "newValue" : "ANNIMA GOYAL",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2, 3, 4 ],
+    "isModified" : false
+  } ]
+}
+Processed Mobile and email (14 fields, 4 pages)
+=== Nomination.json ===
+{
+  "sourceFile" : "Nomination.pdf",
+  "formType" : "Bajaj nomination form",
+  "modificationType" : "Nomination",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ ],
+    "isModified" : false
+  } ]
+}
+Processed Nomination (1 fields, 2 pages)
+=== Normal Closure.json ===
+{
+  "sourceFile" : "Normal Closure.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "NuvamaNormalClosure",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230017003398",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "clientId",
+    "oldValue" : null,
+    "newValue" : "70275628",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "correspondenceAddress",
+    "oldValue" : null,
+    "newValue" : "DULI CHAND APARTMENT 378/A,FIRST FLOOR CHIRAG,",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate1",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignDate2",
+    "oldValue" : null,
+    "newValue" : "20260831",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName1",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignName2",
+    "oldValue" : null,
+    "newValue" : "Shreya  Mukherjee",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "esignOnPageNumbers",
+    "oldValue" : null,
+    "newValue" : [ 1, 2 ],
+    "isModified" : false
+  } ]
+}
+Processed Normal Closure (7 fields, 2 pages)

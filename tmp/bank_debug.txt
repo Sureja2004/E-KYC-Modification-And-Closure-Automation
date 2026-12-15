@@ -1,0 +1,109 @@
+ITEXT DEBUG - page 1 ---
+Nuvama Wealth and Investment Limited (Formerly known as Edelweiss Broking Limted) 
+Registered Office: 2nd Floor, Office No. 201 to 203, Zodiac Plaza, Xavier College Road, Off C G Road, Ahmedabad-380009 Contact : 079 4001 9900 / 6662 9900 
+Correspondence Office Address: 801-804, Wing A, Building No. 3, Inspire BKC, G Block, BandraKurla Complex, Bandra East, Mumbai-400 051 Contact at +91-22-66203030
+Broking services offered by Nuvama Wealth and Investment Limited under SEBI Registration No.: INZOOOOO5231 (Member of NSE, BSE, MSEI, MCX and NCDEX). Depository 
+Participant SEBI Registration No.: IN-DP-656-2021 with NSDL having DP ID: IN302201 & IN303719 and with CDSL having DP ID: 12032300. Customer care: 1800-102-3335 or write 
+to us at helpdesk@nuvama.com for Trading queries and dpservicesnwil@nuvama.com for DP queries and Website: www.nuvamawealth.com. Customer Care : 1800-102-3335. 
+Investor Grievance No: 040-41151621. Email ID : complianceofficer.nwil@nuvama.com / nwil.dpcompliance@nuvama.com
+Ver: June, 2023
+01-09-2026
+I/We request you to make following additions/modifications to my/our account in your records.
+PLEASE FILL ALL THE DETAILS IN BLOCK LETTERS IN ENGLISH. Please mark ( 3) on the appropriate column.
+1918205
+01-01-1963
+A D S P B 1 2 2 9 M
+NIRODE RANJAN BAKSHI
+7 0 3 5 3 5 6 1 7 1 7 9 7 2
+0 2
+NWIL Trading Code NWIL DP ID - 12032300
+NWIL DP ID - IN 303719 NWIL DP ID - IN 302201
+DEBASIS BAKSHI
+Signature / Signature / Signature /
+Thumb Impression Thumb Impression Thumb Impression
+1.  Annual Income
+Income Range to be updated on Annual Basis
+2.  Change in Name
+3.  Update Date of Birth
+STATE BANK OF INDIA
+STATE BANK OF INDIA
+NA NA NA NA MALDA   MALDA
+32292068014 11175460332
+Change of default*
+Bank default
+Note*: For availing ECS facility, MICR code is mandatory. The 9 digit code of the bank & branch appearing on the cheque issued by the bank.
+S I 0 0 1 4 5 4 7 B I N 0 0 0 0 1 2 9
+B N S
+*Default bank account for a trading or demat account means the bank account where funds payout and cash corporate actions like dividend, etc will be credited.
+5.  Address Details
+Pin Code: City: Pin Code: City:
+State: Country: State: Country:
+Pin Code: City: Pin Code: City:
+State: Country: State: Country:
+Ver: June 2023
+{
+  "sourceFile" : "Bank.pdf",
+  "formType" : "Nuvama account modification",
+  "modificationType" : "Bank Details",
+  "fields" : [ {
+    "group" : "common",
+    "name" : "eSignPresent",
+    "oldValue" : null,
+    "newValue" : "true",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "boId",
+    "oldValue" : null,
+    "newValue" : "1203230017172972",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "uccCode",
+    "oldValue" : null,
+    "newValue" : "70353506",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "holderName",
+    "oldValue" : null,
+    "newValue" : "DEBASIS BAKSHI",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "eSignDate",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "common",
+    "name" : "modificationDate",
+    "oldValue" : null,
+    "newValue" : "20260901",
+    "isModified" : false
+  }, {
+    "group" : "bank",
+    "name" : "name",
+    "oldValue" : "STATE BANK OF INDIA",
+    "newValue" : "STATE BANK OF INDIA",
+    "isModified" : false
+  }, {
+    "group" : "bank",
+    "name" : "address",
+    "oldValue" : "NA NA NA NA",
+    "newValue" : "MALDA MALDA",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "accountNumber",
+    "oldValue" : "32292068014",
+    "newValue" : "11175460332",
+    "isModified" : true
+  }, {
+    "group" : "bank",
+    "name" : "ifsc",
+    "oldValue" : "SBIN0014547",
+    "newValue" : "SBIN0000129",
+    "isModified" : true
+  } ]
+}

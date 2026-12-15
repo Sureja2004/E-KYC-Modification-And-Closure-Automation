@@ -1,0 +1,34 @@
+{
+  "6": {
+    "gender": [
+      "Male",
+      "Female",
+      "Transgender"
+    ],
+    "maritialStatus": [
+      "Single",
+      "Married"
+    ],
+    "occupation": [
+      "Private Sector",
+      "Public Sector",
+      "Government Sector",
+      "Not Categorized",
+      "Professional",
+      "Self Employed",
+      "Retired",
+      "Housewife",
+      "Student"
+    ]
+  },
+  "11": {
+    "annualincome": [
+      "< 1 Lac",
+      "1-5 Lacs",
+      "5-10 Lacs",
+      "10-25 Lacs",
+      "25 Lacs- 1 Cr",
+      "> 1 Cr"
+    ]
+  }
+}

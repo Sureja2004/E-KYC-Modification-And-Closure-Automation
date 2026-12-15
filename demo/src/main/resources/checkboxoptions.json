@@ -1,0 +1,72 @@
+{
+  "3": {
+    "gender": [
+      "MALE",
+      "FEMALE",
+      "T - TRANSGENDER"
+    ],
+    "maritialStatus": [
+      "MARRIED",
+      "UNMARRIED",
+      "OTHERS"
+    ]
+  },
+  "4": {
+    "gender": [
+      "MALE",
+      "FEMALE",
+      "T - TRANSGENDER"
+    ],
+    "maritialStatus": [
+      "MARRIED",
+      "UNMARRIED",
+      "OTHERS"
+    ]
+  },
+  "5": {
+    "occupation": [
+      "PRIVATE SECTOR SERVICE",
+      "PUBLIC SECTOR",
+      "PROFESSIONAL",
+      "HOUSEWIFE",
+      "STUDENT",
+      "GOVERNMENT SERVICE",
+      "AGRICULTURIST",
+      "BUSINESS",
+      "RETIRED",
+      "OTHER"
+    ],
+    "annualincome": [
+      "BELOW 1 LAC",
+      "1 - 5 LAC",
+      "5 - 10 LAC",
+      "10 - 25 LAC",
+      "OVER 25 LAC",
+      "25 LAC - 1 CRORE",
+      "OVER 1 CRORE"
+    ]
+  },
+  "10": {
+    "occupation": [
+      "PRIVATE SECTOR SERVICE",
+      "PUBLIC SECTOR",
+      "PROFESSIONAL",
+      "HOUSEWIFE",
+      "STUDENT",
+      "GOVERNMENT SERVICE",
+      "AGRICULTURIST",
+      "BUSINESS",
+      "RETIRED",
+      "OTHER"
+    ],
+    "annualincome": [
+      "BELOW 1 LAC",
+      "1 - 5 LAC",
+      "5 - 10 LAC",
+      "10 - 25 LAC",
+      "OVER 25 LAC",
+      "25 LAC - 1 CRORE",
+      "OVER 1 CRORE"
+    ]
+  }
+}
