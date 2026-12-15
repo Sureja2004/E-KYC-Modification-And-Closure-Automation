@@ -133,14 +133,22 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                 }
                 if ("NuvamaModificationAddress".equals(result.getTemplateName())) {
                     String proofCity = originalFieldValues.get("proofCityDistrict");
-                    setFieldValueIfMissing(result.getFieldResults(), "correspondenceExistingCity",
-                            matchProofCity(extractTrailingUppercaseCity(originalFieldValues.get("correspondenceExistingAddress")), proofCity));
-                    setFieldValueIfMissing(result.getFieldResults(), "correspondenceNewCity",
-                            matchProofCity(extractNewAddressCity(originalFieldValues.get("correspondenceNewAddress")), proofCity));
-                    setFieldValueIfMissing(result.getFieldResults(), "permanentExistingCity",
-                            matchProofCity(extractTrailingUppercaseCity(originalFieldValues.get("permanentExistingAddress")), proofCity));
-                    setFieldValueIfMissing(result.getFieldResults(), "permanentNewCity",
-                            matchProofCity(extractNewAddressCity(originalFieldValues.get("permanentNewAddress")), proofCity));
+                    String correspondenceExistingAddress = originalFieldValues.get("correspondenceExistingAddress");
+                    String correspondenceNewAddress = originalFieldValues.get("correspondenceNewAddress");
+                    String permanentExistingAddress = originalFieldValues.get("permanentExistingAddress");
+                    String permanentNewAddress = originalFieldValues.get("permanentNewAddress");
+                    setCityFieldValue(result.getFieldResults(), "correspondenceExistingCity",
+                            correspondenceExistingAddress,
+                            matchProofCity(extractTrailingUppercaseCity(correspondenceExistingAddress), proofCity));
+                    setCityFieldValue(result.getFieldResults(), "correspondenceNewCity",
+                            correspondenceNewAddress,
+                            matchProofCity(extractNewAddressCity(correspondenceNewAddress), proofCity));
+                    setCityFieldValue(result.getFieldResults(), "permanentExistingCity",
+                            permanentExistingAddress,
+                            matchProofCity(extractTrailingUppercaseCity(permanentExistingAddress), proofCity));
+                    setCityFieldValue(result.getFieldResults(), "permanentNewCity",
+                            permanentNewAddress,
+                            matchProofCity(extractNewAddressCity(permanentNewAddress), proofCity));
                 }
                 result.getFieldResults().forEach(fr -> {
                     if (fr != null) {
@@ -249,6 +257,16 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
         return (pinCodeIndex >= 0 ? address.substring(0, pinCodeIndex) : address).trim();
     }
 
+    private static String extractCityLabel(String address) {
+        if (StringUtils.isBlank(address)) return null;
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile(
+                "(?i)\\bcity\\s*:\\s*(?!state\\b|country\\b|pin\\s*code\\b)"
+                        + "([a-z]+(?:\\s+(?!state\\b|country\\b|pin\\s*code\\b)[a-z]+)?)"
+                        + "(?=\\s*(?:state\\s*:|country\\s*:|pin\\s*code\\s*:|$))")
+                .matcher(address);
+        return matcher.find() ? matcher.group(1).replaceAll("\\s+", " ").trim() : null;
+    }
+
     private static String extractTrailingUppercaseCity(String address) {
         String addressText = extractAddressTextBeforePinCode(address);
         if (addressText == null) return null;
@@ -296,6 +314,25 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
         field.setPageNumber("1");
         field.setFieldName(fieldName);
         field.setValue(value);
+        results.add(field);
+    }
+
+    private static void setCityFieldValue(List<FieldResult> results, String fieldName,
+                                          String addressSource, String fallbackValue) {
+        String city = extractCityLabel(addressSource);
+        if (StringUtils.isBlank(city)) city = fallbackValue;
+        if (StringUtils.isBlank(city)) return;
+        for (FieldResult result : results) {
+            if (fieldName.equals(result.getFieldRole()) || fieldName.equals(result.getFieldName())) {
+                result.setValue(city);
+                return;
+            }
+        }
+        FieldResult field = new FieldResult();
+        field.setPageNumber("1");
+        field.setFieldName(fieldName);
+        field.setFieldRole(fieldName);
+        field.setValue(city);
         results.add(field);
     }
 
