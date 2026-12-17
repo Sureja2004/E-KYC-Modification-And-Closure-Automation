@@ -4,6 +4,7 @@
     <findTemplate text="Demat Debit and Pledge Instruction (DDPI)" page="2" templateName="DDPI" />
     <findTemplate text="TRADING AND DEMAT ACCOUNT RELATED DETAILS" page="3" templateName="ReKyc" />
     <findTemplate text="UCC Date (dd/mm/yyyy)" page="1" templateName="UpstoxModification" />
+    <findTemplate text="Nomination Form" page="1" templateName="UpstoxNomination" />
     <findTemplate text="FORM FOR NOMINATION" page="1" templateName="UpstoxNomination" />
 
     <!-- Add Upstox extraction fields here; unmapped fields are emitted automatically.

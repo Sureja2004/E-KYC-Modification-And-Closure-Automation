@@ -8,7 +8,7 @@
 
     <!-- Nuvama DDPI is identified by its own first-page heading. -->
     <findTemplate text="DEMAT DEBIT AND PLEDGE INSTRUCTION" page="1" templateName="NuvamaDDPI" />
-    <findTemplate text="NOMINATION FORM" page="1" templateName="NuvamaNomination" />
+    <findTemplate text="Nuvama Wealth and Investment Limited" page="1" templateName="NuvamaNomination" />
     <findTemplate text="I/We request you to make following additions/modifications" page="1" templateName="NuvamaModificationAddress" />
     <findTemplate text="Target Account Details" page="1" templateName="NuvamaClosureTransfer" />
 

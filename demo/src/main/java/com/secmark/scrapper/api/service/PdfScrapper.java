@@ -11,9 +11,6 @@ import java.util.Set;
 import javax.xml.parsers.ParserConfigurationException;
 
 import com.secmark.scrapper.api.parser.ParserLogic;
-import com.secmark.scrapper.api.parser.Tees4JParser;
-import com.secmark.scrapper.api.parser.TikaParser;
-import com.secmark.scrapper.api.util.AzureOCRAPIUtility;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,7 +27,6 @@ import org.xml.sax.SAXException;
 import com.secmark.scrapper.api.parser.ITextParser;
 
 import com.secmark.scrapper.api.util.EngineTypeEnum;
-import com.secmark.scrapper.api.util.OcrApiUtility;
 import com.secmark.scrapper.api.vo.Field;
 import com.secmark.scrapper.api.vo.FieldResult;
 import com.secmark.scrapper.api.vo.KycProcessStatusVO;
@@ -53,12 +49,8 @@ public class PdfScrapper {
 
     private PdfExtraFieldReader pdfExtraFieldReader = new PdfExtraFieldReader();
 
-    private ProofService proofService = new ProofService();
     private boolean kraVerified=false;
     private boolean pennyDrop=false;
-
-    private Tees4JParser tees4jParser=new Tees4JParser();
-    private TikaParser tikaParser=new TikaParser();
 
     private static final String ANY = "ANY";
 
@@ -69,7 +61,7 @@ public class PdfScrapper {
     /**
      * Scrap the Pdf and fild all the fields and its corresponding values.
      * template.xml in resources folder contains all the fields and their rules.
-     * This method uses Itext parser, Tika parser and Teesract to find as many
+     * This method uses iText and Tika to find as many
      * fields and their values as possible
      *
      * @param pdfBytes - PDF
@@ -126,19 +118,16 @@ public class PdfScrapper {
 
         List<Field> fieldsToBeFound = templateFields.get(template.getTemplateName());
 
-        ProofInformationVO proofInformation = iTextParser.findProofInformation(pdfBytes, PAGE_TEXT,
-                template);
         //logger.info("Found proofs {}", proofInformation.toString());
 
         fieldsToBeFound.stream().forEach(f -> {
 
-            this.findFieldValue(f, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, proofInformation, template);
+            this.findFieldValue(f, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, template);
 
         });
 
 
        //logger.info("Starting matchProofs");
-        this.proofService.matchProofs(results, PAGE_TEXT, proofInformation);
         //logger.info("Ended scrapping {} ", new Date());
 
         pdfScrapperResult.setFieldResults(results);
@@ -246,7 +235,7 @@ public class PdfScrapper {
      * @param template
      */
     private void findFieldValue(Field field, byte[] pdfBytes, Map<String, String> PAGE_TEXT, Map<String, String> MAIN_PAGE,
-                                List<FieldResult> results, ProofInformationVO proofInformation, TemplateVO template) {
+                                List<FieldResult> results, TemplateVO template) {
         if ("derived".equalsIgnoreCase(field.getEngine())) {
             FieldResult derived = deriveFieldValue(field, results);
             if (derived != null) results.add(derived);
@@ -261,26 +250,7 @@ public class PdfScrapper {
                         case "itext":
                             findFieldValueWithItext(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule, template);
                             break;
-                        case "tika":
-                            findFieldValueWithTika(field, pdfBytes, PAGE_TEXT, results, rule);
-                            break;
-                        case "ocrApi":
-                            findProofInfoWithOCRAPI(field, pdfBytes, PAGE_TEXT, results, proofInformation, rule);
-                            break;
 
-                        case "teesract":
-                            findFieldValueWithTEES4J(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule);
-                            break;
-                        case "azuerocr":
-                            findFieldValueWithAzureOcr(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule);
-                            break;
-                        case "ocrApiFullPage":
-
-                            findFieldValueWithOcrAPiFullPage(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule);
-                            break;
-                        case "AzureOcrFullPage":
-                            findFieldValueWithAzureOcrFullPage(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule);
-                            break;
                         case "eSignature":
 
                             findESignatureValue(field, pdfBytes, PAGE_TEXT, MAIN_PAGE, results, rule);
@@ -393,218 +363,6 @@ public class PdfScrapper {
         }
 
 
-    }
-
-    private void findFieldValueWithOcrAPiFullPage(Field field, byte[] pdfBytes, Map<String, String> page_text, Map<String, String> main_page, List<FieldResult> results, Rule rule) {
-
-        int totalNumberOfPages =iTextParser.getTotalNumberOfPages(pdfBytes);
-        String text = null;
-        String pageNumber=null;
-
-        for(Rule r:field.getRules()) {
-            for (int i = 1; i <= totalNumberOfPages; i++) {
-
-                String key = Integer.toString(i);
-
-                if (page_text.containsKey(key)) {
-                    text = page_text.get(key);
-                }
-
-                if(text!=null && text.contains(r.getVerifyText())){
-                    pageNumber=key;
-                    break;
-                }
-
-            }
-
-            if(!StringUtils.isBlank(pageNumber)){
-                String output=null;
-
-                byte[] proofsPdf = iTextParser.getProofsPdf(pdfBytes, Integer.parseInt(pageNumber));
-                output= OcrApiUtility.ocrApi(proofsPdf);
-
-                if(output.indexOf(rule.getTextOne())!=-1){
-                    if(field.getName().equals("pennyDrop") || field.getName().equals("kraVerified")) {
-                        FieldResult fr=new FieldResult();
-                        fr.setFieldName(field.getName());
-                        fr.setValue("true");
-
-                        fr.setPageNumber(pageNumber);
-                        if(field.getName().equals("kraVerified")){
-                            this.kraVerified=true;
-                        }
-                        if(field.getName().equals("pennyDrop")){
-                            this.pennyDrop=true;
-                        }
-                        results.add(fr);
-                    }else{
-
-                        FieldResult fr = ParserLogic.parse(output, rule, field,false,pdfBytes);
-                        if(fr!=null){
-                            fr.setPageNumber(pageNumber);
-                            results.add(fr);
-                        }
-
-                    }
-                }
-
-            }
-
-        }
-    }
-
-
-    private void findFieldValueWithAzureOcrFullPage(Field field, byte[] pdfBytes, Map<String, String> page_text, Map<String, String> main_page, List<FieldResult> results, Rule rule) {
-
-        int totalNumberOfPages =iTextParser.getTotalNumberOfPages(pdfBytes);
-        String text = null;
-        String pageNumber=null;
-
-        for(Rule r:field.getRules()) {
-            for (int i = 1; i <= totalNumberOfPages; i++) {
-
-                String key = Integer.toString(i);
-
-                if (page_text.containsKey(key)) {
-                    text = page_text.get(key);
-                }
-
-                if(text!=null && text.contains(r.getVerifyText())){
-                    pageNumber=key;
-                    break;
-                }
-
-            }
-
-            if(!StringUtils.isBlank(pageNumber)){
-                String output=null;
-                output= AzureOCRAPIUtility.ocrApi(pdfBytes,pageNumber);
-
-                if(output.indexOf(rule.getTextOne())!=-1){
-                    if(field.getName().equals("pennyDrop") || field.getName().equals("kraVerified")) {
-                        FieldResult fr=new FieldResult();
-                        fr.setFieldName(field.getName());
-                        fr.setValue("true");
-                        fr.setPageNumber(pageNumber);
-                        if(field.getName().equals("kraVerified")){
-                            this.kraVerified=true;
-                        }
-                        if(field.getName().equals("pennyDrop")){
-                            this.pennyDrop=true;
-                        }
-                        results.add(fr);
-                    }else{
-
-                        FieldResult fr = ParserLogic.parse(output, rule, field,false,pdfBytes);
-                        fr.setPageNumber(pageNumber);
-                        results.add(fr);
-                    }
-                }
-
-            }
-
-        }
-
-
-    }
-
-    private void findFieldValueWithAzureOcr(Field field, byte[] pdfBytes, Map<String, String> page_text, Map<String, String> main_page, List<FieldResult> results, Rule rule) {
-        FieldResult f;
-        String pageNumberKey = "AzureOCR" + rule.getPageNumber();
-        if(!page_text.containsKey(pageNumberKey)) {
-            String result = AzureOCRAPIUtility.ocrApi(pdfBytes, rule.getPageNumber());
-            page_text.put(pageNumberKey, result);
-        }
-        String text = page_text.get(pageNumberKey);
-
-        FieldResult fieldResult = ParserLogic.parse(text, rule, field,true, pdfBytes);
-        if(field.getFieldType().equals("CHECKBOX")) {
-            if(fieldResult!=null && fieldResult.getValue() != null && fieldResult.getValue().contains("✔")) {
-                fieldResult.setValue(rule.getFieldValueToUse());
-                results.add(fieldResult);
-            }
-        }
-    }
-
-    /**
-     * Method to find field value with TEES4J.
-     *
-     * @param field
-     * @param pdfBytes
-     * @param PAGE_TEXT
-     * @param MAIN_PAGE
-     * @param results
-     * @param rule
-     */
-    private void findFieldValueWithTEES4J(Field field, byte[] pdfBytes, Map<String, String> PAGE_TEXT,
-                                          Map<String, String> MAIN_PAGE, List<FieldResult> results, Rule rule) {
-        FieldResult f;
-        if (rule.getPageNumber().equals(MAIN_PAGE_STR)) {
-            Set<String> keys = MAIN_PAGE.keySet();
-            for (String key : keys) {
-                String pageNumber = rule.getPageNumber();
-                try {
-                    rule.setPageNumber(key); // all the Main page should be parsed
-                    f = tees4jParser.parse(field, rule, pdfBytes, PAGE_TEXT);
-                    if (f != null) {
-                        results.add(f);
-                    }
-                } finally {
-                    rule.setPageNumber(pageNumber);
-                }
-            }
-        } else {
-            f = tees4jParser.parse(field, rule, pdfBytes, PAGE_TEXT);
-            if (f != null) {
-                results.add(f);
-            }
-        }
-    }
-
-    /**
-     * Find proof information with OCR API.
-     *
-     * @param field
-     * @param pdfBytes
-     * @param PAGE_TEXT
-     * @param results
-     * @param proofInformation
-     * @param rule
-     */
-    private void findProofInfoWithOCRAPI(Field field, byte[] pdfBytes, Map<String, String> PAGE_TEXT,
-                                         List<FieldResult> results, ProofInformationVO proofInformation, Rule rule) {
-        for (int i = proofInformation.getStartPage(); i <= proofInformation.getEndPage(); i++) {
-            byte[] proofsPdf = iTextParser.getProofsPdf(pdfBytes, i);
-            if (!PAGE_TEXT.containsKey(rule.getPageNumber() + i)) {
-                String result = OcrApiUtility.ocrApi(proofsPdf);
-                PAGE_TEXT.put(rule.getPageNumber() + i, result);
-
-            }
-
-            FieldResult f = iTextParser.parseOCRAPI(field, i, rule, pdfBytes, PAGE_TEXT);
-
-            if (f != null) {
-                f.setPageNumber(Integer.toString(i));
-                results.add(f);
-            }
-        }
-    }
-
-    /**
-     * Method to find field value with Tika Engine.
-     *
-     * @param field
-     * @param pdfBytes
-     * @param PAGE_TEXT
-     * @param results
-     * @param rule
-     */
-    private void findFieldValueWithTika(Field field, byte[] pdfBytes, Map<String, String> PAGE_TEXT,
-                                        List<FieldResult> results, Rule rule) {
-        FieldResult f = tikaParser.parse(field, rule, pdfBytes, PAGE_TEXT);
-        if (f != null) {
-            results.add(f);
-        }
     }
 
     /**
