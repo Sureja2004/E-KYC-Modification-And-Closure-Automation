@@ -476,7 +476,10 @@ public class ITextParser {
                     if (joinedCellText != null) {
                         contentText = joinedCellText;
                     } else if(content != null){
-                        contentText = content.getText().replace("\r", "");
+                        contentText = content.getText();
+                        if (!"true".equalsIgnoreCase(rule.getPreserveCellLines())) {
+                            contentText = contentText.replace("\r", "");
+                        }
                     }
 
                     if(contentText!=null){

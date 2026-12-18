@@ -1,14 +1,5 @@
 <scrapper>
-    <findTemplate text="Account Details Addition / Modification Request Form" page="1" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="2" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="3" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="4" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="5" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="6" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="7" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="8" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="9" templateName="BajajModification" />
-    <findTemplate text="Account Details Addition / Modification Request Form" page="10" templateName="BajajModification" />
+    <findTemplate text="Account Details Addition / Modification Request Form" page="ANY" templateName="BajajModification" />
     <findTemplate text="Nomination Form" page="2" templateName="BajajNomination"
                   excludeText="Nuvama Wealth and Investment Limited" />
     <findTemplate text="Account Closure Request Form" page="1" templateName="Account Closure Form"
@@ -18,7 +9,7 @@
         <!-- The account request is a ruled Tabula table on the page carrying this marker. -->
         <field name="modificationDate" fieldRole="modificationDate" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="0"
                       rowIndex="0"
@@ -28,7 +19,7 @@
         </field>
         <field name="holderName" fieldRole="holderName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="0"
@@ -38,7 +29,7 @@
         </field>
         <field name="pan" fieldRole="pan" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="0"
@@ -48,7 +39,7 @@
         </field>
         <field name="boId" fieldRole="boId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="1"
@@ -58,7 +49,7 @@
         </field>
         <field name="dpId" fieldRole="dpId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="1"
@@ -68,7 +59,7 @@
         </field>
         <field name="clientId" fieldRole="clientId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="1"
@@ -78,7 +69,7 @@
         </field>
         <field name="uccCode" fieldRole="uccCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="1"
@@ -111,7 +102,7 @@
         <!-- Contact changes: old and new values are separate cells in the same form table. -->
         <field name="existingMobileNumber" fieldRole="existingMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="8"
@@ -121,7 +112,7 @@
         </field>
         <field name="newMobileNumber" fieldRole="newMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="8"
@@ -131,7 +122,7 @@
         </field>
         <field name="existingEmailID" fieldRole="existingEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="9"
@@ -141,7 +132,7 @@
         </field>
         <field name="newEmailID" fieldRole="newEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="9"
@@ -153,7 +144,7 @@
         <!-- Bank changes -->
         <field name="bankExistingName" fieldRole="bankExistingName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="12"
@@ -163,7 +154,7 @@
         </field>
         <field name="bankNewName" fieldRole="bankNewName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="12"
@@ -173,7 +164,7 @@
         </field>
         <field name="bankExistingAccountNumber" fieldRole="bankExistingAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="14"
@@ -183,7 +174,7 @@
         </field>
         <field name="bankNewAccountNumber" fieldRole="bankNewAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="14"
@@ -193,7 +184,7 @@
         </field>
         <field name="bankExistingIfsc" fieldRole="bankExistingIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="15"
@@ -203,7 +194,7 @@
         </field>
         <field name="bankNewIfsc" fieldRole="bankNewIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="15"
@@ -215,7 +206,7 @@
         <!-- Existing and requested addresses -->
         <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="27"
@@ -225,7 +216,7 @@
         </field>
         <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="27"
@@ -235,7 +226,7 @@
         </field>
         <field name="correspondenceExistingAddressLine2" fieldRole="correspondenceExistingAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="28"
@@ -245,7 +236,7 @@
         </field>
         <field name="correspondenceNewAddressLine2" fieldRole="correspondenceNewAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="29"
@@ -255,7 +246,7 @@
         </field>
         <field name="correspondenceExistingAddressLine3" fieldRole="correspondenceExistingAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="30"
@@ -265,7 +256,7 @@
         </field>
         <field name="correspondenceNewAddressLine3" fieldRole="correspondenceNewAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="31"
@@ -275,7 +266,7 @@
         </field>
         <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="38"
@@ -285,7 +276,7 @@
         </field>
         <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="38"
@@ -295,7 +286,7 @@
         </field>
         <field name="permanentExistingAddressLine2" fieldRole="permanentExistingAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="40"
@@ -305,7 +296,7 @@
         </field>
         <field name="permanentNewAddressLine2" fieldRole="permanentNewAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="38"
@@ -315,7 +306,7 @@
         </field>
         <field name="permanentNewAddressLine3" fieldRole="permanentNewAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="41"
@@ -325,7 +316,7 @@
         </field>
         <field name="correspondenceExistingCity" fieldRole="correspondenceExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -335,7 +326,7 @@
         </field>
         <field name="correspondenceNewCity" fieldRole="correspondenceNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -345,7 +336,7 @@
         </field>
         <field name="correspondenceExistingState" fieldRole="correspondenceExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -355,7 +346,7 @@
         </field>
         <field name="correspondenceNewState" fieldRole="correspondenceNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -365,7 +356,7 @@
         </field>
         <field name="correspondenceExistingCountry" fieldRole="correspondenceExistingCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -375,7 +366,7 @@
         </field>
         <field name="correspondenceNewCountry" fieldRole="correspondenceNewCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -385,7 +376,7 @@
         </field>
         <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -395,7 +386,7 @@
         </field>
         <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="33"
@@ -405,7 +396,7 @@
         </field>
         <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -415,7 +406,7 @@
         </field>
         <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -425,7 +416,7 @@
         </field>
         <field name="permanentExistingState" fieldRole="permanentExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -435,7 +426,7 @@
         </field>
         <field name="permanentNewState" fieldRole="permanentNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -445,7 +436,7 @@
         </field>
         <field name="permanentExistingCountry" fieldRole="permanentExistingCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -455,7 +446,7 @@
         </field>
         <field name="permanentNewCountry" fieldRole="permanentNewCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -465,7 +456,7 @@
         </field>
         <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -475,7 +466,7 @@
         </field>
         <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Details Addition / Modification Request Form"
                       tableIndex="1"
                       rowIndex="44"
@@ -489,7 +480,7 @@
     <template name="BajajNomination" mainPageText="Nomination Form">
         <field name="nominationDate" fieldRole="nominationDate" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="0"
@@ -500,7 +491,7 @@
         </field>
         <field name="uccCode" fieldRole="uccCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="0"
@@ -511,7 +502,7 @@
         </field>
         <field name="clientId" fieldRole="clientId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="0"
@@ -526,16 +517,9 @@
                       expression="(?is)DP\s*Client\s*ID\s*:\s*(\d{8})\d{8}" />
             </rules>
         </field>
-        <field name="boId" fieldRole="boId" engine="itext">
-            <rules>
-                <rule pageNumber="ANY"
-                      verifyText="DP Client ID"
-                      expression="(?is)DP\s*Client\s*ID\s*:\s*(\d{16})" />
-            </rules>
-        </field>
         <field name="holderName" fieldRole="holderName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="1"
@@ -545,7 +529,7 @@
         </field>
         <field name="nominee1Name" fieldRole="nominee1Name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="7"
@@ -555,7 +539,7 @@
         </field>
         <field name="nominee1SharePercentage" fieldRole="nominee1SharePercentage" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="8"
@@ -565,7 +549,7 @@
         </field>
         <field name="nominee1Relationship" fieldRole="nominee1Relationship" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="10"
@@ -573,9 +557,24 @@
                       extractRegexText="(?s)(.+)" />
             </rules>
         </field>
+        <field name="nominee1Address" fieldRole="nominee1Address" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="2" preserveCellLines="true" extractRegexText="(?s)^((?:[^\r\n]*[\r\n]+){0,2}[^\r\n]*)" /></rules>
+        </field>
+        <field name="nominee1City" fieldRole="nominee1City" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="2" preserveCellLines="true" extractRegexText="(?s)(?:[^\r\n]*[\r\n]+){3}([A-Z]+)" /></rules>
+        </field>
+        <field name="nominee1State" fieldRole="nominee1State" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="2" preserveCellLines="true" extractRegexText="(?s)([A-Z]+)\s+\d{6}\s+[A-Z]+\s*$" /></rules>
+        </field>
+        <field name="nominee1PinCode" fieldRole="nominee1PinCode" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="14" cellIndex="2" extractRegexText="(\d{6})" /></rules>
+        </field>
+        <field name="nominee1Country" fieldRole="nominee1Country" engine="itext">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="State &amp; Country:" expression="(?is)State\s*&amp;\s*Country\s*:.*?\b(India)\b" /></rules>
+        </field>
         <field name="nominee1Mobile" fieldRole="nominee1Mobile" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="15"
@@ -585,7 +584,7 @@
         </field>
         <field name="nominee1Email" fieldRole="nominee1Email" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="16"
@@ -595,7 +594,7 @@
         </field>
         <field name="nominee2Name" fieldRole="nominee2Name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="7"
@@ -605,7 +604,7 @@
         </field>
         <field name="nominee2SharePercentage" fieldRole="nominee2SharePercentage" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="8"
@@ -615,7 +614,7 @@
         </field>
         <field name="nominee2Relationship" fieldRole="nominee2Relationship" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="10"
@@ -623,9 +622,24 @@
                       extractRegexText="(?s)(.+)" />
             </rules>
         </field>
+        <field name="nominee2Address" fieldRole="nominee2Address" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="3" preserveCellLines="true" extractRegexText="(?s)^((?:[^\r\n]*[\r\n]+){0,2}[^\r\n]*)" /></rules>
+        </field>
+        <field name="nominee2City" fieldRole="nominee2City" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="3" preserveCellLines="true" extractRegexText="(?s)(?:[^\r\n]*[\r\n]+){3}([A-Z]+)" /></rules>
+        </field>
+        <field name="nominee2State" fieldRole="nominee2State" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="3" preserveCellLines="true" extractRegexText="(?s)([A-Z]+)\s+\d{6}\s+[A-Z]+\s*$" /></rules>
+        </field>
+        <field name="nominee2PinCode" fieldRole="nominee2PinCode" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="14" cellIndex="3" extractRegexText="(\d{6})" /></rules>
+        </field>
+        <field name="nominee2Country" fieldRole="nominee2Country" engine="itext">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="State &amp; Country:" expression="(?is)State\s*&amp;\s*Country\s*:.*?\b(India)\b" /></rules>
+        </field>
         <field name="nominee3Name" fieldRole="nominee3Name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="7"
@@ -635,7 +649,7 @@
         </field>
         <field name="nominee3SharePercentage" fieldRole="nominee3SharePercentage" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="8"
@@ -645,7 +659,7 @@
         </field>
         <field name="nominee3Relationship" fieldRole="nominee3Relationship" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nomination Form"
                       tableIndex="0"
                       rowIndex="10"
@@ -653,43 +667,58 @@
                       extractRegexText="(?s)(.+)" />
             </rules>
         </field>
+        <field name="nominee3Address" fieldRole="nominee3Address" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="4" preserveCellLines="true" extractRegexText="(?s)^((?:[^\r\n]*[\r\n]+){0,2}[^\r\n]*)" /></rules>
+        </field>
+        <field name="nominee3City" fieldRole="nominee3City" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="4" preserveCellLines="true" extractRegexText="(?s)(?:[^\r\n]*[\r\n]+){3}([A-Z]+)" /></rules>
+        </field>
+        <field name="nominee3State" fieldRole="nominee3State" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="13" cellIndex="4" preserveCellLines="true" extractRegexText="(?s)([A-Z]+)\s+\d{6}\s+[A-Z]+\s*$" /></rules>
+        </field>
+        <field name="nominee3PinCode" fieldRole="nominee3PinCode" engine="tabula">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" tableIndex="0" rowIndex="14" cellIndex="4" extractRegexText="(\d{6})" /></rules>
+        </field>
+        <field name="nominee3Country" fieldRole="nominee3Country" engine="itext">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="State &amp; Country:" expression="(?is)State\s*&amp;\s*Country\s*:.*?\b(India)\b" /></rules>
+        </field>
     </template>
 
     <!-- Bajaj normal account closure form -->
     <template name="Account Closure Form" mainPageText="Account Closure Request Form">
         <field name="closureDate" fieldRole="closureDate" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Application\s*No\.\s*Date\s*(\d{1,2}-[A-Za-z]+-\d{4})" />
             </rules>
         </field>
         <field name="uccCode" fieldRole="uccCode" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Account Holder's Details\s+UCC\s+([A-Z0-9]{4,12})" />
             </rules>
         </field>
         <field name="dpId" fieldRole="dpId" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)DP\s*ID\s+((?:IN\d{6}|\d{8}))\s+Client\s*ID" />
             </rules>
         </field>
         <field name="clientId" fieldRole="clientId" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Client\s*ID\s+(\d{8})" />
             </rules>
         </field>
         <field name="holder1Name" fieldRole="holder1Name" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Name of the First/Sole Holder\s*(.*?)\s*Name of the Second Holder" />
             </rules>
         </field>
         <field name="holder2Name" fieldRole="holder2Name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Closure Request Form"
                       tableIndex="3"
                       rowIndex="10"
@@ -699,7 +728,7 @@
         </field>
         <field name="holder3Name" fieldRole="holder3Name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Account Closure Request Form"
                       tableIndex="3"
                       rowIndex="11"
@@ -709,14 +738,14 @@
         </field>
         <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       removeChars="(?i)Address for Correspondence\s*"
                       expression="(?is)Name of the Third Holder\s*(.*?)\s*City\b" />
             </rules>
         </field>
         <field name="closureReason" fieldRole="closureReason" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       removeChars="(?i)Reasons for Closing the Account\s*"
                       expression="(?is)Details of remaining security balances in the account\s*\(if any\)\s*(.*?)\s*Balance remaining in the account" />
             </rules>

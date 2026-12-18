@@ -1,66 +1,200 @@
 <scrapper>
-    <findTemplate text="Trading Client ID" page="1" templateName="FyersAccountClosureForm" />
+    <findTemplate text="Trading Client ID" page="ANY" templateName="FyersAccountClosureForm" priority="30" />
+    <findTemplate text="Demat Debit And Pledge Instruction Annexure" page="ANY" templateName="FyersDDPI" priority="30" />
+    <findTemplate text="Ease of Doing Investments" page="ANY" templateName="FyersNominationForm" priority="30" />
+    <findTemplate text="Application Form (For Individuals Only)" page="ANY" templateName="FyersKYC" priority="30" />
 
     <!-- Fyers account closure form. Keep the field names aligned with the shared closure JSON schema. -->
     <template name="FyersAccountClosureForm" mainPageText="Account Closure Request Form">
         <field name="dpId" fieldRole="dpId" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)DP\s*ID\s+((?:IN\d{6}|\d{8}))\s+Client\s*ID" />
             </rules>
         </field>
         <field name="clientId" fieldRole="clientId" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Client\s*ID\s+(\d{8})" />
             </rules>
         </field>
         <field name="holder1Name" fieldRole="holder1Name" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Name\s+of\s+the\s+First\s*/\s*Sole\s+Holder\s*[:\-]?\s*(.*?)\s*Name\s+of\s+the\s+Second\s+Holder" />
             </rules>
         </field>
         <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       removeChars="(?i)Name\s+of\s+the\s+Third\s+Holder\s*|Address\s+for\s+Correspondence\s*|\bCity\b"
                       expression="(?is)Name\s+of\s+the\s+Third\s+Holder\s*(.*?)\s*City\b" />
             </rules>
         </field>
         <field name="correspondenceCity" fieldRole="correspondenceCity" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)\bCity\s+([A-Za-z][A-Za-z .'-]*?)\s+State\b" />
             </rules>
         </field>
         <field name="correspondenceState" fieldRole="correspondenceState" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)\bState\s+([A-Za-z][A-Za-z .'-]*?)\s+PIN\b" />
             </rules>
         </field>
         <field name="correspondencePinCode" fieldRole="correspondencePinCode" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)\bPIN\s+(\d{6})\b" />
             </rules>
         </field>
         <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
             <rules>
-                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSign" />
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form" type="eSign" />
             </rules>
         </field>
         <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
             <rules>
-                <rule pageNumber="ANY" verifyText="Account Closure Request Form" type="eSignDate" />
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form" type="eSignDate" />
             </rules>
         </field>
         <field name="closureReason" fieldRole="closureReason" engine="itext">
             <rules>
-                <rule pageNumber="1" verifyText="Account Closure Request Form"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="Account Closure Request Form"
                       expression="(?is)Reasons\s+for\s+Closing\s+the\s+Account\s*[:\-]?\s*(.*?)\s*Balance\s+remaining\s+in\s+the\s+account" />
             </rules>
+        </field>
+    </template>
+
+    <!-- Fyers DDPI annexure included with the e-stamp certificate. -->
+    <template name="FyersDDPI" mainPageText="DEMAT Debit And Pledge Instruction Annexure">
+        <field name="holderName" fieldRole="holderName" engine="itext" outputGroup="common" outputField="holderName">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="DEMAT Debit And Pledge Instruction Annexure"
+                          expression="(?is)\(First\s+Holder\)\s*([A-Z][A-Z .'-]+?)\s*\(Second\s+Holder\)" /></rules>
+        </field>
+        <field name="pan" fieldRole="pan" engine="itext" outputGroup="common" outputField="pan">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Stamp Ref No:"
+                          expression="(?is)Name\s+[A-Z][A-Z .'-]+?\s+([A-Z]{5}\d{4}[A-Z])\s+PAN" /></rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="itext" outputGroup="common" outputField="dpId">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Bearing client ID"
+                          expression="(?is)Bearing\s+client\s+ID\s+(\d{8})/IN\d{6}\s+\d{8}" /></rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="itext" outputGroup="common" outputField="clientId">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Bearing client ID"
+                          expression="(?is)Bearing\s+client\s+ID\s+\d{8}/IN\d{6}\s+(\d{8})" /></rules>
+        </field>
+        <field name="mobileNumber" fieldRole="mobileNumber" engine="itext" outputGroup="common" outputField="mobileNumber">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Registered Mobile Number"
+                          expression="(?is)Registered\s+Mobile\s+Number\s+(\+?\d[\d -]{8,})" /></rules>
+        </field>
+        <field name="emailID" fieldRole="emailID" engine="itext" outputGroup="common" outputField="emailID">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Registered Email"
+                          expression="(?is)Registered\s+Email\s+([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})" /></rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="DEMAT Debit And Pledge Instruction Annexure" type="eSign" /></rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateyyyymmdd">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="DEMAT Debit And Pledge Instruction Annexure" type="eSignDate" /></rules>
+        </field>
+    </template>
+
+    <!-- Fyers nomination form. -->
+    <template name="FyersNominationForm" mainPageText="Nomination Form">
+        <field name="nominationDate" fieldRole="nominationDate" engine="itext" outputGroup="common" outputField="nominationDate" outputTransform="dateyyyymmdd">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Ease of Doing Investments"
+                          expression="(?is)Date:\s*(\d{4}-\d{2}-\d{2})" /></rules>
+        </field>
+        <field name="dpId" fieldRole="dpId" engine="itext" outputGroup="common" outputField="dpId">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="UCC/DP ID"
+                          expression="(?is)UCC/DP\s*ID:\s*(\d{8})" /></rules>
+        </field>
+        <field name="clientId" fieldRole="clientId" engine="itext" outputGroup="common" outputField="clientId">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Client ID:"
+                          expression="(?is)Client\s*ID:\s*([A-Z0-9]{8})" /></rules>
+        </field>
+        <field name="nominee1Name" fieldRole="nominee1Name" engine="itext" outputGroup="nomination" outputField="nominee1Name">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Ease of Doing Investments"
+                          expression="(?is)Details\s+1st\s+Nominee\s+2nd\s+Nominee\s+3rd\s+Nominee\s*\*?\s*1\.\s*(.*?)\s*Name\s+of\s+the\s+nominee" /></rules>
+        </field>
+        <field name="nominee1Relationship" fieldRole="nominee1Relationship" engine="itext" outputGroup="nomination" outputField="nominee1Relationship">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Relationship with the Applicant"
+                          expression="(?is)Relationship\s+with\s+the\s+Applicant\s+([A-Za-z][A-Za-z -]*?)\s+Date\s+of\s+Birth" /></rules>
+        </field>
+        <field name="nominee1SharePercentage" fieldRole="nominee1SharePercentage" engine="itext" outputGroup="nomination" outputField="nominee1SharePercentage">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Share of nominee"
+                          expression="(?is)%\s+Share\s+of\s+nominee\s*.*?\b(\d{1,3}(?:\.\d{1,2})?)%" /></rules>
+        </field>
+        <field name="nominee1Mobile" fieldRole="nominee1Mobile" engine="itext" outputGroup="nomination" outputField="nominee1Mobile">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Mobile of nominee"
+                          expression="(?is)Mobile\s+of\s+nominee\s*.*?\b(\d{10})\b" /></rules>
+        </field>
+        <field name="nominee1Email" fieldRole="nominee1Email" engine="itext" outputGroup="nomination" outputField="nominee1Email">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Email ID of nominee"
+                          expression="(?is)Email\s+ID\s+of\s+nominee\s*.*?([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})" /></rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" type="eSign" /></rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateyyyymmdd">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Form" type="eSignDate" /></rules>
+        </field>
+    </template>
+
+    <!-- Fyers individual KYC form. -->
+    <template name="FyersKYC" mainPageText="Application Form (For Individuals Only)">
+        <field name="applicationNumber" fieldRole="applicationNumber" engine="itext" outputGroup="common" outputField="applicationNumber">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Application Form (For Individuals Only)"
+                          expression="(?is)Application\s+Number:\s*(\d+)" /></rules>
+        </field>
+        <field name="pan" fieldRole="pan" engine="itext" outputGroup="common" outputField="pan">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="PAN*"
+                          expression="(?is)PAN\*\s+([A-Z]{5}\d{4}[A-Z])" /></rules>
+        </field>
+        <field name="name" fieldRole="name" engine="itext" outputGroup="common" outputField="holderName">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Name* (Same as ID proof)"
+                          expression="(?is)Name\*\s*\(Same\s+as\s+ID\s+proof\)\s*(.*?)\s+Maiden\s+Name" /></rules>
+        </field>
+        <field name="dateOfBirth" fieldRole="dateOfBirth" engine="itext" outputGroup="common" outputField="dateOfBirth">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Date of Birth*"
+                          expression="(?is)Date\s+of\s+Birth\*\s*(\d{2}-\d{2}-\d{4})" /></rules>
+        </field>
+        <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="itext" outputGroup="correspondenceAddress" outputField="address">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="A. Correspondence/Local Address"
+                          removeChars="(?i)Line\s*1\*" expression="(?is)A\.\s*Correspondence/Local\s+Address\*\s*(.*?)\s*Line\s*2" /></rules>
+        </field>
+        <field name="city" fieldRole="city" engine="tabula" outputGroup="correspondenceAddress" outputField="city">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="A. Correspondence/Local Address"
+                          tabulaAlgorithm="spreadsheet" tableIndex="1" rowIndex="7" cellIndex="0"
+                          extractRegexText="(?is)City/Town/Village\*\s*([A-Za-z][A-Za-z .'-]*?)\s*District\*" /></rules>
+        </field>
+        <field name="pincode" fieldRole="pincode" engine="itext" outputGroup="correspondenceAddress" outputField="pincode">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Pincode*"
+                          expression="(?is)Pincode\*\s*(\d{6})" /></rules>
+        </field>
+        <field name="state" fieldRole="state" engine="itext" outputGroup="correspondenceAddress" outputField="state">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="State*"
+                          expression="(?is)State\*\s*([A-Za-z][A-Za-z .'-]*?)\s+Country\*" /></rules>
+        </field>
+        <field name="correspondenceCountry" fieldRole="country" engine="itext" outputGroup="correspondenceAddress" outputField="country">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Country*"
+                          expression="(?is)Country\*\s*([A-Za-z][A-Za-z .'-]*?)\s+Address\s+Type\*" /></rules>
+        </field>
+        <field name="emailID" fieldRole="emailID" engine="itext" outputGroup="common" outputField="emailID">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Email ID*"
+                          expression="(?is)Email\s+ID\*\s*([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})" /></rules>
+        </field>
+        <field name="mobileNumber" fieldRole="mobileNumber" engine="itext" outputGroup="common" outputField="mobileNumber">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Mobile No.*"
+                          expression="(?is)Mobile\s+No\.\*\s*\+?91?\s*(\d{10})" /></rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}" fallbackValueField="name">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Applicant e-SIGN" type="eSign" /></rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateyyyymmdd" fallbackValueField="name">
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Applicant e-SIGN" type="eSignDate" /></rules>
         </field>
     </template>
 </scrapper>

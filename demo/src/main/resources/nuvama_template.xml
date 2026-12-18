@@ -8,15 +8,16 @@
 
     <!-- Nuvama DDPI is identified by its own first-page heading. -->
     <findTemplate text="DEMAT DEBIT AND PLEDGE INSTRUCTION" page="1" templateName="NuvamaDDPI" />
-    <findTemplate text="Nuvama Wealth and Investment Limited" page="1" templateName="NuvamaNomination" />
+    <findTemplate text="NOMINATION FORM" page="1" templateName="NuvamaNomination" />
     <findTemplate text="I/We request you to make following additions/modifications" page="1" templateName="NuvamaModificationAddress" />
-    <findTemplate text="Target Account Details" page="1" templateName="NuvamaClosureTransfer" />
+    <findTemplate regex="(?=.*\b\d{16}\b)(?=.*\b\d{8}\s+\d{8}\b)" page="ANY" templateName="NuvamaClosureTransfer" />
+    <findTemplate text="Nuvama Wealth and Investment Limited" page="1" templateName="NuvamaNormalClosure" />
 
     <!-- Nomination is a replacement form, so parsed values are recorded as new values only. -->
     <template name="NuvamaNomination" mainPageText="NOMINATION FORM">
         <field name="eSignPresent" fieldRole="eSignPresent" engine="itext" outputGroup="common" outputField="eSignPresent">
             <rules>
-                <rule pageNumber="ANY" verifyText="NOMINATION FORM" type="eSignStatus" />
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="NOMINATION FORM" type="eSignStatus" />
             </rules>
         </field>
         <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}" fallbackPages="2,3">
@@ -31,7 +32,7 @@
         </field>
         <field name="nominationDate" fieldRole="nominationDate" engine="tabula" outputGroup="common" outputField="nominationDate" outputTransform="nominationDate">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NOMINATION FORM"
                       tableIndex="1"
                       rowIndex="0"
@@ -42,7 +43,7 @@
         </field>
         <field name="uccCode" fieldRole="uccCode" engine="tabula" outputGroup="common" outputField="uccCode">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NOMINATION FORM"
                       tabulaAlgorithm="spreadsheet"
                       tableIndex="-1"
@@ -54,7 +55,7 @@
         </field>
         <field name="dpId" fieldRole="dpId" engine="tabula" outputGroup="common" outputField="dpId" outputTransform="ensureindpid">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NOMINATION FORM"
                       tableIndex="3"
                       rowIndex="0"
@@ -64,7 +65,7 @@
         </field>
         <field name="dpIdAlternate" fieldRole="dpIdAlternate" engine="tabula" outputGroup="common" outputField="dpId" outputTransform="ensureindpid">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NOMINATION FORM"
                       tableIndex="2"
                       rowIndex="0"
@@ -74,7 +75,7 @@
         </field>
         <field name="clientId" fieldRole="clientId" engine="tabula" outputGroup="common" outputField="clientId">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NOMINATION FORM"
                       tabulaAlgorithm="spreadsheet"
                       tableIndex="-1"
@@ -86,7 +87,7 @@
         </field>
         <field name="firstHolderName" fieldRole="firstHolderName" engine="tabula" outputGroup="common" outputField="holderName">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="First Holder Name"
                       tableIndex="3"
                       rowIndex="2"
@@ -95,7 +96,7 @@
         </field>
         <field name="firstHolderNameAlternate" fieldRole="firstHolderNameAlternate" engine="tabula" outputGroup="common" outputField="holderName">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="First Holder Name"
                       tableIndex="2"
                       rowIndex="2"
@@ -104,7 +105,7 @@
         </field>
         <field name="secondHolderName" fieldRole="secondHolderName" engine="tabula" outputGroup="common" outputField="secondHolderName">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Second Holder Name"
                       tableIndex="3"
                       rowIndex="4"
@@ -113,7 +114,7 @@
         </field>
         <field name="thirdHolderName" fieldRole="thirdHolderName" engine="tabula" outputGroup="common" outputField="thirdHolderName">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Third Holder Name"
                       tableIndex="3"
                       rowIndex="6"
@@ -123,7 +124,7 @@
 
         <field name="nominee1Name" fieldRole="nominee1Name" engine="tabula" outputGroup="nomination" outputField="nominee1Name">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -133,7 +134,7 @@
         </field>
         <field name="nominee1Relationship" fieldRole="nominee1Relationship" engine="tabula" outputGroup="nomination" outputField="nominee1Relationship">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -142,7 +143,7 @@
         </field>
         <field name="nominee1SharePercentage" fieldRole="nominee1SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee1SharePercentage">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -152,7 +153,7 @@
         </field>
         <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee1DateOfBirth" outputTransform="dateyyyymmdd">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -162,7 +163,7 @@
         </field>
         <field name="nominee1DobText" fieldRole="nominee1DobText" engine="tabula" outputGroup="nomination" outputField="nominee1DateOfBirth" outputTransform="nomineedobtext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -172,7 +173,7 @@
         </field>
         <field name="nominee1Mobile" fieldRole="nominee1Mobile" engine="tabula" outputGroup="nomination" outputField="nominee1Mobile">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -182,7 +183,7 @@
         </field>
         <field name="nominee1Email" fieldRole="nominee1Email" engine="tabula" outputGroup="nomination" outputField="nominee1Email">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 1"
                       tableIndex="4"
                       rowIndex="7"
@@ -193,7 +194,7 @@
 
         <field name="nominee2Name" fieldRole="nominee2Name" engine="tabula" outputGroup="nomination" outputField="nominee2Name">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -203,7 +204,7 @@
         </field>
         <field name="nominee2Relationship" fieldRole="nominee2Relationship" engine="tabula" outputGroup="nomination" outputField="nominee2Relationship">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -212,7 +213,7 @@
         </field>
         <field name="nominee2SharePercentage" fieldRole="nominee2SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee2SharePercentage">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -222,7 +223,7 @@
         </field>
         <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee2DateOfBirth" outputTransform="dateyyyymmdd">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -232,7 +233,7 @@
         </field>
         <field name="nominee2DobText" fieldRole="nominee2DobText" engine="tabula" outputGroup="nomination" outputField="nominee2DateOfBirth" outputTransform="nomineedobtext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -242,7 +243,7 @@
         </field>
         <field name="nominee2Mobile" fieldRole="nominee2Mobile" engine="tabula" outputGroup="nomination" outputField="nominee2Mobile">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -252,7 +253,7 @@
         </field>
         <field name="nominee2Email" fieldRole="nominee2Email" engine="tabula" outputGroup="nomination" outputField="nominee2Email">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 2"
                       tableIndex="4"
                       rowIndex="14"
@@ -263,7 +264,7 @@
 
         <field name="nominee3Name" fieldRole="nominee3Name" engine="tabula" outputGroup="nomination" outputField="nominee3Name">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -273,7 +274,7 @@
         </field>
         <field name="nominee3Relationship" fieldRole="nominee3Relationship" engine="tabula" outputGroup="nomination" outputField="nominee3Relationship">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -282,7 +283,7 @@
         </field>
         <field name="nominee3SharePercentage" fieldRole="nominee3SharePercentage" engine="tabula" outputGroup="nomination" outputField="nominee3SharePercentage">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -292,7 +293,7 @@
         </field>
         <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula" outputGroup="nomination" outputField="nominee3DateOfBirth" outputTransform="dateyyyymmdd">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -302,7 +303,7 @@
         </field>
         <field name="nominee3DobText" fieldRole="nominee3DobText" engine="tabula" outputGroup="nomination" outputField="nominee3DateOfBirth" outputTransform="nomineedobtext">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -312,7 +313,7 @@
         </field>
         <field name="nominee3Mobile" fieldRole="nominee3Mobile" engine="tabula" outputGroup="nomination" outputField="nominee3Mobile">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -322,7 +323,7 @@
         </field>
         <field name="nominee3Email" fieldRole="nominee3Email" engine="tabula" outputGroup="nomination" outputField="nominee3Email">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nominee 3"
                       tableIndex="0"
                       rowIndex="0"
@@ -335,7 +336,7 @@
     <!-- Nuvama DDPI identity details and the four purpose-specific signatures. -->
     <template name="NuvamaDDPI" mainPageText="DEMAT DEBIT AND PLEDGE INSTRUCTION">
         <field name="eSignPresent" fieldRole="eSignPresent" engine="itext" outputGroup="common" outputField="eSignPresent">
-            <rules><rule pageNumber="1" verifyText="DEMAT DEBIT AND PLEDGE INSTRUCTION" type="eSignStatus" /></rules>
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="DEMAT DEBIT AND PLEDGE INSTRUCTION" type="eSignStatus" /></rules>
         </field>
         <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}" fallbackPages="2,3">
             <rules>
@@ -352,25 +353,25 @@
             </rules>
         </field>
         <field name="uccCode" fieldRole="uccCode" engine="itext" outputGroup="common" outputField="uccCode">
-            <rules><rule pageNumber="1" verifyText="Trading Account No."
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Trading Account No."
                           expression="(?is)([0-9]{8})\s+Trading\s+Account\s+No\.?" /></rules>
         </field>
         <field name="dpId" fieldRole="dpId" engine="itext" outputEnabled="false">
             <rules>
-                <rule pageNumber="1" verifyText="DP ID CDSL"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="DP ID CDSL"
                       expression="(?is)DP\s+ID\s+CDSL\s*([0-9]{8})" />
-                <rule pageNumber="1" verifyText="DP ID NSDL"
+                <rule pageNumber="FIRSTOCCURRNECE" verifyText="DP ID NSDL"
                       expression="(?is)DP\s+ID\s+NSDL\s*(IN[0-9]{6})" />
             </rules>
         </field>
         <field name="clientId" fieldRole="clientId" engine="itext" outputEnabled="false">
-            <rules><rule pageNumber="1" verifyText="Demat Account No."
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Demat Account No."
                           expression="(?is)Demat\s+Account\s+No\.?\s*([0-9]{8})" /></rules>
         </field>
         <field name="boId" fieldRole="boId" engine="derived" outputGroup="common" outputField="boId" operation="concat" sourceFields="dpId,clientId" />
 
         <field name="holderName" fieldRole="holderName" engine="itext" outputGroup="common" outputField="holderName">
-            <rules><rule pageNumber="1" verifyText="Name of Client/First Holder"
+            <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Name of Client/First Holder"
                           expression="(?is)Name\s+of\s+Client\s*/\s*First\s+Holder\s+([A-Z][A-Z .'-]+?)\s+\." /></rules>
         </field>
         <field name="esignNameTransfer" fieldRole="esignNameTransfer" engine="itext" outputGroup="common" outputName="esignNameTransfer">
@@ -405,7 +406,7 @@
               proofInfoLastPageText="For office use only">
         <field name="eSignPresent" fieldRole="eSignPresent" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request you to make following additions/modifications"
                       type="eSignStatus" />
             </rules>
@@ -429,7 +430,7 @@
 
         <field name="modificationDate" fieldRole="modificationDate" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request you to make following additions/modifications"
                       expression="\b(\d{2}-\d{2}-\d{4})\b" />
             </rules>
@@ -437,7 +438,7 @@
 
         <field name="uccCode" fieldRole="uccCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="8"
                       rowIndex="0"
@@ -449,7 +450,7 @@
 
         <field name="boId" fieldRole="boId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL DP ID"
                       tableIndex="9"
                       rowIndex="0"
@@ -461,7 +462,7 @@
 
         <field name="name" fieldRole="name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="10"
                       rowIndex="0"
@@ -474,7 +475,7 @@
         <!-- Contact details on page 2 are split into individual digit cells in Tabula. -->
         <field name="existingMobileNumber" fieldRole="existingMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="6. Contact Details"
                       tableIndex="0"
                       rowIndex="1"
@@ -487,7 +488,7 @@
 
         <field name="newMobileNumber" fieldRole="newMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="6. Contact Details"
                       tableIndex="0"
                       rowIndex="1"
@@ -500,7 +501,7 @@
 
         <field name="existingEmailID" fieldRole="existingEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="6. Contact Details"
                       tableIndex="0"
                       rowIndex="2"
@@ -510,7 +511,7 @@
 
         <field name="newEmailID" fieldRole="newEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="2"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="6. Contact Details"
                       tableIndex="0"
                       rowIndex="2"
@@ -519,9 +520,9 @@
         </field>
 
         <!-- Correspondence address: existing -->
-        <field name="correspondenceExistingAddress" fieldRole="correspondenceExistingAddress" engine="tabula">
+        <field name="correspondenceExistingAddress" fieldRole="correspondenceExistingAddress" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -531,7 +532,7 @@
 
         <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -542,7 +543,7 @@
 
         <field name="correspondenceExistingAddressLine2" fieldRole="correspondenceExistingAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -553,7 +554,7 @@
 
         <field name="correspondenceExistingAddressLine3" fieldRole="correspondenceExistingAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -564,7 +565,7 @@
 
         <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -575,25 +576,25 @@
 
         <field name="correspondenceExistingCity" fieldRole="correspondenceExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="1"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="1"
                       extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="1"
                       extractRegexText="([A-Za-z]+\s+[A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -604,7 +605,7 @@
 
         <field name="correspondenceExistingState" fieldRole="correspondenceExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -615,7 +616,7 @@
 
         <field name="correspondenceExistingCountry" fieldRole="correspondenceExistingCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -625,9 +626,9 @@
         </field>
 
         <!-- Correspondence address: new -->
-        <field name="correspondenceNewAddress" fieldRole="correspondenceNewAddress" engine="tabula">
+        <field name="correspondenceNewAddress" fieldRole="correspondenceNewAddress" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -637,7 +638,7 @@
 
         <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -648,7 +649,7 @@
 
         <field name="correspondenceNewAddressLine2" fieldRole="correspondenceNewAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -659,7 +660,7 @@
 
         <field name="correspondenceNewAddressLine3" fieldRole="correspondenceNewAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -670,7 +671,7 @@
 
         <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -681,25 +682,25 @@
 
         <field name="correspondenceNewCity" fieldRole="correspondenceNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
                       cellIndex="2"
                       extractRegexText="([A-Za-z]+\s+[A-Za-z]+)(?=\s+Pin Code:\s*\d{6})" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -710,7 +711,7 @@
 
         <field name="correspondenceNewState" fieldRole="correspondenceNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -721,7 +722,7 @@
 
         <field name="correspondenceNewCountry" fieldRole="correspondenceNewCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="2"
@@ -731,9 +732,9 @@
         </field>
 
         <!-- Permanent address: existing -->
-        <field name="permanentExistingAddress" fieldRole="permanentExistingAddress" engine="tabula">
+        <field name="permanentExistingAddress" fieldRole="permanentExistingAddress" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -743,7 +744,7 @@
 
         <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -754,7 +755,7 @@
 
         <field name="permanentExistingAddressLine2" fieldRole="permanentExistingAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -765,7 +766,7 @@
 
         <field name="permanentExistingAddressLine3" fieldRole="permanentExistingAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -776,7 +777,7 @@
 
         <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -787,19 +788,19 @@
 
         <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
                       cellIndex="1"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
                       cellIndex="1"
                       extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -810,7 +811,7 @@
 
         <field name="permanentExistingState" fieldRole="permanentExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -821,7 +822,7 @@
 
         <field name="permanentExistingCountry" fieldRole="permanentExistingCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -831,9 +832,9 @@
         </field>
 
         <!-- Permanent address: new -->
-        <field name="permanentNewAddress" fieldRole="permanentNewAddress" engine="tabula">
+        <field name="permanentNewAddress" fieldRole="permanentNewAddress" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -843,7 +844,7 @@
 
         <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -854,7 +855,7 @@
 
         <field name="permanentNewAddressLine2" fieldRole="permanentNewAddressLine2" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -865,7 +866,7 @@
 
         <field name="permanentNewAddressLine3" fieldRole="permanentNewAddressLine3" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -876,7 +877,7 @@
 
         <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -887,19 +888,19 @@
 
         <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b)([A-Za-z]+(?:\s+[A-Za-z]+)?)(?=\s+State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
                       cellIndex="2"
                       extractRegexText="City:\s*(?!State\b|Country\b)([A-Za-z]+(?:\s+(?!State\b|Country\b)[A-Za-z]+)?)(?=State:)" />
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -910,7 +911,7 @@
 
         <field name="permanentNewState" fieldRole="permanentNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -921,7 +922,7 @@
 
         <field name="permanentNewCountry" fieldRole="permanentNewCountry" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Address Details"
                       tableIndex="54"
                       rowIndex="4"
@@ -933,7 +934,7 @@
         <!-- Bank details: existing -->
         <field name="bankExistingName" fieldRole="bankExistingName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="5"
@@ -943,7 +944,7 @@
 
         <field name="bankExistingAddress" fieldRole="bankExistingAddress" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="7"
@@ -953,7 +954,7 @@
 
         <field name="bankExistingAccountNumber" fieldRole="bankExistingAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="11"
@@ -963,7 +964,7 @@
 
         <field name="bankExistingIfsc" fieldRole="bankExistingIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tabulaAlgorithm="basic"
                       tableIndex="0"
@@ -977,7 +978,7 @@
         <!-- Bank details: new -->
         <field name="bankNewName" fieldRole="bankNewName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="5"
@@ -987,7 +988,7 @@
 
         <field name="bankNewAddress" fieldRole="bankNewAddress" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="7"
@@ -997,7 +998,7 @@
 
         <field name="bankNewAccountNumber" fieldRole="bankNewAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tableIndex="27"
                       rowIndex="11"
@@ -1007,7 +1008,7 @@
 
         <field name="bankNewIfsc" fieldRole="bankNewIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="NWIL Trading Code"
                       tabulaAlgorithm="basic"
                       tableIndex="0"
@@ -1019,29 +1020,11 @@
         </field>
 
         <!-- Address proof -->
-        <field name="addressAsPerProofAddressLine1" fieldRole="addressAsPerProofAddressLine1" engine="tabula">
-            <rules>
-                <rule pageNumber="5"
-                      verifyText="DigiLocker verified e-Aadhaar"
-                      tableIndex="0"
-                      rowIndex="8"
-                      cellIndex="1" />
-            </rules>
-        </field>
 
-        <field name="addressAsPerProofAddressLine2" fieldRole="addressAsPerProofAddressLine2" engine="tabula">
-            <rules>
-                <rule pageNumber="5"
-                      verifyText="DigiLocker verified e-Aadhaar"
-                      tableIndex="0"
-                      rowIndex="9"
-                      cellIndex="3" />
-            </rules>
-        </field>
 
-        <field name="proofCityDistrict" fieldRole="proofCityDistrict" engine="tabula">
+        <field name="proofCityDistrict" fieldRole="proofCityDistrict" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="5"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="DigiLocker verified e-Aadhaar"
                       tableIndex="0"
                       rowIndex="10"
@@ -1049,25 +1032,7 @@
             </rules>
         </field>
 
-        <field name="proofPinCode" fieldRole="proofPinCode" engine="tabula">
-            <rules>
-                <rule pageNumber="5"
-                      verifyText="DigiLocker verified e-Aadhaar"
-                      tableIndex="0"
-                      rowIndex="11"
-                      cellIndex="1" />
-            </rules>
-        </field>
 
-        <field name="proofState" fieldRole="proofState" engine="tabula">
-            <rules>
-                <rule pageNumber="5"
-                      verifyText="DigiLocker verified e-Aadhaar"
-                      tableIndex="0"
-                      rowIndex="11"
-                      cellIndex="3" />
-            </rules>
-        </field>
 
     </template>
 
@@ -1085,7 +1050,7 @@
         </field>
         <field name="clientId" fieldRole="clientId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="5"
@@ -1095,7 +1060,7 @@
         </field>
         <field name="name" fieldRole="name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="5"
@@ -1104,7 +1069,7 @@
         </field>
         <field name="boId" fieldRole="boId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="10"
@@ -1114,7 +1079,7 @@
         </field>
         <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="14"
@@ -1123,7 +1088,7 @@
         </field>
         <field name="city" fieldRole="city" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="15"
@@ -1132,7 +1097,7 @@
         </field>
         <field name="state" fieldRole="state" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="15"
@@ -1141,7 +1106,7 @@
         </field>
         <field name="pincode" fieldRole="pincode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="8"
                       rowIndex="15"
@@ -1164,7 +1129,7 @@
         </field>
         <field name="clientId" fieldRole="clientId" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="5"
@@ -1174,7 +1139,7 @@
         </field>
         <field name="name" fieldRole="name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="5"
@@ -1183,7 +1148,7 @@
         </field>
         <field name="boId" fieldRole="boId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="10"
@@ -1193,7 +1158,7 @@
         </field>
         <field name="correspondenceAddress" fieldRole="correspondenceAddress" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="14"
@@ -1202,7 +1167,7 @@
         </field>
         <field name="city" fieldRole="city" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="15"
@@ -1211,7 +1176,7 @@
         </field>
         <field name="state" fieldRole="state" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="15"
@@ -1220,7 +1185,7 @@
         </field>
         <field name="pincode" fieldRole="pincode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="15"
@@ -1230,7 +1195,7 @@
         </field>
         <field name="reasonForClosure" fieldRole="reasonForClosure" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="17"
@@ -1241,7 +1206,7 @@
         <field name="targetDpId" fieldRole="targetDpId" engine="tabula"
                outputGroup="targetAccount" outputField="dpId">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="20"
@@ -1251,7 +1216,7 @@
         </field>
         <field name="targetClientId" fieldRole="targetClientId" engine="tabula" output="false">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Nuvama Wealth and Investment Limited"
                       tableIndex="14"
                       rowIndex="21"
@@ -1265,7 +1230,7 @@
         <field name="dpz5Pan" fieldRole="dpz5Pan" engine="itext"
                outputGroup="targetAccount" outputField="pan">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="PAN details of first / sole Holder"
                       expression="(?is)PAN\s+details\s+of\s+first\s*/?\s*sole\s+Holder\s+([A-Z]{5}\d{4}[A-Z])" />
             </rules>

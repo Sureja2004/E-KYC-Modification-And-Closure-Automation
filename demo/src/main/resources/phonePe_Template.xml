@@ -11,9 +11,9 @@
 
     <template name="PhonePeModification" mainPageText="Form for Change/Modification of KYC Attributes">
         <!-- Shared one-page identification fields -->
-        <field name="modificationDate" fieldRole="modificationDate" engine="tabula">
+        <field name="modificationDate" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="1"
@@ -21,7 +21,7 @@
                       removeChars="_"
                       extractRegexText="(\d{2}-[A-Za-z]{3}-\d{4})" />
 
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="2"
@@ -29,16 +29,16 @@
                       extractRegexText="(\d{2}-\d{2}-\d{4})" />
             </rules>
         </field>
-        <field name="uccCode" fieldRole="uccCode" engine="itext">
+        <field name="uccCode" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       expression="UCC.*?PAN.*?([A-Z0-9]{8})" />
             </rules>
         </field>
-        <field name="uccCode" fieldRole="uccCode" engine="tabula">
+        <field name="uccCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="3"
@@ -46,16 +46,16 @@
                       extractRegexText="([A-Z0-9]{8})" />
             </rules>
         </field>
-        <field name="dpId" fieldRole="dpId" engine="itext">
+        <field name="dpId" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       expression="DP ID\s*(\d{8})" />
             </rules>
         </field>
-        <field name="clientId" fieldRole="clientId" engine="tabula">
+        <field name="clientId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="3"
@@ -64,9 +64,9 @@
                       extractRegexText="(\d{8})" />
             </rules>
         </field>
-        <field name="pan" fieldRole="pan" engine="tabula">
+        <field name="pan" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="2"
@@ -74,7 +74,7 @@
                       removeChars="_"
                       extractRegexText="([A-Z]{5}\d{4}[A-Z])" />
 
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="3"
@@ -82,9 +82,9 @@
                       extractRegexText="([A-Z]{5}\d{4}[A-Z])" />
             </rules>
         </field>
-        <field name="boId" fieldRole="boId" engine="tabula">
+        <field name="boId" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="4"
@@ -92,16 +92,16 @@
                       extractRegexText="(\d{8,16})" />
             </rules>
         </field>
-        <field name="name" fieldRole="name" engine="tabula">
+        <field name="name" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="7"
                       cellIndex="2"
                       removeChars="_" />
 
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="8"
@@ -110,25 +110,25 @@
         </field>
 
         <!-- Read the signer name from the PDF signature dictionary via ParserLogic.findEsign. -->
-        <field name="esignName" fieldRole="esignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+        <field name="esignName" engine="itext" outputGroup="common" outputName="esignName{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+        <field name="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       type="eSignDate" />
             </rules>
         </field>
 
         <!-- Address form: existing/new address and components from the two details columns. -->
-        <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="tabula">
+        <field name="correspondenceExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -136,9 +136,9 @@
                       removeChars="(?i)\s*Karnataka.*" />
             </rules>
         </field>
-        <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="tabula">
+        <field name="correspondenceNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -146,9 +146,9 @@
                       extractRegexText="(?is)(.*?)(?:\s+TELANGANA\b).*" />
             </rules>
         </field>
-        <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="tabula">
+        <field name="permanentExistingAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -156,9 +156,9 @@
                       removeChars="(?i)\s*Karnataka.*" />
             </rules>
         </field>
-        <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="tabula">
+        <field name="permanentNewAddressLine1" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -166,9 +166,9 @@
                       extractRegexText="(?is)(.*?)(?:\s+TELANGANA\b).*" />
             </rules>
         </field>
-        <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
+        <field name="permanentExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -176,9 +176,9 @@
                       extractRegexText="(\d{6})" />
             </rules>
         </field>
-        <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
+        <field name="permanentNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -186,9 +186,9 @@
                       extractRegexText="(\d{6})\b" />
             </rules>
         </field>
-        <field name="permanentExistingState" fieldRole="permanentExistingState" engine="tabula">
+        <field name="permanentExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -196,9 +196,9 @@
                       extractRegexText="(?i)\b(KARNATAKA)\b" />
             </rules>
         </field>
-        <field name="permanentNewState" fieldRole="permanentNewState" engine="tabula">
+        <field name="permanentNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -206,9 +206,9 @@
                       extractRegexText="(?i)\b(TELANGANA)\b" />
             </rules>
         </field>
-        <field name="permanentExistingCity" fieldRole="permanentExistingCity" engine="tabula">
+        <field name="permanentExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -216,9 +216,9 @@
                       extractRegexText="(?i)(?&lt;=,\s{0,8})[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){0,3}(?=\s*,\s*(?:ANDHRA\s+PRADESH|ARUNACHAL\s+PRADESH|ASSAM|BIHAR|CHHATTISGARH|GOA|GUJARAT|HARYANA|HIMACHAL\s+PRADESH|JHARKHAND|KARNATAKA|KERALA|MADHYA\s+PRADESH|MAHARASHTRA|MANIPUR|MEGHALAYA|MIZORAM|NAGALAND|ODISHA|ORISSA|PUNJAB|RAJASTHAN|SIKKIM|TAMIL\s+NADU|TELANGANA|TRIPURA|UTTAR\s+PRADESH|UTTARAKHAND|UTTARANCHAL|WEST\s+BENGAL|ANDAMAN\s+AND\s+NICOBAR\s+ISLANDS|CHANDIGARH|DADRA\s+AND\s+NAGAR\s+HAVELI(?:\s+AND\s+DAMAN\s+AND\s+DIU)?|DAMAN\s+AND\s+DIU|DELHI|JAMMU\s+AND\s+KASHMIR|LADAKH|LAKSHADWEEP|PUDUCHERRY)\b)" />
             </rules>
         </field>
-        <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
+        <field name="permanentNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -226,9 +226,9 @@
                       extractRegexText="(?i)(?&lt;=,\s{0,8})[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){0,3}(?=\s*,\s*(?:ANDHRA\s+PRADESH|ARUNACHAL\s+PRADESH|ASSAM|BIHAR|CHHATTISGARH|GOA|GUJARAT|HARYANA|HIMACHAL\s+PRADESH|JHARKHAND|KARNATAKA|KERALA|MADHYA\s+PRADESH|MAHARASHTRA|MANIPUR|MEGHALAYA|MIZORAM|NAGALAND|ODISHA|ORISSA|PUNJAB|RAJASTHAN|SIKKIM|TAMIL\s+NADU|TELANGANA|TRIPURA|UTTAR\s+PRADESH|UTTARAKHAND|UTTARANCHAL|WEST\s+BENGAL|ANDAMAN\s+AND\s+NICOBAR\s+ISLANDS|CHANDIGARH|DADRA\s+AND\s+NAGAR\s+HAVELI(?:\s+AND\s+DAMAN\s+AND\s+DIU)?|DAMAN\s+AND\s+DIU|DELHI|JAMMU\s+AND\s+KASHMIR|LADAKH|LAKSHADWEEP|PUDUCHERRY)\b)" />
             </rules>
         </field>
-        <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
+        <field name="correspondenceExistingPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -236,9 +236,9 @@
                       extractRegexText="(\d{6})" />
             </rules>
         </field>
-        <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
+        <field name="correspondenceNewPinCode" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -246,9 +246,9 @@
                       extractRegexText="(\d{6})\b" />
             </rules>
         </field>
-        <field name="correspondenceExistingState" fieldRole="correspondenceExistingState" engine="tabula">
+        <field name="correspondenceExistingState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -256,9 +256,9 @@
                       extractRegexText="(?i)\b(KARNATAKA)\b" />
             </rules>
         </field>
-        <field name="correspondenceNewState" fieldRole="correspondenceNewState" engine="tabula">
+        <field name="correspondenceNewState" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -266,9 +266,9 @@
                       extractRegexText="(?i)\b(TELANGANA)\b" />
             </rules>
         </field>
-        <field name="correspondenceExistingCity" fieldRole="correspondenceExistingCity" engine="tabula">
+        <field name="correspondenceExistingCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -276,9 +276,9 @@
                       extractRegexText="(?i)(?&lt;=,\s{0,8})[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){0,3}(?=\s*,\s*(?:ANDHRA\s+PRADESH|ARUNACHAL\s+PRADESH|ASSAM|BIHAR|CHHATTISGARH|GOA|GUJARAT|HARYANA|HIMACHAL\s+PRADESH|JHARKHAND|KARNATAKA|KERALA|MADHYA\s+PRADESH|MAHARASHTRA|MANIPUR|MEGHALAYA|MIZORAM|NAGALAND|ODISHA|ORISSA|PUNJAB|RAJASTHAN|SIKKIM|TAMIL\s+NADU|TELANGANA|TRIPURA|UTTAR\s+PRADESH|UTTARAKHAND|UTTARANCHAL|WEST\s+BENGAL|ANDAMAN\s+AND\s+NICOBAR\s+ISLANDS|CHANDIGARH|DADRA\s+AND\s+NAGAR\s+HAVELI(?:\s+AND\s+DAMAN\s+AND\s+DIU)?|DAMAN\s+AND\s+DIU|DELHI|JAMMU\s+AND\s+KASHMIR|LADAKH|LAKSHADWEEP|PUDUCHERRY)\b)" />
             </rules>
         </field>
-        <field name="correspondenceNewCity" fieldRole="correspondenceNewCity" engine="tabula">
+        <field name="correspondenceNewCity" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="I/We request to carry out the change of correspondence/permanent address"
                       tableIndex="0"
                       rowIndex="9"
@@ -288,9 +288,9 @@
         </field>
 
         <!-- Bank modification form: parse values from each column; regexes isolate name/account/IFSC. -->
-        <field name="bankExistingName" fieldRole="bankExistingName" engine="tabula">
+        <field name="bankExistingName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -298,9 +298,9 @@
                       extractRegexText="(?i)(?=.*\b(?:bank|finance)\b)^\s*([A-Za-z][A-Za-z ]*)" />
             </rules>
         </field>
-        <field name="bankNewName" fieldRole="bankNewName" engine="tabula">
+        <field name="bankNewName" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -308,9 +308,9 @@
                       extractRegexText="(?i)(?=.*\b(?:bank|finance)\b)^\s*([A-Za-z][A-Za-z ]*)" />
             </rules>
         </field>
-        <field name="bankExistingAccountNumber" fieldRole="bankExistingAccountNumber" engine="tabula">
+        <field name="bankExistingAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -319,9 +319,9 @@
                       extractRegexText="(?i)(?=.*(?:bank|finance)).*?(\d{9,18})" />
             </rules>
         </field>
-        <field name="bankNewAccountNumber" fieldRole="bankNewAccountNumber" engine="tabula">
+        <field name="bankNewAccountNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -330,9 +330,9 @@
                       extractRegexText="(?i)(?=.*(?:bank|finance)).*?(\d{9,18})" />
             </rules>
         </field>
-        <field name="bankExistingIfsc" fieldRole="bankExistingIfsc" engine="tabula">
+        <field name="bankExistingIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -341,9 +341,9 @@
                       extractRegexText="(?i)([A-Z]{4}0[A-Z0-9]{6})" />
             </rules>
         </field>
-        <field name="bankNewIfsc" fieldRole="bankNewIfsc" engine="tabula">
+        <field name="bankNewIfsc" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -354,9 +354,9 @@
         </field>
 
         <!-- Email and mobile forms use the same row for existing and new values. -->
-        <field name="existingEmailID" fieldRole="existingEmailID" engine="tabula">
+        <field name="existingEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -364,9 +364,9 @@
                       extractRegexText="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})" />
             </rules>
         </field>
-        <field name="newEmailID" fieldRole="newEmailID" engine="tabula">
+        <field name="newEmailID" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -374,9 +374,9 @@
                       extractRegexText="([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})" />
             </rules>
         </field>
-        <field name="existingMobileNumber" fieldRole="existingMobileNumber" engine="tabula">
+        <field name="existingMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -384,9 +384,9 @@
                       extractRegexText="^\s*(\d{10})\s*$" />
             </rules>
         </field>
-        <field name="newMobileNumber" fieldRole="newMobileNumber" engine="tabula">
+        <field name="newMobileNumber" engine="tabula">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Form for Change/Modification of KYC Attributes"
                       tableIndex="0"
                       rowIndex="10"
@@ -398,97 +398,90 @@
 
     <template name="PhonePeDDPI"
               mainPageText="Demat Debit and Pledge Instruction (DDPI)">
-        <field name="boId" fieldRole="boId" engine="itext">
+        <field name="boId" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       expression="(?i)Demat\s+account\s+(?:number|no\.?)\s*[:#-]?\s*(\d{8}\s*\d{8})"
                       removeChars="\s" />
             </rules>
         </field>
-        <field name="uccCode" fieldRole="uccCode" engine="itext">
+        <field name="uccCode" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       expression="(?i)UCC\s*[:#-]?\s*([A-Z0-9]{8})" />
             </rules>
         </field>
         <!-- One PDF signature supplies the same signer for each selected DDPI purpose. -->
-        <field name="esignMutualFund" fieldRole="esignMutualFund" engine="itext">
+        <field name="esignMutualFund" engine="itext">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esignPledging" fieldRole="esignPledging" engine="itext">
+        <field name="esignPledging" engine="itext">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esignTransfer" fieldRole="esignTransfer" engine="itext">
+        <field name="esignTransfer" engine="itext">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esignTendering" fieldRole="esignTendering" engine="itext">
+        <field name="esignTendering" engine="itext">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esigndateMutualFund" fieldRole="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund{page}">
+        <field name="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSignDate" />
             </rules>
         </field>
-        <field name="esigndatePledging" fieldRole="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging{page}">
+        <field name="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSignDate" />
             </rules>
         </field>
-        <field name="esigndateTransfer" fieldRole="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer{page}">
+        <field name="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSignDate" />
             </rules>
         </field>
-        <field name="esigndateTendering" fieldRole="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering{page}">
+        <field name="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering{page}">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSignDate" />
             </rules>
         </field>
-        <field name="esignStampPaperName" fieldRole="esignStampPaperName" engine="itext">
+        <field name="esignStampPaperName" engine="itext">
             <rules>
-                <rule pageNumber="ANY"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       type="eSign" />
             </rules>
         </field>
-        <field name="esignStampPaperDate" fieldRole="esignStampPaperDate" engine="itext">
+        <field name="esignStampPaperDate" engine="itext">
             <rules>
-                <rule pageNumber="1"
+                <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
                       expression="(?i)(?:Stamp\s+duty|Stamp\s+paper).*?\b(?:dated|date)\s*[:\-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{1,2}[-\s][A-Za-z]{3}[-\s]\d{4})" />
-            </rules>
-        </field>
-        <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
-            <rules>
-                <rule pageNumber="ANY"
-                      verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSignDate" />
             </rules>
         </field>
     </template>

@@ -52,12 +52,12 @@ import com.secmark.scrapper.api.vo.RestVo;
 public class BlobTriggerFunction implements RequestHandler<S3EventNotification, Context> {
 
     private final static Logger logger = LoggerFactory.getLogger(BlobTriggerFunction.class);
-    private static final boolean RUN_SINGLE_FILE = true ; // Set true to run msain() on one PDF.
+    private static final boolean RUN_SINGLE_FILE = false ; // Set true to run msain() on one PDF.
     // Local extraction diagnostics: choose one parser and set its page (1-based); 0 prints every page.
     private static final boolean PRINT_TABULA = false ;
     private static final boolean PRINT_ITEXT = false;
     private static final int DEBUG_PAGE = 1;
-    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\Upstox\\Upstox_Modification\\mergedModi\\mod_nomineeForms\\";
+    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\fyers\\modi";
     private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "CK5717_N.pdf";
     private AmazonS3 amazonS3Client;
 
@@ -664,6 +664,9 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                 : "NuvamaNomination".equals(template) ? "Nuvama nomination form"
                 : "BajajNomination".equals(template) ? "Bajaj nomination form"
                 : "FyersAccountClosureForm".equals(template) ? "Account Closure Form"
+                : "FyersDDPI".equals(template) ? "Fyers DDPI"
+                : "FyersNominationForm".equals(template) ? "Fyers nomination form"
+                : "FyersKYC".equals(template) ? "Fyers KYC"
                 : template.startsWith("Bajaj") ? "Bajaj account modification"
                 : template.startsWith("Nuvama") ? "Nuvama account modification"
                 : template.startsWith("Upstox") ? "Upstox account modification" : template;
@@ -698,6 +701,20 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                         firstFieldText(fields, prefix + "Mobile"));
                 addFieldIfPresent(outputFields, "nomination", prefix + "Email",
                         firstFieldText(fields, prefix + "Email"));
+                String address = removeAddressComponents(firstFieldText(fields, prefix + "Address"),
+                        firstFieldText(fields, prefix + "City"), firstFieldText(fields, prefix + "State"),
+                        firstFieldText(fields, prefix + "Country"), firstFieldText(fields, prefix + "PinCode"));
+                addFieldIfPresent(outputFields, "nomination", prefix + "Address", address);
+                addFieldIfPresent(outputFields, "nomination", prefix + "City",
+                        firstFieldText(fields, prefix + "City"));
+                addFieldIfPresent(outputFields, "nomination", prefix + "State",
+                        firstFieldText(fields, prefix + "State"));
+                if (firstFieldText(fields, prefix + "Name") != null) {
+                    addFieldIfPresent(outputFields, "nomination", prefix + "Country",
+                            firstFieldText(fields, prefix + "Country"));
+                }
+                addFieldIfPresent(outputFields, "nomination", prefix + "PinCode",
+                        firstFieldText(fields, prefix + "PinCode"));
             }
             return output;
         }
@@ -708,15 +725,21 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
             addField(outputFields, "common", "dpId", null, firstFieldText(fields, "dpId"));
             addField(outputFields, "common", "clientId", null, firstFieldText(fields, "clientId"));
             addField(outputFields, "common", "holderName", null, combineHolderNames(fields));
-            addField(outputFields, "common", "correspondenceAddress", null,
-                    firstFieldText(fields, "correspondenceAddress"));
             if ("FyersAccountClosureForm".equals(template)) {
-                addField(outputFields, "common", "city", null,
-                        firstFieldText(fields, "correspondenceCity"));
-                addField(outputFields, "common", "state", null,
-                        firstFieldText(fields, "correspondenceState"));
-                addField(outputFields, "common", "pincode", null,
-                        firstFieldText(fields, "correspondencePinCode"));
+                String city = firstFieldText(fields, "correspondenceCity");
+                String state = firstFieldText(fields, "correspondenceState");
+                String pincode = firstFieldText(fields, "correspondencePinCode");
+                String country = firstFieldText(fields, "correspondenceCountry");
+                String address = stripAddressComponents(firstFieldText(fields, "correspondenceAddress"),
+                        city, state, country, pincode);
+                addField(outputFields, "common", "correspondenceAddress", null, address);
+                addFieldIfPresent(outputFields, "common", "city", city);
+                addFieldIfPresent(outputFields, "common", "state", state);
+                addFieldIfPresent(outputFields, "common", "country", country);
+                addFieldIfPresent(outputFields, "common", "pincode", pincode);
+            } else {
+                addField(outputFields, "common", "correspondenceAddress", null,
+                        firstFieldText(fields, "correspondenceAddress"));
             }
             String closureReason = firstFieldText(fields, "closureReason");
             if (closureReason != null) closureReason = closureReason.replaceAll("\\s+", " ").trim();
@@ -821,6 +844,11 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                 attribute = name.substring(prefix.length());
                 attribute = Character.toLowerCase(attribute.charAt(0)) + attribute.substring(1);
             }
+            if ("FyersKYC".equals(template) && "correspondenceAddress".equals(name)) {
+                value = stripAddressComponents(value, firstFieldText(fields, "city"),
+                        firstFieldText(fields, "state"), firstFieldText(fields, "country"),
+                        firstFieldText(fields, "pincode"));
+            }
             value = applyTemplateOutputTransform(field, value);
             if (hasOutputField(outputFields, group, attribute)) {
                 consumed.add(name);
@@ -829,7 +857,7 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
             addField(outputFields, group, attribute, null, value);
             consumed.add(name);
         }
-        addConfiguredTemplateFields(outputFields, fields);
+        addConfiguredTemplateFields(outputFields, fields, template);
         return output;
     }
 
@@ -839,7 +867,7 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
      * field in its XML to opt it into this path.
      */
     private static void addConfiguredTemplateFields(com.fasterxml.jackson.databind.node.ArrayNode output,
-                                                    JsonNode sourceFields) {
+                                                    JsonNode sourceFields, String template) {
         for (JsonNode source : sourceFields) {
             String group = source.path("outputGroup").asText("").trim();
             String name = source.path("outputField").asText("").trim();
@@ -850,6 +878,13 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                     || group.isBlank() || name.isBlank() || value.isBlank()
                     || outputName.contains("{page}")
                     || isESignExtractionType(source.path("extractionType").asText(""))) continue;
+
+            String sourceRole = source.path("fieldRole").asText(source.path("fieldName").asText(""));
+            if ("FyersKYC".equals(template) && "correspondenceAddress".equals(sourceRole)) {
+                value = stripAddressComponents(value, firstFieldText(sourceFields, "city"),
+                        firstFieldText(sourceFields, "state"), firstFieldText(sourceFields, "country"),
+                        firstFieldText(sourceFields, "pincode"));
+            }
 
             String finalName = outputName.isBlank() ? name : outputName;
             if (!hasOutputField(output, group, finalName)) {
@@ -901,7 +936,11 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
         String file = fileName.toLowerCase(Locale.ROOT);
         String template = parsed.path("templateName").asText("");
         if ("FyersAccountClosureForm".equals(template)) return "Account Closure Form";
+        if ("FyersDDPI".equals(template)) return "DDPI";
+        if ("FyersNominationForm".equals(template)) return "Nomination";
+        if ("FyersKYC".equals(template)) return "KYC";
         if ("NuvamaClosureTransfer".equals(template)) return "Closure cum Transfer";
+        if ("NuvamaNormalClosure".equals(template)) return "Normal Closure";
         if ("NuvamaDDPI".equals(template)) return "DDPI";
         if ("NuvamaNomination".equals(template)) return "Nomination";
         if ("BajajNomination".equals(template)) return "Nomination";
@@ -1067,6 +1106,17 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
                 : StringUtils.isBlank(holderName) ? value.trim() : holderName;
     }
 
+    private static String removeAddressComponents(String address, String... components) {
+        if (StringUtils.isBlank(address)) return address;
+        String cleaned = address;
+        for (String component : components) {
+            if (StringUtils.isBlank(component)) continue;
+            String token = java.util.regex.Pattern.quote(component.trim());
+            cleaned = cleaned.replaceAll("(?i)(?<![\\p{L}\\p{N}])" + token + "(?![\\p{L}\\p{N}])", " ");
+        }
+        return cleaned.replaceAll("[,:;]+", " ").replaceAll("\\s+", " ").trim();
+    }
+
     private static String isClosureESignValid(JsonNode fields) {
         String signed = firstFieldText(fields, "eSignPresent");
         String eSignDate = normalizeClosureDate(firstFieldText(fields, "eSignDate"));
@@ -1119,6 +1169,30 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
     private static String removeLocationSuffix(String address) {
         String cleaned = address.replaceAll("(?i)\\s*(pin\\s*code\\s*:|city\\s*:|state\\s*:|country\\s*:).*", "");
         return cleaned.replaceAll("\\s+", " ").trim();
+    }
+
+    private static String stripAddressComponents(String address, String... components) {
+        if (StringUtils.isBlank(address)) return address;
+        String cleaned = address;
+        for (String component : components) {
+            if (StringUtils.isBlank(component)) continue;
+            StringBuilder spacedComponent = new StringBuilder();
+            for (char character : component.trim().toCharArray()) {
+                if (Character.isWhitespace(character)) {
+                    spacedComponent.append("\\s+");
+                } else {
+                    spacedComponent.append(java.util.regex.Pattern.quote(String.valueOf(character)))
+                            .append("\\s*");
+                }
+            }
+            String exactComponent = spacedComponent.toString();
+            cleaned = cleaned.replaceAll("(?i)(?<![\\p{L}\\p{N}])" + exactComponent
+                    + "(?![\\p{L}\\p{N}])", " ");
+        }
+        return cleaned.replaceAll("\\s*,\\s*", ", ")
+                .replaceAll("(?:,\\s*){2,}", ", ")
+                .replaceAll("^[,\\s]+|[,\\s]+$", "")
+                .replaceAll("\\s+", " ").trim();
     }
 
     private static String removeTrailingCitySuffix(String address, String city) {

@@ -55,11 +55,15 @@ public class TemplateFinder {
             List<String> pageTexts = extractPageTexts(pdfDocument);
 
             // Explicit marker rules take precedence because they identify a specific form.
+            TemplateMatch explicitMatch = null;
             for (Document document : templateDocuments) {
-                TemplateVO match = findByExplicitMarker(document, pageTexts);
-                if (match != null) {
-                    return match;
+                TemplateMatch match = findByExplicitMarker(document, pageTexts);
+                if (match != null && (explicitMatch == null || match.priority() > explicitMatch.priority())) {
+                    explicitMatch = match;
                 }
+            }
+            if (explicitMatch != null) {
+                return explicitMatch.template();
             }
 
             // Nuvama's existing templates declare mainPageText but do not declare findTemplate
@@ -173,19 +177,45 @@ public class TemplateFinder {
         return pageTexts;
     }
 
-    private TemplateVO findByExplicitMarker(Document document, List<String> pageTexts) {
+    private TemplateMatch findByExplicitMarker(Document document, List<String> pageTexts) {
         NodeList markers = document.getElementsByTagName("findTemplate");
+        TemplateMatch bestMatch = null;
         for (int markerIndex = 0; markerIndex < markers.getLength(); markerIndex++) {
             NamedNodeMap attributes = markers.item(markerIndex).getAttributes();
             Node pageAttribute = attributes.getNamedItem("page");
             Node textAttribute = attributes.getNamedItem("text");
+            Node regexAttribute = attributes.getNamedItem("regex");
             Node nameAttribute = attributes.getNamedItem("templateName");
-            if (pageAttribute == null || textAttribute == null || nameAttribute == null) {
+            Node priorityAttribute = attributes.getNamedItem("priority");
+            if (pageAttribute == null || nameAttribute == null
+                    || (textAttribute == null && regexAttribute == null)) {
                 logger.warn("Ignoring an incomplete findTemplate marker");
                 continue;
             }
 
-            String markerText = normalize(textAttribute.getNodeValue());
+            int priority = 0;
+            if (priorityAttribute != null) {
+                try {
+                    priority = Integer.parseInt(priorityAttribute.getNodeValue().trim());
+                } catch (NumberFormatException exception) {
+                    logger.warn("Ignoring findTemplate marker with invalid priority {}",
+                            priorityAttribute.getNodeValue());
+                    continue;
+                }
+            }
+
+            String markerText = textAttribute == null ? "" : normalize(textAttribute.getNodeValue());
+            Pattern markerRegex = null;
+            if (regexAttribute != null) {
+                try {
+                    markerRegex = Pattern.compile(regexAttribute.getNodeValue(),
+                            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+                } catch (IllegalArgumentException exception) {
+                    logger.warn("Ignoring findTemplate marker with invalid regex for template {}",
+                            nameAttribute.getNodeValue(), exception);
+                    continue;
+                }
+            }
             Node excludeTextAttribute = attributes.getNamedItem("excludeText");
             String excludeText = excludeTextAttribute == null
                     ? "" : normalize(excludeTextAttribute.getNodeValue());
@@ -207,15 +237,22 @@ public class TemplateFinder {
             }
 
             for (String pageText : candidatePages) {
-                if (!markerText.isEmpty() && pageText.contains(markerText)
+                boolean markerMatches = (!markerText.isEmpty() && pageText.contains(markerText))
+                        || (markerRegex != null && markerRegex.matcher(pageText).find());
+                if (markerMatches
                         && (excludeText.isEmpty() || !pageText.contains(excludeText))) {
                     TemplateVO match = createTemplateVO(document, nameAttribute.getNodeValue());
-                    if (match != null) return match;
+                    if (match != null && (bestMatch == null || priority > bestMatch.priority())) {
+                        bestMatch = new TemplateMatch(match, priority);
+                    }
+                    break;
                 }
             }
         }
-        return null;
+        return bestMatch;
     }
+
+    private record TemplateMatch(TemplateVO template, int priority) {}
 
     private TemplateVO findByTemplateMetadata(List<Document> documents, List<String> pageTexts) {
         TemplateVO bestMatch = null;
