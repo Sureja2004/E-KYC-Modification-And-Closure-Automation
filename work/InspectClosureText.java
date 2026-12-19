@@ -1,0 +1,2 @@
+import com.itextpdf.kernel.pdf.*; import com.itextpdf.kernel.pdf.canvas.parser.PdfTextExtractor;
+public class InspectClosureText {public static void main(String[] a)throws Exception{try(PdfDocument d=new PdfDocument(new PdfReader(a[0]))){for(int i=1;i<=d.getNumberOfPages();i++){String t=PdfTextExtractor.getTextFromPage(d.getPage(i)); if(t.contains("Account Closure Request Form")){int p=t.indexOf("Address for Correspondence"); System.out.println(t.substring(Math.max(0,p-220),Math.min(t.length(),p+1200)));}}}}}

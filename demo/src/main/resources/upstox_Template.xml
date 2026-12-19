@@ -16,7 +16,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="UCC Date (dd/mm/yyyy)" tableIndex="1" rowIndex="0" cellIndex="1" extractRegexText="([A-Z0-9]{6,8})" />
       </rules>
     </field>
-    <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="nominationDate">
+    <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="UCC Date (dd/mm/yyyy)" tableIndex="1" rowIndex="0" cellIndex="3" cellIndexEnd="10" removeChars="\s" extractRegexText="(\d{8})" />
       </rules>
@@ -176,7 +176,7 @@
         <rule pageNumber="ANY" verifyText="UCC Date (dd/mm/yyyy)" type="eSign" />
       </rules>
     </field>
-    <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+    <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="UCC Date (dd/mm/yyyy)" type="eSignDate" />
       </rules>
@@ -197,7 +197,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="1" rowIndex="15" cellIndex="3" />
       </rules>
     </field>
-    <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula">
+    <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="1" cellIndex="3" />
       </rules>
@@ -217,7 +217,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="1" rowIndex="16" cellIndex="3" />
       </rules>
     </field>
-    <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula">
+    <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="2" cellIndex="3" />
       </rules>
@@ -237,7 +237,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="1" rowIndex="17" cellIndex="3" />
       </rules>
     </field>
-    <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula">
+    <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="3" cellIndex="3" />
       </rules>
@@ -255,12 +255,12 @@
         <rule pageNumber="ANY" verifyText="Client ID" tableIndex="-1" hintText="Client ID" cellIndex="-1" />
       </rules>
     </field>
-    <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="nominationDate">
+    <field name="modificationDate" fieldRole="modificationDate" engine="tabula" outputGroup="common" outputField="modificationDate" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="DATE" tableIndex="0" rowIndex="1" cellIndex="1" cellIndexEnd="9" removeChars="[^0-9]" extractRegexText="(\d{8})" />
       </rules>
     </field>
-    <field name="nominationDate" fieldRole="nominationDate" engine="tabula" outputGroup="common" outputField="nominationDate" outputTransform="nominationDate">
+    <field name="nominationDate" fieldRole="nominationDate" engine="tabula" outputGroup="common" outputField="nominationDate" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="DATE" tableIndex="0" rowIndex="1" cellIndex="1" cellIndexEnd="9" removeChars="[^0-9]" extractRegexText="(\d{8})" />
       </rules>
@@ -290,7 +290,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="0" rowIndex="6" cellIndex="2" />
       </rules>
     </field>
-    <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula">
+    <field name="nominee1DateOfBirth" fieldRole="nominee1DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="1" cellIndex="3" />
       </rules>
@@ -310,7 +310,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="0" rowIndex="7" cellIndex="2" />
       </rules>
     </field>
-    <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula">
+    <field name="nominee2DateOfBirth" fieldRole="nominee2DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="2" cellIndex="3" />
       </rules>
@@ -330,7 +330,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Nomination Details" tableIndex="0" rowIndex="8" cellIndex="2" />
       </rules>
     </field>
-    <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula">
+    <field name="nominee3DateOfBirth" fieldRole="nominee3DateOfBirth" engine="tabula" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="D.O.B. OF NOMINEE" tableIndex="0" rowIndex="3" cellIndex="3" />
       </rules>
@@ -345,12 +345,12 @@
         <rule pageNumber="ANY" verifyText="FORM FOR NOMINATION" type="eSign" />
       </rules>
     </field>
-    <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+    <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="FORM FOR NOMINATION" type="eSignDate" />
       </rules>
     </field>
-    <field name="receivedDate" fieldRole="receivedDate" engine="itext">
+    <field name="receivedDate" fieldRole="receivedDate" engine="itext" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Received" expression="(?is)(?:Received(?:\s+Date)?|Date\s+Received)\s*:?\s*(\d{2}[-/.]\d{2}[-/.]\d{4})" />
       </rules>
@@ -368,7 +368,7 @@
         <rule pageNumber="ANY" verifyText="TRADING AND DEMAT ACCOUNT RELATED DETAILS" type="eSign" />
       </rules>
     </field>
-    <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+    <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="TRADING AND DEMAT ACCOUNT RELATED DETAILS" type="eSignDate" />
       </rules>
@@ -493,7 +493,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Trading Code" expression="(?is)Trading\s+Code\s+([A-Z0-9]{6,12})" />
       </rules>
     </field>
-    <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}">
+    <field name="esignDate" fieldRole="esignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="DDPI" type="eSignDate" />
       </rules>
@@ -503,12 +503,12 @@
         <rule pageNumber="ANY" verifyText="DDPI" type="eSign" />
       </rules>
     </field>
-    <field name="receivedDate" fieldRole="receivedDate" engine="itext">
+    <field name="receivedDate" fieldRole="receivedDate" engine="itext" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Received" expression="(?i)(?:Received\s+Date|Date\s+Received|Received\s+On)\s*[:\-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4})" />
       </rules>
     </field>
-    <field name="esignStampPaperDate" fieldRole="esignStampPaperDate" engine="itext">
+    <field name="esignStampPaperDate" fieldRole="esignStampPaperDate" engine="itext" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Issued Date" expression="(?i)Issued\s+Date\s*[:\-]?\s*(\d{1,2}[-/.]\d{1,2}[-/.]\d{4})" />
       </rules>
@@ -528,7 +528,7 @@
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="This DDPI document is made" expression="(?is)Client\s+Name\s+(.*?)\s+(?:Demat\s+DP\s+ID|Date)" />
       </rules>
     </field>
-    <field name="ddpiModificationDate" fieldRole="ddpiModificationDate" engine="itext" output="false">
+    <field name="ddpiModificationDate" fieldRole="ddpiModificationDate" engine="itext" output="false" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="This DDPI document is made" expression="(?is)This\s+DDPI\s+document\s+is\s+made.*?\bDate\s+(\d{1,2}/\d{1,2}/\d{4})\s+Place" />
       </rules>
@@ -539,7 +539,7 @@
         <rule pageNumber="ANY" verifyText="Transfer of securities" type="eSign" signatureIndex="0" />
       </rules>
     </field>
-    <field name="esigndateTransfer" fieldRole="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer">
+    <field name="esigndateTransfer" fieldRole="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Transfer of securities" type="eSignDate" signatureIndex="0" />
       </rules>
@@ -549,7 +549,7 @@
         <rule pageNumber="ANY" verifyText="Pledging / re-pledging" type="eSign" signatureIndex="1" />
       </rules>
     </field>
-    <field name="esigndatePledging" fieldRole="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging">
+    <field name="esigndatePledging" fieldRole="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Pledging / re-pledging" type="eSignDate" signatureIndex="1" />
       </rules>
@@ -559,7 +559,7 @@
         <rule pageNumber="ANY" verifyText="Mutual Fund transactions" type="eSign" signatureIndex="2" />
       </rules>
     </field>
-    <field name="esigndateMutualFund" fieldRole="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund">
+    <field name="esigndateMutualFund" fieldRole="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Mutual Fund transactions" type="eSignDate" signatureIndex="2" />
       </rules>
@@ -569,7 +569,7 @@
         <rule pageNumber="ANY" verifyText="Tendering shares in open offers" type="eSign" signatureIndex="3" />
       </rules>
     </field>
-    <field name="esigndateTendering" fieldRole="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering">
+    <field name="esigndateTendering" fieldRole="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering" outputTransform="dateYYYYMMDD">
       <rules>
         <rule pageNumber="ANY" verifyText="Tendering shares in open offers" type="eSignDate" signatureIndex="3" />
       </rules>

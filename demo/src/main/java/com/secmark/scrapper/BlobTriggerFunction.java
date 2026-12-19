@@ -52,13 +52,13 @@ import com.secmark.scrapper.api.vo.RestVo;
 public class BlobTriggerFunction implements RequestHandler<S3EventNotification, Context> {
 
     private final static Logger logger = LoggerFactory.getLogger(BlobTriggerFunction.class);
-    private static final boolean RUN_SINGLE_FILE = false ; // Set true to run msain() on one PDF.
+    private static final boolean RUN_SINGLE_FILE = true ; // Set true to run msain() on one PDF.
     // Local extraction diagnostics: choose one parser and set its page (1-based); 0 prints every page.
     private static final boolean PRINT_TABULA = false ;
     private static final boolean PRINT_ITEXT = false;
     private static final int DEBUG_PAGE = 1;
-    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\fyers\\modi";
-    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "CK5717_N.pdf";
+    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\Upstox\\Upstox_Modification\\mergedModi\\mod_nomineeForms\\";
+    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "3QACTH.pdf";
     private AmazonS3 amazonS3Client;
 
     private AmazonS3 getAmazonS3Client() {
