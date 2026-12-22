@@ -11,6 +11,8 @@ import com.itextpdf.forms.PdfAcroForm;
 import com.itextpdf.forms.fields.PdfFormField;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
+import com.itextpdf.kernel.pdf.canvas.parser.PdfCanvasProcessor;
+import com.itextpdf.kernel.pdf.canvas.parser.listener.RegexBasedLocationExtractionStrategy;
 import com.itextpdf.signatures.PdfSignature;
 import com.itextpdf.signatures.SignatureUtil;
 import com.secmark.scrapper.api.util.IndianState;
@@ -236,6 +238,9 @@ public class ParserLogic {
 	}
 
     private static FieldResult findEsign(String text, Rule rule, Field field, byte[] pdfBytes) throws IOException {
+        if (rule.isMatchSignaturePurpose() && !containsPurpose(text, rule)) {
+            return fill(field.getName(), null, rule.getPageNumber(), rule.getLabel());
+        }
         try (PdfDocument pdfDoc = new PdfDocument(new PdfReader(new ByteArrayInputStream(pdfBytes)))) {
             SignatureUtil signUtil = new SignatureUtil(pdfDoc);
             String signatureFieldName = getSignatureFieldNameForPage(pdfDoc, signUtil, rule);
@@ -262,6 +267,9 @@ public class ParserLogic {
     }
 
     private static FieldResult findEsignDate(String text, Rule rule, Field field, byte[] pdfBytes) throws IOException {
+        if (rule.isMatchSignaturePurpose() && !containsPurpose(text, rule)) {
+            return fill(field.getName(), null, rule.getPageNumber(), rule.getLabel());
+        }
         try (com.itextpdf.kernel.pdf.PdfDocument pdfDoc = new com.itextpdf.kernel.pdf.PdfDocument(
                 new com.itextpdf.kernel.pdf.PdfReader(new ByteArrayInputStream(pdfBytes)))) {
             SignatureUtil signUtil = new SignatureUtil(pdfDoc);
@@ -338,6 +346,59 @@ public class ParserLogic {
         PdfAcroForm acroForm = PdfAcroForm.getAcroForm(pdfDoc, false);
         if (acroForm == null) return null;
 
+        if (rule.isBottomSignature()) {
+            if (requestedPage < 1 || requestedPage > pdfDoc.getNumberOfPages()) return null;
+            String selected = null;
+            float lowest = Float.MAX_VALUE;
+            for (String name : signatureNames) {
+                PdfFormField signatureField = acroForm.getField(name);
+                if (signatureField == null || signatureField.getWidgets() == null) continue;
+                for (var widget : signatureField.getWidgets()) {
+                    if (widget.getPageObject() == null || widget.getRectangle() == null
+                            || pdfDoc.getPageNumber(widget.getPageObject()) != requestedPage) continue;
+                    var rect = widget.getRectangle().toRectangle();
+                    if (rect.getWidth() > 0 && rect.getHeight() > 0 && rect.getBottom() < lowest) {
+                        lowest = rect.getBottom();
+                        selected = name;
+                    }
+                }
+            }
+            return selected;
+        }
+
+        if (rule.isMatchSignaturePurpose()) {
+            if (StringUtils.isBlank(rule.getVerifyText()) || requestedPage < 1
+                    || requestedPage > pdfDoc.getNumberOfPages()) return null;
+            String expression = Arrays.stream(rule.getVerifyText().trim().split("\\s+"))
+                    .map(Pattern::quote).collect(java.util.stream.Collectors.joining("\\s+"));
+            var locations = new RegexBasedLocationExtractionStrategy(
+                    Pattern.compile(expression, Pattern.CASE_INSENSITIVE));
+            new PdfCanvasProcessor(locations).processPageContent(pdfDoc.getPage(requestedPage));
+            for (var location : locations.getResultantLocations()) {
+                float y = location.getRectangle().getY() + location.getRectangle().getHeight() / 2;
+                String selected = null;
+                float distance = Float.MAX_VALUE;
+                for (String name : signatureNames) {
+                    PdfFormField signatureField = acroForm.getField(name);
+                    if (signatureField == null || signatureField.getWidgets() == null) continue;
+                    for (var widget : signatureField.getWidgets()) {
+                        if (widget.getPageObject() == null
+                                || pdfDoc.getPageNumber(widget.getPageObject()) != requestedPage
+                                || widget.getRectangle() == null) continue;
+                        var rect = widget.getRectangle().toRectangle();
+                        if (y < rect.getBottom() || y > rect.getTop()) continue;
+                        float horizontalDistance = Math.abs(rect.getLeft() - location.getRectangle().getRight());
+                        if (horizontalDistance < distance) {
+                            selected = name;
+                            distance = horizontalDistance;
+                        }
+                    }
+                }
+                if (selected != null) return selected;
+            }
+            return null;
+        }
+
         if (!StringUtils.isBlank(rule.getSignatureIndex())) {
             String selected = getSignatureFieldName(signatureNames, rule);
             return selected != null && signaturePageNumber(pdfDoc, acroForm, selected) == requestedPage
@@ -348,6 +409,12 @@ public class ParserLogic {
             if (signaturePageNumber(pdfDoc, acroForm, signatureName) == requestedPage) return signatureName;
         }
         return null;
+    }
+
+    private static boolean containsPurpose(String text, Rule rule) {
+        if (text == null || StringUtils.isBlank(rule.getVerifyText())) return false;
+        return text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT)
+                .contains(rule.getVerifyText().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT));
     }
 
     private static int signaturePageNumber(PdfDocument pdfDoc, PdfAcroForm acroForm, String signatureName) {

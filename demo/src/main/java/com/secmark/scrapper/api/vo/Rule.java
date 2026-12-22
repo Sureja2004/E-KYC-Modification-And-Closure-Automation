@@ -11,6 +11,11 @@ public class Rule {
 	private String line;
 	private String pageNumber;
 	private String signatureIndex;
+	private boolean matchSignaturePurpose;
+	private boolean bottomSignature;
+
+	public boolean isMatchSignaturePurpose() { return matchSignaturePurpose; }
+	public boolean isBottomSignature() { return bottomSignature; }
 	private String removeChars;
 	private String findCharacter;
 	private String actualValue;
@@ -305,6 +310,12 @@ public class Rule {
 					break;
 				case "signatureIndex":
 					this.setSignatureIndex(attrValue);
+					break;
+				case "matchSignaturePurpose":
+					this.matchSignaturePurpose = Boolean.parseBoolean(attrValue);
+					break;
+				case "bottomSignature":
+					this.bottomSignature = Boolean.parseBoolean(attrValue);
 					break;
 				case "textOne":
 					this.setTextOne(attrValue);

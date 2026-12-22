@@ -45,10 +45,16 @@ public class TemplateFinder {
     private static final Pattern TEMPLATE_RESOURCE_NAME =
             Pattern.compile("(?i)^[a-z0-9_-]+_template\\.xml$");
     private static final List<String> TEMPLATE_RESOURCES = discoverTemplateResources();
+    // DOM documents are kept per worker because DOM implementations are not thread safe.
+    private static final ThreadLocal<List<Document>> WORKER_TEMPLATES = new ThreadLocal<>();
 
     public TemplateVO findTemplate(byte[] pdfBytes)
             throws ParserConfigurationException, SAXException, IOException {
-        List<Document> templateDocuments = loadTemplateDocuments();
+        List<Document> templateDocuments = WORKER_TEMPLATES.get();
+        if (templateDocuments == null) {
+            templateDocuments = loadTemplateDocuments();
+            WORKER_TEMPLATES.set(templateDocuments);
+        }
 
         try (PdfReader reader = new PdfReader(new ByteArrayInputStream(pdfBytes));
              PdfDocument pdfDocument = new PdfDocument(reader)) {
@@ -205,6 +211,20 @@ public class TemplateFinder {
             }
 
             String markerText = textAttribute == null ? "" : normalize(textAttribute.getNodeValue());
+            Node requiredDocumentRegex = attributes.getNamedItem("requireDocumentRegex");
+            if (requiredDocumentRegex != null) {
+                try {
+                    Pattern requiredPattern = Pattern.compile(requiredDocumentRegex.getNodeValue(),
+                            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+                    if (pageTexts.stream().noneMatch(page -> requiredPattern.matcher(page).find())) {
+                        continue;
+                    }
+                } catch (IllegalArgumentException exception) {
+                    logger.warn("Ignoring findTemplate marker with invalid document regex for template {}",
+                            nameAttribute.getNodeValue(), exception);
+                    continue;
+                }
+            }
             Node requiredDocumentText = attributes.getNamedItem("requireDocumentText");
             if (requiredDocumentText != null) {
                 String requiredText = normalize(requiredDocumentText.getNodeValue());
@@ -269,6 +289,10 @@ public class TemplateFinder {
             for (int index = 0; index < templates.getLength(); index++) {
                 Node templateNode = templates.item(index);
                 NamedNodeMap attributes = templateNode.getAttributes();
+                Node markerOnly = attributes.getNamedItem("markerOnly");
+                if (markerOnly != null && Boolean.parseBoolean(markerOnly.getNodeValue())) {
+                    continue;
+                }
                 Node name = attributes.getNamedItem("name");
                 Node mainPageText = attributes.getNamedItem("mainPageText");
                 if (name == null || mainPageText == null) {

@@ -52,13 +52,13 @@ import com.secmark.scrapper.api.vo.RestVo;
 public class BlobTriggerFunction implements RequestHandler<S3EventNotification, Context> {
 
     private final static Logger logger = LoggerFactory.getLogger(BlobTriggerFunction.class);
-    private static final boolean RUN_SINGLE_FILE = true ; // Set true to run msain() on one PDF.
+    private static final boolean RUN_SINGLE_FILE = false ; // Set true to run msain() on one PDF.
     // Local extraction diagnostics: choose one parser and set its page (1-based); 0 prints every page.
     private static final boolean PRINT_TABULA = false ;
     private static final boolean PRINT_ITEXT = false;
     private static final int DEBUG_PAGE = 1;
-    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\nuvama\\modification\\modi2\\";
-    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "Normal Closure.pdf";
+    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\Bajaj\\allInOne";
+    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "AOHPV0373E_1790836068.pdf";
     private AmazonS3 amazonS3Client;
 
     private AmazonS3 getAmazonS3Client() {
@@ -881,9 +881,22 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
 
             String sourceRole = source.path("fieldRole").asText(source.path("fieldName").asText(""));
             if ("FyersKYC".equals(template) && "correspondenceAddress".equals(sourceRole)) {
-                value = stripAddressComponents(value, firstFieldText(sourceFields, "city"),
-                        firstFieldText(sourceFields, "state"), firstFieldText(sourceFields, "country"),
-                        firstFieldText(sourceFields, "pincode"));
+                // Preserve location details printed within the Fyers address lines.
+                value = value.replaceAll("\\s+", " ")
+                        .replaceAll("(?:,\\s*){2,}", ", ")
+                        .replaceAll("^[,\\s]+|[,\\s]+$", "").trim();
+                // PDF text order can place the following city/district values before
+                // their labels. Drop that repeated tail after the PIN when identifiable.
+                var pin = java.util.regex.Pattern.compile("\\b\\d{6}\\b").matcher(value);
+                while (pin.find()) {
+                    String tail = value.substring(pin.end());
+                    if (!tail.isBlank() && StringUtils.isBlank(stripAddressComponents(tail,
+                            firstFieldText(sourceFields, "city"), firstFieldText(sourceFields, "state"),
+                            firstFieldText(sourceFields, "country")))) {
+                        value = value.substring(0, pin.end()).trim();
+                        break;
+                    }
+                }
             }
 
             String finalName = outputName.isBlank() ? name : outputName;

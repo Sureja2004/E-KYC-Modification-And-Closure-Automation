@@ -478,6 +478,15 @@
 
     <!-- Bajaj Annexure-A nomination form -->
     <template name="BajajNomination" mainPageText="Nomination Form">
+        <field name="eSignPresent" fieldRole="eSignPresent" engine="itext">
+            <rules><rule pageNumber="ANY" verifyText="Nomination Form" type="eSignStatus" /></rules>
+        </field>
+        <field name="eSignName" fieldRole="eSignName" engine="itext" outputGroup="common" outputName="esignName{page}">
+            <rules><rule pageNumber="ANY" verifyText="Nomination Form" type="eSign" /></rules>
+        </field>
+        <field name="eSignDate" fieldRole="eSignDate" engine="itext" outputGroup="common" outputName="esignDate{page}" outputTransform="dateyyyymmdd">
+            <rules><rule pageNumber="ANY" verifyText="Nomination Form" type="eSignDate" /></rules>
+        </field>
         <field name="nominationDate" fieldRole="nominationDate" engine="tabula">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"

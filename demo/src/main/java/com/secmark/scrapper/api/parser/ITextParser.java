@@ -448,7 +448,10 @@ public class ITextParser {
                                             .contains(rule.getHintText().toLowerCase(Locale.ROOT))) {
                                         Integer cellIdx = Integer.parseInt(rule.getCellIndex());
                                         int targetCellIndex = cellIdx;
-                                        if (cellIdx == -1) {
+                                        if (cellIdx == -2) {
+                                            // Extract from the cell containing the hint itself.
+                                            targetCellIndex = hintCellIndex;
+                                        } else if (cellIdx == -1) {
                                             targetCellIndex = -1;
                                             for (int candidate = hintCellIndex + 1;
                                                     candidate < cellList.size(); candidate++) {
