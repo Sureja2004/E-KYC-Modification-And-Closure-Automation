@@ -205,6 +205,13 @@ public class TemplateFinder {
             }
 
             String markerText = textAttribute == null ? "" : normalize(textAttribute.getNodeValue());
+            Node requiredDocumentText = attributes.getNamedItem("requireDocumentText");
+            if (requiredDocumentText != null) {
+                String requiredText = normalize(requiredDocumentText.getNodeValue());
+                if (requiredText.isEmpty() || pageTexts.stream().noneMatch(page -> page.contains(requiredText))) {
+                    continue;
+                }
+            }
             Pattern markerRegex = null;
             if (regexAttribute != null) {
                 try {

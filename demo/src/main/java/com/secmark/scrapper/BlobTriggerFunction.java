@@ -57,8 +57,8 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
     private static final boolean PRINT_TABULA = false ;
     private static final boolean PRINT_ITEXT = false;
     private static final int DEBUG_PAGE = 1;
-    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\Upstox\\Upstox_Modification\\mergedModi\\mod_nomineeForms\\";
-    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "3QACTH.pdf";
+    private static final String LOCAL_MODIFICATION_FOLDER = "C:\\Users\\mahek\\Downloads\\nuvama\\modification\\modi2\\";
+    private static final String LOCAL_MODIFICATION_FILE = LOCAL_MODIFICATION_FOLDER + "Normal Closure.pdf";
     private AmazonS3 amazonS3Client;
 
     private AmazonS3 getAmazonS3Client() {
@@ -935,6 +935,7 @@ public class BlobTriggerFunction implements RequestHandler<S3EventNotification, 
     private static String inferModificationType(String fileName, JsonNode parsed, String sourceFolder) {
         String file = fileName.toLowerCase(Locale.ROOT);
         String template = parsed.path("templateName").asText("");
+        if ("ReKyc".equals(template)) return "ReKyc";
         if ("FyersAccountClosureForm".equals(template)) return "Account Closure Form";
         if ("FyersDDPI".equals(template)) return "DDPI";
         if ("FyersNominationForm".equals(template)) return "Nomination";

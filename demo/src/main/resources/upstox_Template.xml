@@ -3,7 +3,7 @@
   <findTemplate text="Demat Debit &amp; Pledge Instructions (DDPI)" page="2" templateName="DDPI" />
   <findTemplate text="Demat Debit and Pledge Instructions (DDPI)" page="2" templateName="DDPI" />
   <findTemplate text="Demat Debit and Pledge Instruction (DDPI)" page="2" templateName="DDPI" />
-  <findTemplate text="TRADING AND DEMAT ACCOUNT RELATED DETAILS" page="3" templateName="ReKyc" />
+  <findTemplate text="TRADING AND DEMAT ACCOUNT RELATED DETAILS" page="3" templateName="ReKyc" requireDocumentText="UPSTOX SECURITIES PRIVATE LIMITED" priority="40" />
   <findTemplate text="UCC Date (dd/mm/yyyy)" page="1" templateName="UpstoxModification" />
   <findTemplate text="Nomination Form" page="1" templateName="UpstoxNomination" />
   <findTemplate text="FORM FOR NOMINATION" page="1" templateName="UpstoxNomination" priority="10" />
@@ -384,62 +384,62 @@
       </rules>
     </field>
     <!-- Use the address row itself so label/value association does not depend on text-stream order. -->
-    <field name="reKycCorrespondenceAddress" fieldRole="reKycCorrespondenceAddress" engine="tabula" outputGroup="common" outputName="correspondenceAddress">
+    <field name="reKycCorrespondenceAddress" fieldRole="reKycCorrespondenceAddress" engine="tabula" outputGroup="correspondenceAddress" outputName="addressLine1">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)ADDRESS FOR RESIDENCE/CORRESPONDENCE\s*:\s*(.*?)(?=CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:)" />
       </rules>
     </field>
-    <field name="reKycPermanentAddress" fieldRole="reKycPermanentAddress" engine="tabula" outputGroup="common" outputName="permanentAddress">
+    <field name="reKycPermanentAddress" fieldRole="reKycPermanentAddress" engine="tabula" outputGroup="permanentAddress" outputName="addressLine1">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PERMANENT ADDRESS OF RESIDENT APPLICANT.*?:\s*(.*?)(?=CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:)" />
       </rules>
     </field>
-    <field name="reKycCorrespondenceCity" fieldRole="reKycCorrespondenceCity" engine="tabula" outputGroup="common" outputName="correspondenceCity">
+    <field name="reKycCorrespondenceCity" fieldRole="reKycCorrespondenceCity" engine="tabula" outputGroup="correspondenceAddress" outputName="city">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:\s*(.*?)\s*STATE\s*:" />
       </rules>
     </field>
-    <field name="reKycCorrespondenceState" fieldRole="reKycCorrespondenceState" engine="tabula" outputGroup="common" outputName="correspondenceState">
+    <field name="reKycCorrespondenceState" fieldRole="reKycCorrespondenceState" engine="tabula" outputGroup="correspondenceAddress" outputName="state">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)STATE\s*:\s*(.*?)\s*PIN\s*CODE" />
       </rules>
     </field>
-    <field name="reKycCorrespondencePinCode" fieldRole="reKycCorrespondencePinCode" engine="tabula" outputGroup="common" outputName="correspondencePinCode">
+    <field name="reKycCorrespondencePinCode" fieldRole="reKycCorrespondencePinCode" engine="tabula" outputGroup="correspondenceAddress" outputName="pinCode">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)PIN\s*CODE\s*:?[\s]*(\d{6})" />
       </rules>
     </field>
-    <field name="reKycCorrespondenceDistrict" fieldRole="reKycCorrespondenceDistrict" engine="tabula" outputGroup="common" outputName="correspondenceDistrict">
+    <field name="reKycCorrespondenceDistrict" fieldRole="reKycCorrespondenceDistrict" engine="tabula" outputGroup="correspondenceAddress" outputName="district">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)DISTRICT\s*:?\s*(.*?)\s*COUNTRY" />
       </rules>
     </field>
-    <field name="reKycCorrespondenceCountry" fieldRole="reKycCorrespondenceCountry" engine="tabula" outputGroup="common" outputName="correspondenceCountry">
+    <field name="reKycCorrespondenceCountry" fieldRole="reKycCorrespondenceCountry" engine="tabula" outputGroup="correspondenceAddress" outputName="country">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)COUNTRY\s*:?\s*(.*?)\s*$" />
       </rules>
     </field>
-    <field name="reKycPermanentCity" fieldRole="reKycPermanentCity" engine="tabula" outputGroup="common" outputName="permanentCity">
+    <field name="reKycPermanentCity" fieldRole="reKycPermanentCity" engine="tabula" outputGroup="permanentAddress" outputName="city">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:\s*(.*?)\s*STATE\s*:" />
       </rules>
     </field>
-    <field name="reKycPermanentState" fieldRole="reKycPermanentState" engine="tabula" outputGroup="common" outputName="permanentState">
+    <field name="reKycPermanentState" fieldRole="reKycPermanentState" engine="tabula" outputGroup="permanentAddress" outputName="state">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)STATE\s*:\s*(.*?)\s*PIN\s*CODE" />
       </rules>
     </field>
-    <field name="reKycPermanentPinCode" fieldRole="reKycPermanentPinCode" engine="tabula" outputGroup="common" outputName="permanentPinCode">
+    <field name="reKycPermanentPinCode" fieldRole="reKycPermanentPinCode" engine="tabula" outputGroup="permanentAddress" outputName="pinCode">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PIN\s*CODE\s*:?[\s]*(\d{6})" />
       </rules>
     </field>
-    <field name="reKycPermanentDistrict" fieldRole="reKycPermanentDistrict" engine="tabula" outputGroup="common" outputName="permanentDistrict">
+    <field name="reKycPermanentDistrict" fieldRole="reKycPermanentDistrict" engine="tabula" outputGroup="permanentAddress" outputName="district">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)DISTRICT\s*:?\s*(.*?)\s*COUNTRY" />
       </rules>
     </field>
-    <field name="reKycPermanentCountry" fieldRole="reKycPermanentCountry" engine="tabula" outputGroup="common" outputName="permanentCountry">
+    <field name="reKycPermanentCountry" fieldRole="reKycPermanentCountry" engine="tabula" outputGroup="permanentAddress" outputName="country">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)COUNTRY\s*:?\s*(.*?)\s*$" />
       </rules>
