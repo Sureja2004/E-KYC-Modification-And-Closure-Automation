@@ -44,20 +44,34 @@
     <!-- Correspondence address: each form section is a separate Tabula table. -->
     <field name="correspondenceExistingAddressLine1" fieldRole="correspondenceExistingAddressLine1" engine="itext">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Correspondence Address" expression="(?is)Existing Correspondence Address\s*:\s*(.*?)\s*(?:\d{6}\s*)?Pincode\s*:" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Correspondence Address" expression="(?is)Existing\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
     </field>
+    <field name="correspondenceExistingAddressLine2" fieldRole="correspondenceExistingAddressLine2" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Correspondence Address" expression="(?is)Existing\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="correspondenceExistingAddressLine3" fieldRole="correspondenceExistingAddressLine3" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Correspondence Address" expression="(?is)Existing\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+
     <field name="correspondenceNewAddressLine1" fieldRole="correspondenceNewAddressLine1" engine="itext">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Correspondence Address" expression="(?is)New Correspondence Address\s*:\s*(.*?)\s*(?:\d{6}\s*)?Pincode\s*:" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Correspondence Address" expression="(?is)New\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
     </field>
+    <field name="correspondenceNewAddressLine2" fieldRole="correspondenceNewAddressLine2" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="New Correspondence Address" expression="(?is)New\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="correspondenceNewAddressLine3" fieldRole="correspondenceNewAddressLine3" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="New Correspondence Address" expression="(?is)New\ Correspondence\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+
     <field name="correspondenceExistingPinCode" fieldRole="correspondenceExistingPinCode" engine="tabula">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Correspondence Address" tableIndex="-1" rowIndex="0" cellIndex="0" hintText="Existing Correspondence Address" extractRegexText="(?is)Existing Correspondence Address.*?Pincode\s*:\s*(\d{6})" />
       </rules>
     </field>
-    <field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
+<field name="correspondenceNewPinCode" fieldRole="correspondenceNewPinCode" engine="tabula">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Correspondence Address" tableIndex="-1" rowIndex="0" cellIndex="0" hintText="New Correspondence Address" extractRegexText="(?is)New Correspondence Address.*?Pincode\s*:\s*(\d{6})" />
       </rules>
@@ -85,20 +99,34 @@
     <!-- Permanent address: existing values are the old values; new values are the requested values. -->
     <field name="permanentExistingAddressLine1" fieldRole="permanentExistingAddressLine1" engine="itext">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Permanent Address" expression="(?is)Existing Permanent Address\s*:\s*(.*?)\s*(?:\d{6}\s*)?Pincode\s*:" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Permanent Address" expression="(?is)Existing\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
     </field>
+    <field name="permanentExistingAddressLine2" fieldRole="permanentExistingAddressLine2" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Permanent Address" expression="(?is)Existing\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="permanentExistingAddressLine3" fieldRole="permanentExistingAddressLine3" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Permanent Address" expression="(?is)Existing\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+
     <field name="permanentNewAddressLine1" fieldRole="permanentNewAddressLine1" engine="itext">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" expression="(?is)New Permanent Address\s*:\s*(.*?)\s*(?:\d{6}\s*)?Pincode\s*:" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" expression="(?is)New\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
     </field>
+    <field name="permanentNewAddressLine2" fieldRole="permanentNewAddressLine2" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" expression="(?is)New\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="permanentNewAddressLine3" fieldRole="permanentNewAddressLine3" engine="itext">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" expression="(?is)New\ Permanent\ Address[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+
     <field name="permanentExistingPinCode" fieldRole="permanentExistingPinCode" engine="tabula">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="Existing Permanent Address" tableIndex="-1" rowIndex="0" cellIndex="0" hintText="Existing Permanent Address" extractRegexText="(?is)Existing Permanent Address.*?Pincode\s*:\s*(\d{6})" />
       </rules>
     </field>
-    <field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
+<field name="permanentNewPinCode" fieldRole="permanentNewPinCode" engine="tabula">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" tableIndex="-1" rowIndex="0" cellIndex="0" hintText="New Permanent Address" extractRegexText="(?is)New Permanent Address.*?Pincode\s*:\s*(\d{6})" />
       </rules>
@@ -121,6 +149,41 @@
     <field name="permanentNewCity" fieldRole="permanentNewCity" engine="tabula">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="New Permanent Address" tableIndex="-1" rowIndex="0" cellIndex="0" hintText="New Permanent Address" extractRegexText="(?is)City\s*:\s*(.*?)\s*New Email\s*:" />
+      </rules>
+    </field>
+    <field name="addressProofLine1" fieldRole="addressProofLine1" engine="itext" outputGroup="addressProof" outputName="addressLine1">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofLine2" fieldRole="addressProofLine2" engine="itext" outputGroup="addressProof" outputName="addressLine2">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R[^\r\n]+\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofLine3" fieldRole="addressProofLine3" engine="itext" outputGroup="addressProof" outputName="addressLine3">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R[^\r\n]+\R[^\r\n]+\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofCity" fieldRole="addressProofCity" engine="itext" outputGroup="addressProof" outputName="city">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+(.+?)(?=\s+\d{6}(?:\s|$))" />
+      </rules>
+    </field>
+    <field name="addressProofPinCode" fieldRole="addressProofPinCode" engine="itext" outputGroup="addressProof" outputName="pinCode">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+.*?\s+(\d{6})\s+[A-Za-z]+\s+PIN Code" />
+      </rules>
+    </field>
+    <field name="addressProofState" fieldRole="addressProofState" engine="itext" outputGroup="addressProof" outputName="state">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+.*?\s+\d{6}\s+([A-Za-z]+)\s+PIN Code" />
+      </rules>
+    </field>
+    <field name="addressProofCountry" fieldRole="addressProofCountry" engine="itext" outputGroup="addressProof" outputName="country">
+      <rules>
+        <rule pageNumber="ANY" verifyText="Digitally signed e-Aadhaar XML" expression="(?is)&lt;Poa\b[^&gt;]*\bcountry=&quot;([^&quot;]+)&quot;" />
       </rules>
     </field>
     <!-- Contact changes appear in the Existing Details and New Details columns. -->
@@ -386,13 +449,25 @@
     <!-- Use the address row itself so label/value association does not depend on text-stream order. -->
     <field name="reKycCorrespondenceAddress" fieldRole="reKycCorrespondenceAddress" engine="tabula" outputGroup="correspondenceAddress" outputName="addressLine1">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)ADDRESS FOR RESIDENCE/CORRESPONDENCE\s*:\s*(.*?)(?=CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:)" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)ADDRESS FOR RESIDENCE/CORRESPONDENCE[ \t]*:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
+    </field>
+    <field name="reKycCorrespondenceAddressLine2" fieldRole="reKycCorrespondenceAddressLine2" engine="tabula" outputGroup="correspondenceAddress" outputName="addressLine2">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)ADDRESS FOR RESIDENCE/CORRESPONDENCE[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="reKycCorrespondenceAddressLine3" fieldRole="reKycCorrespondenceAddressLine3" engine="tabula" outputGroup="correspondenceAddress" outputName="addressLine3">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="ADDRESS FOR RESIDENCE/CORRESPONDENCE" extractRegexText="(?is)ADDRESS FOR RESIDENCE/CORRESPONDENCE[ \t]*:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
     </field>
     <field name="reKycPermanentAddress" fieldRole="reKycPermanentAddress" engine="tabula" outputGroup="permanentAddress" outputName="addressLine1">
       <rules>
-        <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PERMANENT ADDRESS OF RESIDENT APPLICANT.*?:\s*(.*?)(?=CITY\s*/?\s*TOWN\s*/?\s*VILLAGE\s*:)" />
+        <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PERMANENT ADDRESS OF RESIDENT APPLICANT.*?:[ \t]*(?:\R[ \t]*)?([^\r\n]+)" />
       </rules>
+    </field>
+    <field name="reKycPermanentAddressLine2" fieldRole="reKycPermanentAddressLine2" engine="tabula" outputGroup="permanentAddress" outputName="addressLine2">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PERMANENT ADDRESS OF RESIDENT APPLICANT.*?:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
+    </field>
+    <field name="reKycPermanentAddressLine3" fieldRole="reKycPermanentAddressLine3" engine="tabula" outputGroup="permanentAddress" outputName="addressLine3">
+      <rules><rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)PERMANENT ADDRESS OF RESIDENT APPLICANT.*?:[ \t]*(?:\R[ \t]*)?[^\r\n]*\R[^\r\n]*\R[ \t]*([^\r\n]+)" /></rules>
     </field>
     <field name="reKycCorrespondenceCity" fieldRole="reKycCorrespondenceCity" engine="tabula" outputGroup="correspondenceAddress" outputName="city">
       <rules>
@@ -442,6 +517,41 @@
     <field name="reKycPermanentCountry" fieldRole="reKycPermanentCountry" engine="tabula" outputGroup="permanentAddress" outputName="country">
       <rules>
         <rule pageNumber="FIRSTOCCURRNECE" verifyText="PERMANENT ADDRESS OF RESIDENT APPLICANT" tableIndex="-1" rowIndex="0" cellIndex="1" hintText="PERMANENT ADDRESS OF RESIDENT APPLICANT" extractRegexText="(?is)COUNTRY\s*:?\s*(.*?)\s*$" />
+      </rules>
+    </field>
+    <field name="addressProofLine1" fieldRole="addressProofLine1" engine="itext" outputGroup="addressProof" outputName="addressLine1">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofLine2" fieldRole="addressProofLine2" engine="itext" outputGroup="addressProof" outputName="addressLine2">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R[^\r\n]+\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofLine3" fieldRole="addressProofLine3" engine="itext" outputGroup="addressProof" outputName="addressLine3">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)c/o,\s*s/o,[ \t]*\R[^\r\n]+\R[^\r\n]+\R([^\r\n]+)" />
+      </rules>
+    </field>
+    <field name="addressProofCity" fieldRole="addressProofCity" engine="itext" outputGroup="addressProof" outputName="city">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+(.+?)(?=\s+\d{6}(?:\s|$))" />
+      </rules>
+    </field>
+    <field name="addressProofPinCode" fieldRole="addressProofPinCode" engine="itext" outputGroup="addressProof" outputName="pinCode">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+.*?\s+(\d{6})\s+[A-Za-z]+\s+PIN Code" />
+      </rules>
+    </field>
+    <field name="addressProofState" fieldRole="addressProofState" engine="itext" outputGroup="addressProof" outputName="state">
+      <rules>
+        <rule pageNumber="ANY" verifyText="DigiLocker Verified e-Aadhaar" expression="(?is)City/District\s+.*?\s+\d{6}\s+([A-Za-z]+)\s+PIN Code" />
+      </rules>
+    </field>
+    <field name="addressProofCountry" fieldRole="addressProofCountry" engine="itext" outputGroup="addressProof" outputName="country">
+      <rules>
+        <rule pageNumber="ANY" verifyText="Digitally signed e-Aadhaar XML" expression="(?is)&lt;Poa\b[^&gt;]*\bcountry=&quot;([^&quot;]+)&quot;" />
       </rules>
     </field>
     <field name="reKycEmail" fieldRole="reKycEmail" engine="tabula" outputGroup="common" outputName="email">

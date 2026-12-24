@@ -11,7 +11,10 @@ import com.itextpdf.forms.PdfAcroForm;
 import com.itextpdf.forms.fields.PdfFormField;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
+import com.itextpdf.kernel.pdf.PdfName;
+import com.itextpdf.kernel.pdf.PdfResources;
 import com.itextpdf.kernel.pdf.canvas.parser.PdfCanvasProcessor;
+import com.itextpdf.kernel.pdf.canvas.parser.listener.LocationTextExtractionStrategy;
 import com.itextpdf.kernel.pdf.canvas.parser.listener.RegexBasedLocationExtractionStrategy;
 import com.itextpdf.signatures.PdfSignature;
 import com.itextpdf.signatures.SignatureUtil;
@@ -253,8 +256,35 @@ public class ParserLogic {
             if (StringUtils.isBlank(signerName)) {
                 signerName = signerNameFromFieldName(signatureFieldName);
             }
+            if (StringUtils.isBlank(signerName) && rule.isSignatureAppearanceName()) {
+                signerName = signerNameFromAppearance(pdfDoc, signatureFieldName);
+            }
             return fill(field.getName(), signerName, rule.getPageNumber(), rule.getLabel());
         }
+    }
+
+    private static String signerNameFromAppearance(PdfDocument pdfDoc, String signatureFieldName) {
+        PdfAcroForm form = PdfAcroForm.getAcroForm(pdfDoc, false);
+        if (form == null || form.getField(signatureFieldName) == null) return null;
+        var widgets = form.getField(signatureFieldName).getWidgets();
+        if (widgets == null) return null;
+        for (var widget : widgets) {
+            try {
+                var appearance = widget.getPdfObject().getAsDictionary(PdfName.AP);
+                var normal = appearance == null ? null : appearance.getAsStream(PdfName.N);
+                if (normal == null) continue;
+                var resources = normal.getAsDictionary(PdfName.Resources);
+                var strategy = new LocationTextExtractionStrategy();
+                new PdfCanvasProcessor(strategy).processContent(normal.getBytes(),
+                        resources == null ? new PdfResources() : new PdfResources(resources));
+                Matcher name = Pattern.compile("(?is)Digitally\\s+Signed\\s+by\\s*:?\\s*Name\\s*:\\s*(.+?)\\s+Date\\s*:")
+                        .matcher(strategy.getResultantText());
+                if (name.find()) return name.group(1).replaceAll("\\s+", " ").trim();
+            } catch (RuntimeException ignored) {
+                // Some signature appearances contain only graphics.
+            }
+        }
+        return null;
     }
 
     private static FieldResult findEsignStatus(String text, Rule rule, Field field, byte[] pdfBytes) throws IOException {

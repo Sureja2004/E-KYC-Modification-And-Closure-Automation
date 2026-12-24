@@ -13,9 +13,11 @@ public class Rule {
 	private String signatureIndex;
 	private boolean matchSignaturePurpose;
 	private boolean bottomSignature;
+	private boolean signatureAppearanceName;
 
 	public boolean isMatchSignaturePurpose() { return matchSignaturePurpose; }
 	public boolean isBottomSignature() { return bottomSignature; }
+	public boolean isSignatureAppearanceName() { return signatureAppearanceName; }
 	private String removeChars;
 	private String findCharacter;
 	private String actualValue;
@@ -316,6 +318,9 @@ public class Rule {
 					break;
 				case "bottomSignature":
 					this.bottomSignature = Boolean.parseBoolean(attrValue);
+					break;
+				case "signatureAppearanceName":
+					this.signatureAppearanceName = Boolean.parseBoolean(attrValue);
 					break;
 				case "textOne":
 					this.setTextOne(attrValue);

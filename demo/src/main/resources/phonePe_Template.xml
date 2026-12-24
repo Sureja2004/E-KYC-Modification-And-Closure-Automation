@@ -2,6 +2,8 @@
 
     <findTemplate text="Demat Debit and Pledge Instruction (DDPI)"
                   page="1"
+                  requireDocumentText="PhonePe Wealth Broking Private Limited"
+                  priority="10"
                   templateName="PhonePeDDPI">
     </findTemplate>
     <findTemplate text="Form for Change/Modification of KYC Attributes" page="1"
@@ -413,68 +415,82 @@
                       expression="(?i)UCC\s*[:#-]?\s*([A-Z0-9]{8})" />
             </rules>
         </field>
+        <field name="esignName1" engine="itext" outputGroup="common" outputName="esignName1">
+            <rules>
+                <rule pageNumber="FIRSTOCCURRNECE"
+                      verifyText="Demat Debit and Pledge Instruction (DDPI)"
+                      type="eSign" signatureAppearanceName="true" signatureIndex="0" />
+            </rules>
+        </field>
+        <field name="esignDate1" engine="itext" outputGroup="common" outputName="esignDate1">
+            <rules>
+                <rule pageNumber="FIRSTOCCURRNECE"
+                      verifyText="Demat Debit and Pledge Instruction (DDPI)"
+                      type="eSignDate" signatureIndex="0" />
+            </rules>
+        </field>
         <!-- One PDF signature supplies the same signer for each selected DDPI purpose. -->
-        <field name="esignMutualFund" engine="itext">
+        <field name="esignMutualFund" engine="itext" outputGroup="common" outputName="esignMutualFund">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSign" />
+                      type="eSign" signatureAppearanceName="true" signatureIndex="2" />
             </rules>
         </field>
-        <field name="esignPledging" engine="itext">
+        <field name="esignPledging" engine="itext" outputGroup="common" outputName="esignPledging">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSign" />
+                      type="eSign" signatureAppearanceName="true" signatureIndex="1" />
             </rules>
         </field>
-        <field name="esignTransfer" engine="itext">
+        <field name="esignTransfer" engine="itext" outputGroup="common" outputName="esignTransfer">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSign" />
+                      type="eSign" signatureAppearanceName="true" signatureIndex="0" />
             </rules>
         </field>
-        <field name="esignTendering" engine="itext">
+        <field name="esignTendering" engine="itext" outputGroup="common" outputName="esignTendering">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSign" />
+                      type="eSign" signatureAppearanceName="true" signatureIndex="3" />
             </rules>
         </field>
         <field name="esigndateMutualFund" engine="itext" outputGroup="common" outputName="esignDateMutualFund{page}">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSignDate" />
+                      type="eSignDate" signatureIndex="2" />
             </rules>
         </field>
         <field name="esigndatePledging" engine="itext" outputGroup="common" outputName="esignDatePledging{page}">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSignDate" />
+                      type="eSignDate" signatureIndex="1" />
             </rules>
         </field>
         <field name="esigndateTransfer" engine="itext" outputGroup="common" outputName="esignDateTransfer{page}">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSignDate" />
+                      type="eSignDate" signatureIndex="0" />
             </rules>
         </field>
         <field name="esigndateTendering" engine="itext" outputGroup="common" outputName="esignDateTendering{page}">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSignDate" />
+                      type="eSignDate" signatureIndex="3" />
             </rules>
         </field>
-        <field name="esignStampPaperName" engine="itext">
+        <field name="esignStampPaperName" engine="itext" outputGroup="common" outputName="esignStampPaperName">
             <rules>
                 <rule pageNumber="FIRSTOCCURRNECE"
                       verifyText="Demat Debit and Pledge Instruction (DDPI)"
-                      type="eSign" />
+                      type="eSign" signatureAppearanceName="true" signatureIndex="4" />
             </rules>
         </field>
         <field name="esignStampPaperDate" engine="itext">
